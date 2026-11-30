@@ -62,6 +62,11 @@ These are business requirements provided in earlier planning; check with the own
 - `/sitemap.xml` lists only public pages and published articles. Portal/onboarding pages use noindex metadata and `X-Robots-Tag` headers; API and share-image responses also carry noindex. Robots allows portal crawling so compliant crawlers can see noindex; these directives never replace authentication or permissions. Non-production Vercel deployments use site-wide noindex headers and restrictive robots.
 - Do not claim submission to search engines or guaranteed indexing/ranking. Existing shared-link previews may remain cached by social platforms.
 
+## Careers and recruitment
+- `/careers` is the permanent recruitment page, with **Coaching** and **Operations** categories. The owner will provide individual jobs when ready; no vacancies are advertised at launch.
+- Pay, location, working arrangements, qualifications and application method vary by job. Do not invent standard terms, open roles, application forms or recruitment commitments. Add the owner-approved details to each future advert.
+- The page is linked from the shared menu/footer and included in public metadata, site index, search and sitemap. Keep vacancy status and the empty-state copy consistent when adding or closing roles.
+
 ## Contact and enquiries
 - `/contact` follows the agreed navy, gold, red and off-white website style, with WhatsApp, phone and email options near the top. Reuse `EnquiryForm` for contact and booking enquiries.
 - Reply-time wording: **We normally reply within 12 hours, but please allow up to 48 hours.** Show this beside the form and after confirmed online submission.

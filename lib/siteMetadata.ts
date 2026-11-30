@@ -5,6 +5,7 @@ export const siteName='STAR Development Centre';
 export const isPreview=!!process.env.VERCEL_ENV&&process.env.VERCEL_ENV!=='production';
 export const privateRobots={index:false,follow:false,noarchive:true};
 export const publicPages=[
+ {path:'/careers',id:'careers',title:'Careers at STAR | Coaching & Operations',description:'Explore recruitment opportunities at STAR Development Centre in Somerset. Find Coaching and Operations vacancies, with requirements and application details for each role.',category:'WORK WITH STAR'},
  {path:'/scholarships',id:'scholarships',title:'Girls’ Football Scholarships & Coaching Support in Somerset',description:'Apply privately for support with STAR coaching costs and explore independent local sports funding in Somerset.',category:'HER POTENTIAL. NOT HER BUDGET.'},
  {path:'/partnerships',id:'partnerships',title:'Our Partnerships | Girls’ Football in Somerset',description:'Meet STAR’s partners and supporting organisations: SASP, Play Their Way, Her Game Too and Autism Friendly Coaching. Propose a new partnership with STAR.',category:'TOGETHER FOR HER FOOTBALL'},
  {path:'/first-session',id:'first-session',title:'First Girls’ Football Assessment in Somerset',description:'What to expect at a free 30-minute STAR girls’ football assessment in Somerset, including what to bring, meeting the coach and discussing next steps.',category:'HER FIRST STEP. CHOSEN TOGETHER.'},

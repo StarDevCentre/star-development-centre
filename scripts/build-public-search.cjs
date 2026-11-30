@@ -2,6 +2,7 @@
 const fs=require('node:fs');
 const ts=require('typescript');
 const pages={
+ '/careers':['app/careers/page.tsx'],
  '/partnerships':['app/partnerships/page.tsx'],
  '/first-session':['app/first-session/page.tsx'],
  '/':['app/page.tsx','components/HomeExperience.tsx'],
