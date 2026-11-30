@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import ApplicationForm from './ApplicationForm';
 import {pageMetadata} from '../../lib/siteMetadata';
 import './careers.css';
 
@@ -44,10 +45,20 @@ export default function CareersPage() {
             <h3 id={category.id + '-title'}>{category.title}</h3>
             <p>{category.description}</p>
           </div>
-          <div className="careers-empty"><strong>No current vacancies</strong><p>New {category.id} opportunities will be posted here when available.</p></div>
+          {category.id === 'coaching' ? <div className="careers-empty"><strong>Football Development Coach</strong><p>Bridgwater · Self-employed / freelance</p><a className="careers-button" href="#football-development-coach">View role &amp; apply</a></div> : <div className="careers-empty"><strong>No current vacancies</strong><p>New operations opportunities will be posted here when available.</p></div>}
         </article>)}
       </div>
-      <p className="careers-availability">There are no roles open for applications at the moment. Please check back for future opportunities.</p>
+
+    </section>
+
+    <section className="home-width careers-role" id="football-development-coach" aria-labelledby="role-title">
+      <p className="careers-eyebrow">COACHING · APPLICATIONS OPEN</p>
+      <h2 id="role-title">Football Development Coach</h2>
+      <p className="careers-intro">Bridgwater · Self-employed / freelance</p>
+      <p>Coach girls through one-to-one player development, small-group sessions and STAR Sparks. We are looking for someone with experience coaching children who listens to players, explains clearly and adapts the coaching to their needs.</p>
+      <dl className="careers-role-facts"><div><dt>Working arrangements</dt><dd>Flexible sessions agreed around your availability. Hours increase as bookings grow; hours are not guaranteed.</dd></div><div><dt>Pay</dt><dd>Rate depends on experience.</dd></div><div><dt>Start date</dt><dd>Agreed with the successful applicant.</dd></div><div><dt>Closing date</dt><dd>Open until the position is filled.</dd></div></dl>
+      <div className="careers-role-columns"><div><h3>What you will bring</h3><ul><li>Previous experience coaching children is essential.</li><li>A patient, respectful approach to girls’ football development.</li><li>Willingness to work towards coaching qualifications. No minimum coaching qualification is required to apply.</li></ul><p>STAR will help arrange any missing DBS checks, safeguarding and first-aid training before coaching begins.</p></div><div><h3>Support from STAR</h3><ul><li>Session-planning support</li><li>Coaching equipment provided</li><li>STAR coaching kit provided</li><li>Support towards coaching qualifications</li></ul></div></div>
+      <ApplicationForm/>
     </section>
 
     <section className="careers-about" aria-labelledby="careers-about-title">
