@@ -35,6 +35,7 @@ function historyBatches<T>(values:T[]) {
 }
 
 export function PlayerTrophyPortal() {
+  const [novaTour,setNovaTour]=useState(false);useEffect(()=>{setNovaTour(new URLSearchParams(window.location.search).get('novaTour')==='1'&&window.parent!==window);},[]);
   const [user, setUser] = useState<User | null>(null);
   const [ready, setReady] = useState(false);
   const [data, setData] = useState<SpaceData>(emptySpaceData);
@@ -279,7 +280,7 @@ export function PlayerTrophyPortal() {
     setData(emptySpaceData); setUser(null); setError("");
   }
 
-  if (!recovering && ready && user && loadedUserId === user.id && !failed && data.players.length) return <PlayerSpace {...featureActions} actorRole={actorRole} linkedPlayerIds={linkedPlayerIds} syncError={error} key={user.id} userKey={user.id} data={data} onSavePractice={savePractice} onUpdateProfile={updateProfile} onSaveGoal={saveGoal} onCelebrate={celebrate} onRefresh={() => setRevision(value => value + 1)} onSignOut={signOut}/>;
+  if (!recovering && ready && user && loadedUserId === user.id && !failed && data.players.length) return <PlayerSpace {...(novaTour?Object.fromEntries(Object.keys(featureActions).map(key=>[key,async()=>{}])) as unknown as PortalFeatureActions:featureActions)} readOnlyPreview={novaTour} actorRole={actorRole} linkedPlayerIds={linkedPlayerIds} syncError={error} key={user.id} userKey={user.id} data={data} onSavePractice={novaTour?async()=>{}:savePractice} onUpdateProfile={novaTour?async()=>{}:updateProfile} onSaveGoal={novaTour?async()=>{}:saveGoal} onCelebrate={novaTour?async()=>{}:celebrate} onRefresh={() => setRevision(value => value + 1)} onSignOut={signOut}/>;
 
   return <div className="player-space-shell"><div className="ps-shell-inner"><PlayerSpaceHeader/><div className="ps-welcome-grid"><PlayerSpaceHero compact/><section className="ps-welcome-panel ps-paper">
     {!ready?<p role="status">Checking your account…</p>:!db?<><h2>Your space is taking a breather.</h2><p>Please try again soon.</p></>:<PlayerAccess key={revision+":"+(user?.id||"signed-out")} user={user} recovering={recovering} onRecovered={()=>setRecovering(false)} onRefresh={()=>setRevision(v=>v+1)} onSignOut={signOut} error={error} failed={failed} loading={!!user&&loadedUserId!==user.id}/>}

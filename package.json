@@ -9,7 +9,7 @@
     "test:push": "node scripts/test-player-push.cjs",
     "test:staff-reliability": "node --test scripts/test-history-catalogue.cjs scripts/test-session-details-editor.cjs scripts/test-owner-player-space-preview.cjs scripts/test-staff-analytics-batch6.cjs scripts/test-staff-pwa-batch5.cjs scripts/test-staff-family-operations.cjs scripts/test-staff-player-360.cjs scripts/test-staff-session-flow.cjs scripts/test-staff-reliability-batch1.cjs scripts/test-session-reliability.cjs scripts/test-staff-actions.cjs",
     "test:player-invitations": "node --test scripts/test-player-invitations.cjs",
-    "test:signup": "node --test scripts/test-star-signup-journey.cjs scripts/test-star-signup-ui.cjs scripts/test-parent-registration.cjs scripts/test-parent-player-card.cjs"
+    "test:signup": "node --test scripts/test-star-signup-journey.cjs scripts/test-star-signup-ui.cjs scripts/test-nova-narration.cjs scripts/test-nova-speech.cjs scripts/test-parent-registration.cjs scripts/test-parent-player-card.cjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "2.76.1",

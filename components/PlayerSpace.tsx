@@ -38,6 +38,7 @@ import { PlayerTrophyCabinet } from "./PlayerTrophyCabinet";
 import { PlayerPersonalGoals } from "./PlayerPersonalGoals";
 import { SpaceIcon, type SpaceIconName } from "./PlayerSpaceIcons";
 
+import {tourStops} from '../lib/novaNarration';
 import {PlayerSpaceHeader,nav,type Tab} from "./PlayerSpaceChrome";
 export {PlayerSpaceHeader,PlayerSpaceHero} from "./PlayerSpaceChrome";
 const playerTabs:Tab[]=["home","training","journey","trophies","sessions","messages","learn","matchday","sharing","updates","squad","boots","builder","history"];
@@ -120,11 +121,26 @@ export function PlayerSpace({ data, userKey, onSavePractice, onRefresh, onSignOu
   },[id,data.unlocks]);
 
   usePlayerDraftGuard(!!activeAssignment&&(!!reflection.trim()||confidence!==null||enjoyment!==null));
-  function navigate(value: Tab) { if(value!==tab&&!playerMayNavigate())return false; const url=new URL(window.location.href);url.hash=value;if(window.location.hash!==url.hash)window.history.pushState(null,"",url); if(value!=='learn')setLearningBoot(null); if(value!=="home"){setStyleRequest(0);setCardRequest(0);} activeTab.current=value;setTab(value); setAccount(false); setMore(false); setMessage(""); setError(""); requestAnimationFrame(() => { pageHeading.current?.focus({ preventScroll: true }); pageHeading.current?.scrollIntoView({ block: "start", behavior: "auto" }); }); return true; }
+  function navigate(value: Tab) { if(value!==tab&&!playerMayNavigate())return false; const url=new URL(window.location.href);url.hash=value;if(window.location.hash!==url.hash)window.history.pushState(null,"",url); if(value!=='learn')setLearningBoot(null); if(value!=="home"){setStyleRequest(0);setCardRequest(0);} activeTab.current=value;setTab(value); setAccount(false); setMore(false); setMessage(""); setError(""); requestAnimationFrame(() => { pageHeading.current?.focus({ preventScroll: true }); if(new URLSearchParams(window.location.search).get("novaTour")!=="1")pageHeading.current?.scrollIntoView({ block: "start", behavior: "auto" }); }); return true; }
   useEffect(()=>{const read=(event?:Event)=>{const requested=window.location.hash.slice(1) as Tab;const value=playerTabs.includes(requested)?requested:'home';if(event&&value!==activeTab.current&&!playerMayNavigate()){const url=new URL(window.location.href);url.hash=activeTab.current;window.history.pushState(null,'',url);return;}activeTab.current=value;setTab(value);setAccount(false);setMore(false);};read();window.addEventListener('popstate',read);window.addEventListener('hashchange',read);return()=>{window.removeEventListener('popstate',read);window.removeEventListener('hashchange',read);};},[]);
   useEffect(()=>{if(!window.location.hash&&new URLSearchParams(window.location.search).get('updates')==='1')setTab('updates');},[]);
   useEffect(()=>{if(!demo||window.location.hash)return;const showcase=new URLSearchParams(window.location.search).get('showcase');if(showcase==='training'||showcase==='trophies'||showcase==='home'||showcase==='learn'||showcase==='squad'||showcase==='boots'||showcase==='builder')setTab(showcase);if(showcase==='boot-challenges'){setTab('learn');setLearningBoot('first-touch');}},[demo]);
 
+  useEffect(()=>{
+    if(new URLSearchParams(window.location.search).get('novaTour')!=='1'||window.parent===window)return;
+    const receive=(event:MessageEvent)=>{
+      if(event.origin!==window.location.origin||event.source!==window.parent||event.data?.type!=='nova-tour:navigate')return;
+      const step=event.data.step;if(!Number.isInteger(step)||step<0||step>=tourStops.length)return;
+      const stop=tourStops[step];navigate(stop.tab);
+      requestAnimationFrame(()=>{requestAnimationFrame(()=>{
+        document.querySelectorAll('.nova-tour-highlight').forEach(el=>el.classList.remove('nova-tour-highlight'));
+        const target=document.querySelector(stop.target)||document.querySelector('.ps-content');
+        target?.classList.add('nova-tour-highlight');if(target)window.scrollTo({top:target.getBoundingClientRect().top+window.scrollY-(step===4?Math.max(20,(window.innerHeight-target.getBoundingClientRect().height)/2):20),behavior:'smooth'});
+      });});
+    };
+    window.addEventListener('message',receive);window.parent.postMessage({type:'nova-tour:ready'},window.location.origin);
+    return()=>window.removeEventListener('message',receive);
+  },[]);
   function openStyle(){if(navigate("home"))setStyleRequest(v=>v+1);}
   function openCard(){if(navigate("home")){cardRequestPlayer.current=id;setCardRequest(v=>v+1);}}
   function startPractice(assignmentId: string) { if(activeAssignment&&!playerMayNavigate())return;setReflection("");setSavedMoment(null); setDate(todayInLondon()); const task=assignments.find(a=>a.id===assignmentId); setWeek(task?.week_start || weekOf(todayInLondon())); setMinutes(String(task?.suggested_minutes || 15)); setConfidence(null); setEnjoyment(null); setActiveAssignment(assignmentId); navigate("training"); }

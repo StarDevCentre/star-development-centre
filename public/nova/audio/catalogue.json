@@ -1,0 +1,338 @@
+[
+  {
+    "key": "cbea10aa",
+    "text": "Hello, I’m Nova. Let’s begin her STAR journey. I’ll ask one question at a time. You’ll handle the family and safety details first, then your daughter can tell me about her football. You can answer for her if she isn’t here. Save whenever you need a break."
+  },
+  {
+    "key": "40111ac8",
+    "text": "What’s your daughter’s first name?"
+  },
+  {
+    "key": "a7ff56d9",
+    "text": "And her surname?"
+  },
+  {
+    "key": "6e342100",
+    "text": "When was she born? This helps me choose questions that suit her age."
+  },
+  {
+    "key": "0287419d",
+    "text": "What does she like to be called? Her first name is fine. You can leave this blank."
+  },
+  {
+    "key": "851a5547",
+    "text": "What’s your full name?"
+  },
+  {
+    "key": "18b30097",
+    "text": "What’s your relationship to her?"
+  },
+  {
+    "key": "49e8cec7",
+    "text": "Which number should STAR contact you on?"
+  },
+  {
+    "key": "301102ea",
+    "text": "And your contact email?"
+  },
+  {
+    "key": "d7f13114",
+    "text": "Who should we contact in an emergency? You can list yourself if you are the emergency contact."
+  },
+  {
+    "key": "b72ac1f5",
+    "text": "How is that person related to her?"
+  },
+  {
+    "key": "76d9bcf4",
+    "text": "What’s their emergency contact number?"
+  },
+  {
+    "key": "f5b06786",
+    "text": "What would help her feel comfortable and included? You can choose an answer or describe helpful communication, sensory, accessibility or learning adjustments. No diagnosis is needed."
+  },
+  {
+    "key": "b60075d9",
+    "text": "Are there health needs STAR should know about? Share information relevant to safe coaching. We can arrange a private conversation before she takes part."
+  },
+  {
+    "key": "245d2b6e",
+    "text": "Which conditions affect her participation? Include what we need for safe participation. “None known” is a valid answer where appropriate."
+  },
+  {
+    "key": "5116ea1f",
+    "text": "Any allergies, and what response is needed? Include what we need for safe participation. “None known” is a valid answer where appropriate."
+  },
+  {
+    "key": "af1bec21",
+    "text": "Any medication or emergency medication arrangements? Include what we need for safe participation. “None known” is a valid answer where appropriate."
+  },
+  {
+    "key": "731ecff2",
+    "text": "Any injuries, restrictions or activity advice? Include what we need for safe participation. “None known” is a valid answer where appropriate."
+  },
+  {
+    "key": "975a87cd",
+    "text": "What should STAR do in an emergency? Include what we need for safe participation. “None known” is a valid answer where appropriate."
+  },
+  {
+    "key": "f85e0e2a",
+    "text": "We start by listening. STAR develops the individual alongside her club football. We ask what she enjoys, explain the details we practise, and keep the player and parent involved. Her confidence, enjoyment and ambitions all matter."
+  },
+  {
+    "key": "e6de254d",
+    "text": "Her first session starts with getting to know her. The introduction and assessment is 30 minutes and FREE. Bring suitable footwear for the agreed surface, shin pads and a drink. Comfortable training clothing is fine. Tell STAR about any adjustments or emergency medication before she takes part. We’ll confirm the venue and arrangements with you."
+  },
+  {
+    "key": "96851610",
+    "text": "A little welcome to being part of STAR. The members’ pack includes a STAR training top, drawstring bag, water bottle, grip socks, resistance bands, hair bands, stickers, a notebook and two pens, plus other gift items. Flyers and Prestige players receive it on joining; ad-hoc players receive it after five sessions."
+  },
+  {
+    "key": "5cc36324",
+    "text": "Which days and times usually work for your family? Choose any that suit you and add the days or times below. STAR will contact you to arrange the assessment."
+  },
+  {
+    "key": "33f75db6",
+    "text": "Anything you’d like to ask before you meet STAR? Optional. You can also discuss this directly with STAR."
+  },
+  {
+    "key": "406c1387",
+    "text": "Would you like to add her identification photograph? An optional head-to-toe photograph in ordinary clothing or training kit helps STAR identify her privately. This stays separate from her player-card portrait and promotional consent."
+  },
+  {
+    "key": "818b9c6d",
+    "text": "May STAR use photographs or video for private coaching feedback? Choose each separately. Public use includes STAR’s website, social media and printed materials. Saying no does not prevent participation."
+  },
+  {
+    "key": "cadb2771",
+    "text": "May STAR use her photographs publicly? Choose each separately. Public use includes STAR’s website, social media and printed materials. Saying no does not prevent participation."
+  },
+  {
+    "key": "446d396e",
+    "text": "May STAR use video of her publicly? Choose each separately. Public use includes STAR’s website, social media and printed materials. Saying no does not prevent participation."
+  },
+  {
+    "key": "a259cf92",
+    "text": "May her first name accompany approved promotional images? Choose each separately. Public use includes STAR’s website, social media and printed materials. Saying no does not prevent participation."
+  },
+  {
+    "key": "8f44646f",
+    "text": "It’s time to meet the player. Hand over the device if she’s here. Otherwise, carry on and answer on her behalf. A parent will review everything before the assessment request is submitted."
+  },
+  {
+    "key": "4f28daad",
+    "text": "Hi! This part is all about you. There are no right or wrong answers. Pick what feels like you. It’s fine to say you’re not sure."
+  },
+  {
+    "key": "2cce2d0c",
+    "text": "How long have you been playing football?"
+  },
+  {
+    "key": "115a89ac",
+    "text": "You don’t need to have played before. We can start with the basics, explain unfamiliar words and give you time to settle in."
+  },
+  {
+    "key": "918f22c7",
+    "text": "What does your usual football week look like? You can add training, matches and other sports below."
+  },
+  {
+    "key": "2d325b86",
+    "text": "Where would you like to try playing?"
+  },
+  {
+    "key": "6ffae2ef",
+    "text": "Which foot feels most comfortable?"
+  },
+  {
+    "key": "1fc58770",
+    "text": "What do you enjoy most about football?"
+  },
+  {
+    "key": "7cfcf385",
+    "text": "What feels good when you play?"
+  },
+  {
+    "key": "a0f42a61",
+    "text": "What would you like a little help with?"
+  },
+  {
+    "key": "334a7810",
+    "text": "What would you most like from STAR?"
+  },
+  {
+    "key": "79cf726a",
+    "text": "How do you feel about starting at STAR?"
+  },
+  {
+    "key": "693be14e",
+    "text": "Thanks for telling me how you feel. STAR can explain what comes next, give time to settle in and discuss what would make the first session easier. You do not have to feel confident before you begin."
+  },
+  {
+    "key": "ff2f731d",
+    "text": "What helps you learn something new?"
+  },
+  {
+    "key": "cb9e5227",
+    "text": "Anything else that helps you feel comfortable?"
+  },
+  {
+    "key": "60220204",
+    "text": "Shall we put your photo on your STAR card? Choose a portrait if you like. Otherwise we’ll use initials. This photo stays in your approved family Player Space; it does not give permission for public use."
+  },
+  {
+    "key": "32db5f80",
+    "text": "Back to your parent for one final check. Your answers are ready. A parent or guardian checks the safety information and separate consent choices, then sends the assessment request. STAR will arrange the time with you."
+  },
+  {
+    "key": "d5582693",
+    "text": "Let’s talk about her football. There are no right or wrong answers. Pick what feels like you. It’s fine to say you’re not sure."
+  },
+  {
+    "key": "a925fe73",
+    "text": "How long has she been playing football?"
+  },
+  {
+    "key": "255bad8b",
+    "text": "She doesn’t need to have played before. We can start with the basics, explain unfamiliar words and give you time to settle in."
+  },
+  {
+    "key": "787be65b",
+    "text": "What does her usual football week look like? You can add training, matches and other sports below."
+  },
+  {
+    "key": "83063277",
+    "text": "Which positions does she play or want to explore?"
+  },
+  {
+    "key": "091e14cb",
+    "text": "Which foot feels most comfortable for her?"
+  },
+  {
+    "key": "1cf6c0f3",
+    "text": "What does she enjoy most about football?"
+  },
+  {
+    "key": "ee4bf9a4",
+    "text": "What does she feel she does well?"
+  },
+  {
+    "key": "97b2fb53",
+    "text": "What would she like help with?"
+  },
+  {
+    "key": "497b6b0f",
+    "text": "What would she most like from STAR?"
+  },
+  {
+    "key": "5e0f149d",
+    "text": "How does she feel about starting at STAR?"
+  },
+  {
+    "key": "209c3ed3",
+    "text": "Thank you for sharing how she feels. STAR can explain what comes next, give time to settle in and discuss what would make the first session easier. You do not have to feel confident before you begin."
+  },
+  {
+    "key": "5c14b085",
+    "text": "What helps her learn something new?"
+  },
+  {
+    "key": "8beeb10d",
+    "text": "Anything else that helps her settle in?"
+  },
+  {
+    "key": "ae6db76a",
+    "text": "Shall we add her player-card photo? Choose a portrait if you like. Otherwise we’ll use initials. This photo stays in your approved family Player Space; it does not give permission for public use."
+  },
+  {
+    "key": "fa0988dd",
+    "text": "Who do you play football with? Club, school, friends or family. Leave blank if you aren’t playing with anyone at the moment."
+  },
+  {
+    "key": "503d7a9a",
+    "text": "What has your football journey been like so far?"
+  },
+  {
+    "key": "c672e374",
+    "text": "Who does she play football with? Club, school, friends or family. Leave blank if you aren’t playing with anyone at the moment."
+  },
+  {
+    "key": "696ba1d8",
+    "text": "What has her football journey been like so far?"
+  },
+  {
+    "key": "ab7b82b8",
+    "text": "Hi! This part is all about you. Your starting point belongs to you. Tell us what you enjoy, what you want help with and where you’d like football to take you."
+  },
+  {
+    "key": "eae05dfa",
+    "text": "Let’s talk about her football. Your starting point belongs to you. Tell us what you enjoy, what you want help with and where you’d like football to take you."
+  },
+  {
+    "key": "321c82bc",
+    "text": "Which positions do you play or want to explore?"
+  },
+  {
+    "key": "96f390cf",
+    "text": "Where would you like football to take you? Goals can change. Every playing level matters."
+  },
+  {
+    "key": "8f141986",
+    "text": "Where would she like football to take her? Goals can change. Every playing level matters."
+  },
+  {
+    "key": "583d6974",
+    "text": "Hi, I’m Nova. Welcome to STAR! I’ll help you and your daughter take your first step together. We’ll start with you. What’s your name?"
+  },
+  {
+    "key": "c3120d07",
+    "text": "Which email should we use for your parent account? Use your own email address. We’ll send you a confirmation link before you continue."
+  },
+  {
+    "key": "c5620d5f",
+    "text": "Let’s choose a password for your account. Use at least twelve characters. A few memorable words work well."
+  },
+  {
+    "key": "2f373e2e",
+    "text": "One final check before we create your account. Please confirm you’re her parent or legal guardian, and aged eighteen or over. Creating an account doesn’t reserve a place or commit you to payment."
+  },
+  {
+    "key": "51c50c08",
+    "text": "This is your football home. This is the real Home screen. Your card, next session and coach updates live here. Scroll around and have a look."
+  },
+  {
+    "key": "494ecf4e",
+    "text": "Let’s open your training. Here’s the real Training screen. Your coach’s practice plan and challenges appear here. If it’s empty just now, your coach will add them after you meet."
+  },
+  {
+    "key": "b1bcde67",
+    "text": "Your moments belong here. This is your actual trophy cabinet. Badges appear when you earn them. Nothing is awarded just for taking this tour."
+  },
+  {
+    "key": "d05b6813",
+    "text": "Your inbox. Your voice. This is where you can ask your coach football questions. Scroll down to find Ask for Help if something is worrying you. The next step shows you exactly where it is."
+  },
+  {
+    "key": "ea4942c7",
+    "text": "You can always ask for help. Here’s Ask for Help, at the bottom of Home and Inbox. You can send STAR a private concern and choose whether to ask for your parent to be contacted. You don’t need to send anything during this tour."
+  },
+  {
+    "key": "f8a7e1e3",
+    "text": "Let’s check your name. Your name stays with your family account. Your daughter’s questions come next."
+  },
+  {
+    "key": "3a9d8d68",
+    "text": "Which number can STAR contact you on? You can leave this blank for now. We’ll ask for a safety contact number before her assessment."
+  },
+  {
+    "key": "3e924042",
+    "text": "Welcome to STAR! This is a fictional welcome preview. No player details or assessment request have been sent to STAR."
+  },
+  {
+    "key": "ec6b7c9e",
+    "text": "Welcome to STAR! Your details are with STAR. We’ll contact your parent to arrange your free assessment. Here’s your first STAR player card."
+  },
+  {
+    "key": "75181a76",
+    "text": "Welcome to STAR! Your answers are saved. Your parent or guardian needs to review them and send the assessment request."
+  }
+]

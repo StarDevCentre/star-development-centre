@@ -70,6 +70,7 @@ function withSampleUnlocks(data:SpaceData):SpaceData {
 }
 
 export function PlayerSpaceDemo() {
+  const[novaTour,setNovaTour]=useState(false);useEffect(()=>{setNovaTour(new URLSearchParams(window.location.search).get('novaTour')==='1'&&window.parent!==window);},[]);
   const [data, setData] = useState(sampleData);
   const photoUrls = useRef<string[]>([]);
   useEffect(()=>()=>{photoUrls.current.forEach(url=>URL.revokeObjectURL(url));},[]);
@@ -101,7 +102,7 @@ export function PlayerSpaceDemo() {
     onShareAward:async(playerId,awardId,share)=>setData(current=>{const award=current.awards.find(a=>a.id===awardId)!;const alias=current.showcases.find(s=>s.player_id===playerId)?.alias||'STAR player';return {...current,sharedAwards:share?[{player_id:playerId,achievement_id:awardId},...current.sharedAwards.filter(s=>s.achievement_id!==awardId)]:current.sharedAwards.filter(s=>s.achievement_id!==awardId),sharingFeed:{...current.sharingFeed,[playerId]:share?[{achievement_id:awardId,alias,title:award.title,badge_id:award.badge_id,awarded_on:award.awarded_on},...(current.sharingFeed[playerId]||[]).filter(a=>a.achievement_id!==awardId)]:(current.sharingFeed[playerId]||[]).filter(a=>a.achievement_id!==awardId)}};}),
     onSaveAlias:async(playerId,alias)=>setData(current=>({...current,showcases:[{player_id:playerId,alias},...current.showcases.filter(s=>s.player_id!==playerId)],sharingFeed:{...current.sharingFeed,[playerId]:(current.sharingFeed[playerId]||[]).map(a=>current.awards.some(own=>own.id===a.achievement_id)?{...a,alias}:a)}}))
   };
-  return <PlayerSpace {...actions} actorRole="player" demo userKey="sample" data={data} onRefresh={() => setData(sampleData())} onUpdateProfile={async (playerId,patch,photo)=>{
+  return <PlayerSpace {...actions} readOnlyPreview={novaTour} actorRole="player" demo userKey="sample" data={data} onRefresh={() => setData(sampleData())} onUpdateProfile={async (playerId,patch,photo)=>{
     let photoUrl:string|undefined;
     if(photo) { photoUrl=URL.createObjectURL(photo); photoUrls.current.push(photoUrl); }
     setData(current=>{const old=current.profiles.find(p=>p.player_id===playerId);return {...current,profiles:[...current.profiles.filter(p=>p.player_id!==playerId),{...defaultProfile,...old,...patch,player_id:playerId,photo_path:null,photo_url:photo===null?undefined:photoUrl||old?.photo_url}]};});
