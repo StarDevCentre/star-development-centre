@@ -10,6 +10,7 @@ function compile(file,requireModule,globals={}){
   return exports;
 }
 const timeline=compile('lib/starIntroTimeline.ts',require);
+const photography=compile('lib/starIntroPhotography.ts',require);
 test('opening has a bounded duration, readable final hold and deterministic cut points',()=>{
   assert.equal(timeline.starIntroDuration,25000,'Opening lasts 25 seconds');
   assert(timeline.starIntroShots.every(shot=>shot.duration>=600),'Cuts remain distinct rather than rapid full-screen flashing');
@@ -66,4 +67,21 @@ test('light effects can be switched off without skipping, and reduced motion sup
   tree=render(true);assert.equal(tree.props['data-light-fx'],false);
   assert(!nodes(tree).some(n=>n.props?.className==='film-light-toggle'));
   assert(!nodes(tree).some(n=>n.props?.['aria-label']==='Pause introduction'));
+});
+
+test('every photographic beat uses a distinct available image, including the three split panels',()=>{
+  let shot=0;
+  const hooks={...React,useRef:value=>({current:value}),useEffect(){},useState(value){return[value===0?shot:value,()=>{}];}};
+  const {StarCinematicIntro}=compile('components/StarCinematicIntro.tsx',name=>name==='react'?hooks:name==='react-dom'?{createPortal:node=>node}:name==='react/jsx-runtime'?require(name):name==='../lib/starIntroTimeline'?timeline:name==='../lib/starIntroPhotography'?photography:{},{document:{body:{}}});
+  function nodes(node){return !node||typeof node!=='object'?[]:Array.isArray(node)?node.flatMap(nodes):[node,...nodes(node.props?.children)];}
+  const used=[];
+  timeline.starIntroShots.forEach((_entry,index)=>{
+    shot=index;
+    const tree=StarCinematicIntro({complete(){},reducedMotion:false});
+    used.push(...nodes(tree).filter(n=>typeof n.type==='function'&&n.type.name==='Picture').map(n=>n.props.src));
+  });
+  assert.equal(used.length,18);
+  assert.equal(new Set(used).size,used.length,'A photograph cannot be reused for another beat');
+  assert.deepEqual([...used].sort(),[...photography.starIntroPhotoSources].sort());
+  for(const source of used)assert(fs.statSync(require('node:path').join(__dirname,'..','public',source)).size>1000,source);
 });

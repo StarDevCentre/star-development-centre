@@ -108,3 +108,28 @@
 }
 @media(max-width:350px){.star-film-chrome>span{font-size:0;gap:0}.star-film-chrome>span i{display:none}.star-film-chrome>span:before{content:'STAR';font-size:9px;letter-spacing:.1em}}
 @media(prefers-reduced-motion:reduce){.star-film .film-light-rig,.star-film .film-lens-hit,.star-film .film-particles{display:none!important}}
+
+/* Fresh photography is framed as individual youth-football moments, not repeated macros. */
+.film-motion-field{position:absolute;inset:-15%;background:radial-gradient(ellipse at 75% 20%,#294c7b55,transparent 65%),#06142d;perspective:600px;overflow:hidden}
+.film-motion-field svg{width:100%;height:100%;fill:none;stroke:#728bb855;stroke-width:1.5;transform:perspective(600px) rotateX(30deg) rotate(-20deg) scale(1.2);animation:film-new-field var(--shot-duration) cubic-bezier(.1,.8,.2,1) both}
+.film-motion-field .film-ball-route{stroke:url(#film-field-light);stroke-width:8;stroke-dasharray:100 1800;animation:film-ball-route 1.1s ease-out both}
+.film-final-field{position:absolute;inset:0 0 0 42%;overflow:hidden}.film-final-field .star-film-stroke{inset:0;width:100%;height:100%;opacity:.45}.film-final-field .film-motion-field{inset:-20%}
+.film-focus-detail{object-position:50% 38%;transform-origin:50% 40%;animation:film-young-focus .65s cubic-bezier(.1,.8,.2,1) both}
+.film-sole-photo{object-position:50% 50%;transform-origin:50% 53%;animation:film-young-action var(--shot-duration) cubic-bezier(.1,.8,.2,1) both}
+.film-touch-photo{object-position:48% 52%;transform-origin:50% 53%;animation:film-young-touch var(--shot-duration) cubic-bezier(.1,.8,.2,1) both}
+.film-sprint-photo{object-position:52% 50%;transform-origin:52% 50%;animation:film-young-track var(--shot-duration) cubic-bezier(.1,.8,.2,1) both}
+.film-cutback-photo{object-position:52% 53%;transform-origin:52% 55%;animation:film-young-action var(--shot-duration) cubic-bezier(.1,.8,.2,1) both}
+.film-macro-photo{object-position:50% 48%;transform-origin:50% 50%;animation:film-young-action var(--shot-duration) cubic-bezier(.1,.8,.2,1) both}
+.film-drive-photo{object-position:50% 50%;transform-origin:50% 55%;animation:film-young-touch var(--shot-duration) cubic-bezier(.1,.8,.2,1) both}
+.film-develop-photo{object-position:52% 52%;animation:film-young-track var(--shot-duration) cubic-bezier(.1,.8,.2,1) both}
+.film-belong-photo{object-position:50% 45%;transform-origin:50% 45%;animation:film-young-action var(--shot-duration) cubic-bezier(.1,.8,.2,1) both}
+.film-finish-photo{object-position:50% 47%;transform-origin:50% 48%;animation:film-young-track var(--shot-duration) cubic-bezier(.1,.8,.2,1) both}
+.film-impact-photo{object-position:50% 45%;transform-origin:50% 50%}.shot-impact .film-sliced-frame .star-film-photo{object-position:50% 45%}
+.shot-develop .film-side-shade{background:linear-gradient(90deg,#030a17a8,transparent 85%)}
+@keyframes film-young-action{0%{transform:scale(1.22) rotate(-3deg)}25%{transform:scale(1.04) rotate(1deg)}100%{transform:scale(1.08) rotate(0)}}
+@keyframes film-young-touch{0%{transform:scale(1.2) rotate(4deg) translateX(3%)}30%{transform:scale(1.06) rotate(-1deg)}100%{transform:scale(1.1) rotate(0)}}
+@keyframes film-young-track{0%{transform:scale(1.15) rotate(-2deg) translateX(-4%)}25%{transform:scale(1.06) rotate(1deg)}100%{transform:scale(1.12) translateX(2%)}}
+@keyframes film-young-focus{from{transform:scale(1.25) rotate(-2deg)}to{transform:scale(1.05) rotate(0)}}
+@keyframes film-new-field{from{transform:perspective(600px) rotateX(50deg) rotate(-30deg) scale(1.7)}to{transform:perspective(600px) rotateX(30deg) rotate(-16deg) scale(1.2)}}
+@keyframes film-ball-route{from{stroke-dashoffset:1600}to{stroke-dashoffset:0}}
+@media(max-width:650px){.film-final-field{inset:0 0 40%}.film-focus-detail{object-position:50% 38%}.film-sole-photo,.film-touch-photo,.film-cutback-photo,.film-macro-photo,.film-drive-photo{object-position:50% 50%}.film-sprint-photo{object-position:70% 50%}.film-develop-photo{object-position:78% 50%}.film-belong-photo{object-position:51% 45%}.film-finish-photo{object-position:50% 47%}.film-impact-photo{object-position:50% 45%}}
