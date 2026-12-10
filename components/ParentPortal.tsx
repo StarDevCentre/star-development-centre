@@ -4,6 +4,7 @@ import {useEffect,useRef,useState} from "react";
 import type {User} from "@supabase/supabase-js";
 import {supabaseBrowser} from "../lib/supabaseBrowser";
 import Link from "next/link";
+import {StarCinematicEntry} from "./StarCinematicIntro";
 import {NovaAccountSignup} from "./NovaAccountSignup";
 import {NovaGuide} from "./NovaGuide";
 import {PlayerAccountSetup} from "./PlayerAccountSetup";
@@ -220,7 +221,7 @@ export function ParentPortal({initialMode="login",initialProgramme:requestedProg
  <p className="parent-eyebrow">{mode==="signup"?"STEP 1 / YOUR PARENT ACCOUNT":mode==="reset"?"ACCOUNT HELP":mode==="update"?"ACCOUNT RECOVERY":"WELCOME BACK TO STAR"}</p>
  <h2>{mode==="signup"?"Start with you.":mode==="reset"?"Reset your password.":mode==="update"?"A new password.":"Parent sign in."}</h2>
  <p className="parent-form-intro">{mode==="signup"?"Create an account using your own details. You’ll add your player after confirming your email.":mode==="reset"?"Enter your account email and we’ll send you a reset link.":mode==="update"?"Choose a password of at least 12 characters.":"Sign in to register your player or catch up with her STAR development."}</p>
- {mode==="signup"?<NovaAccountSignup name={name} email={email} password={password} adultConfirmed={adultConfirmed} busy={busy} showPassword={showPassword} onName={setName} onEmail={setEmail} onPassword={setPassword} onAdult={setAdultConfirmed} onTogglePassword={()=>setShowPassword(v=>!v)} onSubmit={submit}/>:<>
+ {mode==="signup"?<StarCinematicEntry><NovaAccountSignup name={name} email={email} password={password} adultConfirmed={adultConfirmed} busy={busy} showPassword={showPassword} onName={setName} onEmail={setEmail} onPassword={setPassword} onAdult={setAdultConfirmed} onTogglePassword={()=>setShowPassword(v=>!v)} onSubmit={submit}/></StarCinematicEntry>:<>
 <form onSubmit={submit} className="star-portal-form parent-auth-form">
 
  {mode!=="update"&&<label>Email address<input type="email" required autoComplete="email" autoCapitalize="none" spellCheck={false} value={email} onChange={e=>setEmail(e.target.value)} maxLength={200}/></label>}
