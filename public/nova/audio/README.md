@@ -7,7 +7,7 @@ The voice's perceived age is subjective; no claim about a real speaker's age is 
 No customer names, photographs, answers, contact details or medical data are used
 in this catalogue. Playback is static MP3 served from STAR, without a TTS API.
 The displayed question may contain a player's name; the spoken version uses a
-neutral equivalent. The volume envelope drives the mouth animation.
+neutral equivalent. Nova is displayed as a still image; the legacy volume envelope is not loaded by the journey.
 
 Regenerate the authored catalogue with `node scripts/build-nova-catalogue.cjs`.
 Render it with `scripts/render-nova-audio.py --model MODEL --voices VOICE_BANK`.

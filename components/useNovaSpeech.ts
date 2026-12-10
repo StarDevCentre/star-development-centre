@@ -5,9 +5,6 @@ import {novaClipKey} from '../lib/novaNarration';
 let channel:HTMLAudioElement|null=null;
 let unlocked=false;
 let manifest:Promise<Record<string,string>>|null=null;
-let envelopes:Promise<Record<string,number[]>>|null=null;
-let levels:number[]=[];
-export function novaSpeechLevel(){return channel&&!channel.paused?(levels[Math.floor(channel.currentTime*24)]||0):0;}
 const SILENCE='data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQIAAACAgA==';
 function audio(){return channel||(channel=new Audio());}
 export function unlockNovaAudio(){
@@ -23,10 +20,9 @@ export function useNovaSpeech(transcript:string,enabled=true){
   const request=++current.current;setUnavailable(false);setBlocked(false);
   try{
    manifest??=fetch('/nova/audio/manifest.json').then(r=>{if(!r.ok)throw Error();return r.json();});
-   envelopes??=fetch('/nova/audio/envelopes.json').then(r=>r.ok?r.json():{});
-   const [clips,volume]=await Promise.all([manifest,envelopes]);if(!active.current||request!==current.current)return;
+   const clips=await manifest;if(!active.current||request!==current.current)return;
    const path=clips[novaClipKey(transcript)];if(!path)throw Error('Missing narration');
-   levels=volume[novaClipKey(transcript)]||[];url.current=path;const a=audio();a.pause();a.src=path;a.preload='auto';
+   url.current=path;const a=audio();a.pause();a.src=path;a.preload='auto';
    a.onplay=()=>{if(active.current&&request===current.current){started.current=true;setSpeaking(true);setBlocked(false);}};
    a.onended=()=>{if(active.current&&request===current.current){setSpeaking(false);started.current=true;}};
    a.onerror=()=>{if(active.current&&request===current.current){setSpeaking(false);setUnavailable(true);}};
