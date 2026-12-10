@@ -10,7 +10,14 @@ test('every adaptive question has an authored recording without including the pl
  for(const text of accountNarration)assert(keys.has(novaClipKey(text)));
  for(const stop of tourStops)assert(keys.has(novaClipKey(stop.title+' '+stop.copy)));
 });
-test('the shipped audio manifest resolves every authored prompt to a real nonempty recording and volume envelope',()=>{
- const manifest=require('../public/nova/audio/manifest.json'),envelopes=require('../public/nova/audio/envelopes.json');
- for(const c of catalogue){assert.equal(novaClipKey(c.text),c.key);assert(manifest[c.key]);assert.match(manifest[c.key],/^\/nova\/audio\/[a-f0-9]{8}\.mp3$/);assert(fs.statSync(require('node:path').join(__dirname,'../public',manifest[c.key])).size>1200);assert(envelopes[c.key].some(n=>n>0));assert(envelopes[c.key].every(n=>n>=0&&n<=1));}
+test('every authored prompt resolves to its versioned Sineád recording',()=>{
+ const manifest=require('../public/nova/audio/manifest.json');
+ assert.deepEqual(Object.keys(manifest).sort(),catalogue.map(c=>c.key).sort());
+ for(const c of catalogue){
+  assert.equal(novaClipKey(c.text),c.key);
+  assert.equal(manifest[c.key],`/nova/audio/sinead-v1/${c.key}.mp3`);
+  const recording=fs.readFileSync(require('node:path').join(__dirname,'../public',manifest[c.key]));
+  assert(recording.length>1200);
+  assert(recording.subarray(0,3).toString()==='ID3'||(recording[0]===0xff&&(recording[1]&0xe0)===0xe0),'Recording must have an MP3 header');
+ }
 });

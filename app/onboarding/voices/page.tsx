@@ -1,7 +1,20 @@
 import Link from 'next/link';
-export const metadata={title:'Nova’s chosen Irish voice',robots:{index:false,follow:false}};
-const voices=[
- {title:'Cleo',description:'Youthful Irish female voice, described as calm and conversational.',url:'https://json2video.com/ai-voices/elevenlabs/voices/0VXT7iQ2kXG7EERbbG9T/'},
- {title:'Robyn',description:'Young Irish female voice, described as casual, chatty and conversational.',url:'https://json2video.com/ai-voices/elevenlabs/voices/ehKZw5kruBt73Gytae2x/'}
-];
-export default function NovaVoices(){return <main style={{maxWidth:960,margin:'auto',padding:'40px 20px 70px',color:'#081c3a'}}><p style={{fontWeight:800,letterSpacing:2,color:'#9b6b1f'}}>MEET NOVA</p><h1 style={{fontSize:'clamp(40px,7vw,70px)',lineHeight:1.1}}>Nova’s new Irish voice.</h1><p style={{fontSize:18,lineHeight:1.7,maxWidth:680}}>Robyn has been chosen as Nova’s new voice: a relaxed, youthful female voice with a natural Irish accent. Hear her audition below.</p><div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(245px,1fr))',gap:18,margin:'30px 0'}}>{voices.map(v=><article key={v.title} style={{border:'1px solid #cda850',borderRadius:16,padding:22,background:'#fffdf7'}}><h2 style={{fontSize:32,margin:'0 0 8px'}}>{v.title}{v.title==='Robyn'?' · Chosen voice':''}</h2><p style={{fontSize:16,lineHeight:1.6,minHeight:75}}>{v.description}</p><a href={v.url} target="_blank" rel="noopener noreferrer" style={{display:'inline-block',padding:'13px 18px',background:'#081c3a',color:'#fff',borderRadius:8,fontWeight:800}}>Listen to {v.title}</a><p style={{fontSize:14,lineHeight:1.6}}>Opens a sample page. Press “Play {v.title} sample”.</p></article>)}</div><p style={{fontSize:16,lineHeight:1.6}}>These are ElevenLabs AI voice auditions hosted by JSON2Video. The journey still uses the previous recordings while Robyn’s replacement recordings are prepared.</p><Link href="/onboarding/preview" style={{display:'inline-block',padding:'15px 22px',background:'#081c3a',color:'#fff',borderRadius:8,fontWeight:800}}>Try Nova’s journey</Link></main>;}
+
+export const metadata = { title: 'Nova’s voice · Sineád', robots: { index: false, follow: false } };
+
+export default function NovaVoices() {
+  return (
+    <main style={{ maxWidth: 760, margin: 'auto', padding: '40px 20px 70px', color: '#081c3a' }}>
+      <p style={{ fontWeight: 800, letterSpacing: 2, color: '#9b6b1f' }}>MEET NOVA</p>
+      <h1 style={{ fontSize: 'clamp(40px,7vw,70px)', lineHeight: 1.1 }}>Sineád is Nova’s voice.</h1>
+      <p style={{ fontSize: 18, lineHeight: 1.7 }}>Hear Nova’s welcome in Sineád’s Irish voice. She guides families through signup and the Player Space tour.</p>
+      <section aria-label="Sineád voice sample" style={{ border: '1px solid #cda850', borderRadius: 16, padding: 24, background: '#fffdf7', margin: '30px 0' }}>
+        <h2 style={{ fontSize: 32, margin: '0 0 14px' }}>Meet Nova</h2>
+        <audio controls preload="metadata" aria-label="Listen to Nova’s welcome in Sineád’s voice" src="/nova/audio/sinead-v1/583d6974.mp3" style={{ width: '100%' }} />
+        <p style={{ fontSize: 16, lineHeight: 1.7 }}>“Hi, I’m Nova. Welcome to STAR! I’ll help you and your daughter take your first step together. We’ll start with you. What’s your name?”</p>
+        <p style={{ fontSize: 14, lineHeight: 1.6 }}>AI narration using ElevenLabs’ Sineád voice.</p>
+      </section>
+      <Link href="/onboarding/preview" style={{ display: 'inline-block', padding: '15px 22px', background: '#081c3a', color: '#fff', borderRadius: 8, fontWeight: 800 }}>Try Nova’s journey</Link>
+    </main>
+  );
+}
