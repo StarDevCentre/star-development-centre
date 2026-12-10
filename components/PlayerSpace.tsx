@@ -140,7 +140,7 @@ export function PlayerSpace({ data, userKey, onSavePractice, onRefresh, onSignOu
     finally { saving.current = false; setBusy(false); }
   }
   const trophyPreview = <PlayerTrophyCabinet key={`trophies-${id}`} awards={awards} celebrated={data.celebrated} lights={profile?.cabinet_lights ?? defaultProfile.cabinet_lights} compact={tab === "home"} onOpen={() => navigate("trophies")} onSelect={setSelectedAward} onLights={value => onUpdateProfile(id, { cabinet_lights: value })} onCelebrate={onCelebrate}/>;
-  const playerCard = <PlayerCard key={`card-${id}`} name={player?.first_name || "YOUR NAME"} playerId={id} userKey={userKey} profile={profile} unlocks={unlocks} onUpdateProfile={onUpdateProfile} demo={demo} openRequest={cardRequestPlayer.current===id?cardRequest:0}/>;
+  const playerCard = <PlayerCard lastName={player?.last_name} key={`card-${id}`} name={player?.first_name || "YOUR NAME"} playerId={id} userKey={userKey} profile={profile} unlocks={unlocks} onUpdateProfile={onUpdateProfile} demo={demo} openRequest={cardRequestPlayer.current===id?cardRequest:0}/>;
 
   function guardPreviewClick(event:React.MouseEvent<HTMLDivElement>){
     if(!readOnlyPreview)return;

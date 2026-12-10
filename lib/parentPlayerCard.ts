@@ -1,7 +1,7 @@
 import type {SupabaseClient} from '@supabase/supabase-js';
 import type {PlayerAchievement} from './achievementBadges';
 
-export type ParentCardProfile={player_id:string;shirt_name:string;shirt_number:number|null;ambition:string;photo_path:string|null};
+export type ParentCardProfile={player_id:string;shirt_name:string;shirt_number:number|null;ambition:string;photo_path:string|null;portrait_mode?:'avatar'|'photo_initials'};
 export type ParentCardGoal={player_id:string;goal:string;status:string};
 export type ParentPlayerCardData={player_id:string;profile:ParentCardProfile|null;goal:string;award:PlayerAchievement|null;photoUrl?:string};
 
@@ -16,7 +16,7 @@ export function parentPlayerCardFor(playerId:string,profile:ParentCardProfile|nu
 /** Existing guardian/player RLS governs all reads; photos stay in private storage. */
 export async function loadParentPlayerCard(db:SupabaseClient,playerId:string):Promise<ParentPlayerCardData>{
  const [profile,goals,awards]=await Promise.all([
-  db.from('player_space_profiles').select('player_id,shirt_name,shirt_number,ambition,photo_path').eq('player_id',playerId).maybeSingle(),
+  db.from('player_space_profiles').select('player_id,shirt_name,shirt_number,ambition,photo_path,portrait_mode').eq('player_id',playerId).maybeSingle(),
   db.from('player_personal_goals').select('player_id,goal,status').eq('player_id',playerId).eq('status','active').order('created_at',{ascending:false}).order('id').limit(1),
   db.from('player_achievements').select('id,player_id,title,description,awarded_on,badge_id').eq('player_id',playerId).order('awarded_on',{ascending:false}).order('created_at',{ascending:false}).order('id').limit(1)
  ]);

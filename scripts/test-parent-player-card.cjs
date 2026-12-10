@@ -61,3 +61,11 @@ test('photo mode uses her chosen photo and safely falls back to the personalised
  const photo=renderToStaticMarkup(React.createElement(ParentPlayerCard,{...props,photoMode:true,data}));assert(photo.includes('https://private.example/photo'));assert(!photo.includes('ppx-shirt'));
  const shirt=renderToStaticMarkup(React.createElement(ParentPlayerCard,{...props,photoMode:true,data:{...data,photoUrl:undefined}}));assert(shirt.includes('Personalised digital STAR shirt'));assert(!shirt.includes('/images/star-player-grass'));
 });
+
+test('Nova cards use a private photo or initials regardless of legacy shirt mode',()=>{
+ const data={...parentPlayerCardFor('p',{...profile(),portrait_mode:'photo_initials'},[],[]),photoUrl:'https://private.example/photo'};
+ const photo=renderToStaticMarkup(React.createElement(ParentPlayerCard,{...props,photoMode:false,data}));
+ assert(photo.includes('https://private.example/photo'));assert(!photo.includes('ppx-shirt'));
+ const initials=renderToStaticMarkup(React.createElement(ParentPlayerCard,{...props,data:{...data,photoUrl:undefined}}));
+ assert(initials.includes('AS'));assert(initials.includes('ps-card-initials'));assert(!initials.includes('ppx-shirt'));
+});

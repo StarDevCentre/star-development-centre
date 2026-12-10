@@ -13,13 +13,13 @@ export function ParentPlayerCard({player,programme,shirtName,shirtNumber,photoMo
 }){
  const titleId=useId(),[failedPhoto,setFailedPhoto]=useState('');
  const ownData=data?.player_id===player.id?data:null;
- const photo=photoMode&&ownData?.photoUrl&&failedPhoto!==ownData.photoUrl?ownData.photoUrl:null;
+ const photo=(photoMode||ownData?.profile?.portrait_mode==='photo_initials')&&ownData?.photoUrl&&failedPhoto!==ownData.photoUrl?ownData.photoUrl:null;
  const award=ownData?.award,badge=award?.badge_id?badgeById.get(award.badge_id):null;
  return <article className="ppx-player-card" aria-labelledby={titleId}>
   <div className="ppx-player-card-identity">
    <div className="ppx-player-card-name"><span className="ppx-player-card-label">YOUR STAR</span><h1 id={titleId} className="ppx-player-card-title">{player.first_name}<span>{player.last_name}</span></h1><span className="ppx-player-card-programme">{programme}</span><button className="ppx-player-card-customise" onClick={onCustomise}><Icon name="settings" size={16}/>Customise</button></div>
    <div className={`ppx-player-card-visual ${photo?'ppx-player-card-portrait':''}`}>
-    {photo?<img key={photo} src={photo} alt={photoAlt||`${player.first_name}’s chosen player photo`} width={240} height={280} onError={()=>setFailedPhoto(photo)}/>:<Shirt name={shirtName} number={shirtNumber}/>}
+    {photo?<img key={photo} src={photo} alt={photoAlt||`${player.first_name}’s chosen player photo`} width={240} height={280} onError={()=>setFailedPhoto(photo)}/>:ownData?.profile?.portrait_mode==='photo_initials'?<span className="ps-card-initials" aria-label="Player initials">{(player.first_name[0]+player.last_name[0]).toUpperCase()}</span>:<Shirt name={shirtName} number={shirtNumber}/>}
    </div>
   </div>
   <div className="ppx-player-card-content">

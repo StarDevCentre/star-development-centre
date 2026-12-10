@@ -39,7 +39,7 @@ export function PlayerWelcome({playerId,name,userKey,actorRole,profile,unlocks,g
   finally{saving.current=false;setBusy(false);}
  }
  const next=()=>move(Math.min(5,progress.step+1));
- if(!visible||!ready||progress.status==='completed')return null;
+ if(profile?.portrait_mode==='photo_initials'||!visible||!ready||progress.status==='completed')return null;
  return <section ref={root} tabIndex={-1} id="ps-welcome" className={`ps-welcome ${open?'ps-welcome-open ps-paper':''}`} aria-label="Welcome to Player Space">
   {!open?<div className="ps-welcome-invite"><div><span className="ps-eyebrow">MAKE THIS SPACE YOURS.</span><p>{notice||`A quick welcome journey for ${name}. Every step is optional.`}</p></div><button className="ps-action" disabled={!ready} onClick={()=>{setOpen(true);focusNext.current=true;setNotice('');setProgress(current=>({...current,status:'in_progress'}));}}>{progress.step>0||progress.status==='skipped'?'CONTINUE SETUP':'START WELCOME'}<SpaceIcon name="arrow"/></button></div>:<>
    <div className="ps-welcome-top"><span className="ps-tape">THIS SPACE IS YOURS</span><button className="ps-text-link" disabled={busy} onClick={()=>void move(progress.step,'skipped').catch(()=>{})}>Set up later ↗</button></div>
