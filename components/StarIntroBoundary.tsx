@@ -3,7 +3,7 @@
 import {useCallback, useEffect, useRef, useState, type ReactNode} from 'react';
 import {unlockNovaAudio} from './useNovaSpeech';
 
-const SEEN_KEY = 'star-cinematic-intro-v1';
+const SEEN_KEY = 'star-cinematic-intro-v2';
 type IntroControls = {complete: () => void; reducedMotion: boolean};
 
 /** Keep Nova unmounted until the opening film has completed or been skipped. */

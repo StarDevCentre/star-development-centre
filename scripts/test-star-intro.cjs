@@ -11,8 +11,8 @@ function compile(file,requireModule,globals={}){
 }
 const timeline=compile('lib/starIntroTimeline.ts',require);
 test('opening has a bounded duration, readable final hold and deterministic cut points',()=>{
-  assert(timeline.starIntroDuration>=12000&&timeline.starIntroDuration<=16000);
-  assert(timeline.starIntroShots.every(shot=>shot.duration>=650),'No strobe-like cuts');
+  assert.equal(timeline.starIntroDuration,25000,'Opening lasts 25 seconds');
+  assert(timeline.starIntroShots.every(shot=>shot.duration>=600),'Cuts remain distinct rather than rapid full-screen flashing');
   let time=0;
   timeline.starIntroShots.forEach((shot,index)=>{
     assert.equal(timeline.starIntroPosition(time).index,index);
@@ -51,4 +51,19 @@ test('replay, reduced motion and unavailable storage never prevent reaching Nova
     const h=boundary(options);h.flush();assert(h.controls);assert.equal(h.controls.reducedMotion,!!options.reduced);
     h.controls.complete();h.render();h.flush();assert.equal(h.tree.props.children,h.child);h.unmount();
   }
+});
+
+test('light effects can be switched off without skipping, and reduced motion suppresses them',()=>{
+  const states=[];let cursor=0,completed=0;
+  const hooks={...React,useRef:value=>({current:value}),useEffect(){},useState(value){const i=cursor++;if(!(i in states))states[i]=value;return[states[i],v=>states[i]=typeof v==='function'?v(states[i]):v];}};
+  const {StarCinematicIntro}=compile('components/StarCinematicIntro.tsx',name=>name==='react'?hooks:name==='react-dom'?{createPortal:node=>node}:name==='react/jsx-runtime'?require(name):name==='../lib/starIntroTimeline'?timeline:{},{document:{body:{}}});
+  function render(reducedMotion=false){cursor=0;return StarCinematicIntro({complete:()=>completed++,reducedMotion});}
+  function nodes(node){return !node||typeof node!=='object'?[]:Array.isArray(node)?node.flatMap(nodes):[node,...nodes(node.props?.children)];}
+  let tree=render();assert.equal(tree.props['data-light-fx'],true);
+  nodes(tree).find(n=>n.props?.['aria-label']==='Turn light effects off').props.onClick();
+  tree=render();assert.equal(tree.props['data-light-fx'],false);assert.equal(completed,0);
+  nodes(tree).find(n=>n.props?.['aria-label']==='Turn light effects on').props.onClick();
+  tree=render(true);assert.equal(tree.props['data-light-fx'],false);
+  assert(!nodes(tree).some(n=>n.props?.className==='film-light-toggle'));
+  assert(!nodes(tree).some(n=>n.props?.['aria-label']==='Pause introduction'));
 });
