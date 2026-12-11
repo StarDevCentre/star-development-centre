@@ -40,18 +40,18 @@ test('opening has a bounded duration, readable final hold and deterministic cut 
   assert.equal(timeline.starIntroShots.at(-1).id,'star');
   assert(timeline.starIntroShots.at(-1).duration>=2500);
 });
-function boundary({seen=false,blocked=false,reduced=false,forceReplay=false,enabled=true}={}){
-  const state=[],effects=[],listeners=new Map();let cursor=0,effectCursor=0,writes=0,tree;
+function boundary({seen=false,blocked=false,reduced=false,forceReplay=false,enabled=true,mountRoot=null}={}){
+  const state=[],effects=[],listeners=new Map();let cursor=0,effectCursor=0,writes=0,tree,observer;
   const document={body:{style:{overflow:'auto'}}};
   const window={sessionStorage:{getItem(){if(blocked)throw Error('blocked');return seen?'seen':null;},setItem(){if(blocked)throw Error('blocked');writes++;}},matchMedia(){return {matches:reduced,addEventListener(){},removeEventListener(){}};},addEventListener:(key,fn)=>listeners.set(key,fn),removeEventListener:key=>listeners.delete(key)};
   const hooks={...React,useState(value){const i=cursor++;if(!(i in state))state[i]=typeof value==='function'?value():value;return[state[i],value=>state[i]=typeof value==='function'?value(state[i]):value];},useRef(value){const i=cursor++;if(!(i in state))state[i]={current:value};return state[i];},useCallback(fn){cursor++;return fn;},useEffect(fn,deps){const i=effectCursor++;const old=effects[i];if(!old||deps.some((d,j)=>d!==old.deps[j]))effects[i]={deps,fn,cleanup:old?.cleanup,pending:true};}};
   let controls;
-  const {StarIntroBoundary}=compile('components/StarIntroBoundary.tsx',name=>name==='react'?hooks:name==='react/jsx-runtime'?require(name):{unlockNovaAudio(){}},{window,document});
+  const {StarIntroBoundary}=compile('components/StarIntroBoundary.tsx',name=>name==='react'?hooks:name==='react/jsx-runtime'?require(name):{unlockNovaAudio(){}},{window,document,MutationObserver:class {constructor(callback){observer=this;this.callback=callback;this.active=false;}observe(){this.active=true;}disconnect(){this.active=false;}}});
   const child=React.createElement('input',{'aria-label':'Nova question'});
-  function render(){cursor=effectCursor=0;tree=StarIntroBoundary({children:child,forceReplay,enabled,intro:c=>{controls=c;return React.createElement('dialog');}});return tree;}
+  function render(){cursor=effectCursor=0;tree=StarIntroBoundary({children:child,forceReplay,enabled,intro:c=>{controls=c;return React.createElement('dialog');}});if(tree.props.ref)tree.props.ref.current=mountRoot;return tree;}
   function flush(){for(const entry of effects)if(entry?.pending){entry.cleanup?.();entry.pending=false;entry.cleanup=entry.fn();}render();}
   render();
-  return {render,flush,child,document,listeners,get controls(){return controls;},get tree(){return tree;},get writes(){return writes;},unmount(){for(const entry of effects)entry?.cleanup?.();}};
+  return {render,flush,child,document,listeners,mutate(){if(observer?.active)observer.callback();},get observing(){return observer?.active??false;},get controls(){return controls;},get tree(){return tree;},get writes(){return writes;},unmount(){for(const entry of effects)entry?.cleanup?.();}};
 }
 test('Nova is gated until completion, duplicate completion writes once, and scrolling is restored',()=>{
   const h=boundary();assert.notEqual(h.tree.props.children,h.child);
@@ -78,6 +78,17 @@ test('a fresh assessment entry replays a previously seen intro once before openi
   h.render();h.flush();
   assert.equal(h.tree.props.children,h.child,'The film does not restart while answering Nova');
   assert.equal(h.writes,1);h.unmount();
+});
+test('film completion waits for account checks, then brings Nova and her answer into view once',()=>{
+  let ready=false,focused=0,scrolled=0;
+  const conversation={scrollIntoView(options){assert.equal(options.block,'start');scrolled++;}};
+  const question={matches:()=>true,focus(options){assert.equal(options.preventScroll,true);focused++;},closest:()=>conversation};
+  const heading={focus(){assert.fail('Nova must take priority over the surrounding portal heading');}};
+  const root={querySelector(selector){if(!ready)return null;return selector==='.journey-question'?question:heading;}};
+  const h=boundary({mountRoot:root});h.flush();h.flush();h.controls.complete();h.render();h.flush();
+  assert.equal(focused,0);assert.equal(h.observing,true,'Keep waiting while the account is loading');
+  ready=true;h.mutate();assert.equal(focused,1);assert.equal(scrolled,1);assert.equal(h.observing,false);
+  h.mutate();h.render();h.flush();assert.equal(focused,1,'Later form updates must not steal focus');h.unmount();
 });
 
 test('every photographic beat uses a distinct available image, including the three split panels',()=>{

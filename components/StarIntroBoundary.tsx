@@ -53,12 +53,25 @@ export function StarIntroBoundary({children, intro, forceReplay = false, enabled
 
   useEffect(() => {
     if (phase !== 'journey' || !shouldFocus.current) return;
-    shouldFocus.current = false;
-    const target = journey.current?.querySelector<HTMLElement>('.journey-question, h1, h2, input, button');
-    if (target) {
+    const root = journey.current;
+    if (!root) return;
+    // Account checks can finish after the film. Wait for the actual screen
+    // instead of losing the focus request on its temporary loading message.
+    const focusJourney = () => {
+      if (!shouldFocus.current) return true;
+      const target = root.querySelector<HTMLElement>('.journey-question')
+        ?? root.querySelector<HTMLElement>('h1, h2, input, button');
+      if (!target) return false;
+      shouldFocus.current = false;
       if (!target.matches('input, button, [tabindex]')) target.tabIndex = -1;
       target.focus({preventScroll: true});
-    }
+      (target.closest<HTMLElement>('.journey-conversation') ?? target).scrollIntoView({block: 'start', behavior: 'auto'});
+      return true;
+    };
+    if (focusJourney()) return;
+    const observer = new MutationObserver(() => {if (focusJourney()) observer.disconnect();});
+    observer.observe(root, {childList: true, subtree: true});
+    return () => observer.disconnect();
   }, [phase]);
 
   if (phase === 'checking') return <div role="status" aria-label="Opening your STAR journey" style={{minHeight:'100svh', background:'#030a17'}} />;
