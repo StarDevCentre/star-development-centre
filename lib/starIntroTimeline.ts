@@ -80,6 +80,37 @@ export const starIntroBeats = [
   {at:24754, strength:0.067, snare:true},
 ] as const;
 
+// The lighter percussion between the main hits, measured independently of cuts.
+export const starIntroSecondaryBeats = [
+  {at:389, strength:0.059}, {at:888, strength:0.115},
+  {at:1352, strength:0.129}, {at:1851, strength:0.262},
+  {at:2340, strength:0.280}, {at:2799, strength:0.364},
+  {at:3293, strength:0.302}, {at:3786, strength:0.406},
+  {at:4255, strength:0.271}, {at:4714, strength:0.412},
+  {at:5213, strength:0.461}, {at:5682, strength:0.598},
+  {at:6196, strength:0.632}, {at:6660, strength:0.303},
+  {at:7104, strength:0.095}, {at:7638, strength:0.370},
+  {at:8107, strength:0.447}, {at:8580, strength:0.339},
+  {at:9084, strength:0.378}, {at:9528, strength:0.425},
+  {at:10042, strength:0.395}, {at:10536, strength:0.462},
+  {at:11020, strength:0.371}, {at:11459, strength:0.270},
+  {at:11998, strength:0.382}, {at:12452, strength:0.282},
+  {at:12946, strength:0.468}, {at:13424, strength:0.565},
+  {at:13923, strength:0.380}, {at:14387, strength:0.345},
+  {at:14866, strength:0.330}, {at:15355, strength:0.433},
+  {at:15864, strength:0.461}, {at:16283, strength:0.264},
+  {at:16817, strength:0.350}, {at:17271, strength:0.651},
+  {at:17760, strength:0.733}, {at:18249, strength:0.510},
+  {at:18742, strength:0.476}, {at:19211, strength:0.379},
+  {at:19690, strength:0.497}, {at:20184, strength:0.525},
+  {at:20623, strength:0.267}, {at:21137, strength:0.475},
+  {at:21646, strength:0.416}, {at:22115, strength:0.414},
+  {at:22589, strength:0.329}, {at:23083, strength:0.282},
+  {at:23576, strength:0.217}, {at:24045, strength:0.154},
+  {at:24524, strength:0.069},
+] as const;
+const percussionCues = [...starIntroBeats, ...starIntroSecondaryBeats].sort((a,b)=>a.at-b.at);
+
 export function starIntroPosition(elapsed:number) {
   let start=0;
   for(let index=0; index<starIntroShots.length; index++) {
@@ -89,12 +120,21 @@ export function starIntroPosition(elapsed:number) {
   return {index:starIntroShots.length-1, start:starIntroDuration-starIntroShots.at(-1)!.duration};
 }
 
-/** A localised light pulse, with a fast attack and a 190ms release. */
+function lightEnvelope(age:number, attack:number, hold:number, release:number) {
+  if(age<0)return 0;
+  if(age<attack)return age/attack;
+  if(age<attack+hold)return 1;
+  return Math.max(0,1-(age-attack-hold)/release)**2;
+}
+
+/** Broad, punchy main flashes and shorter, softer percussion strobes. */
 export function starIntroAccent(elapsed:number) {
   let index=-1;
   for(let i=0;i<starIntroBeats.length && starIntroBeats[i].at<=elapsed;i++)index=i;
-  if(index<0)return {power:0,side:0,snare:false};
-  const beat=starIntroBeats[index],age=elapsed-beat.at;
-  const envelope=age<18?age/18:Math.max(0,1-(age-18)/190)**2;
-  return {power:envelope*beat.strength,side:index%2,snare:beat.snare};
+  let secondaryIndex=-1;
+  for(let i=0;i<percussionCues.length && percussionCues[i].at<=elapsed;i++)secondaryIndex=i;
+  const beat=starIntroBeats[index],secondary=percussionCues[secondaryIndex];
+  const power=beat?lightEnvelope(elapsed-beat.at,8,34,110)*Math.min(1,beat.strength*1.55):0;
+  const secondaryPower=secondary?lightEnvelope(elapsed-secondary.at,6,12,48)*Math.min(.36,secondary.strength*.55):0;
+  return {power,side:Math.max(0,index)%2,snare:beat?.snare??false,secondaryPower,secondarySide:Math.max(0,secondaryIndex)%2};
 }

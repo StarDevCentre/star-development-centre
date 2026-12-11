@@ -133,3 +133,22 @@ test('cut points follow measured musical hits and light envelopes return to dark
   assert.equal(timeline.starIntroAccent(0).power,0);
   assert(fs.statSync(require('node:path').join(__dirname,'..','public',timeline.starIntroAudio)).size>100000);
 });
+test('hard hits have a stronger held flash while secondary percussion gives brief, milder interleaved strobes',()=>{
+  assert.equal(timeline.starIntroSecondaryBeats.length,timeline.starIntroBeats.length-1);
+  timeline.starIntroSecondaryBeats.forEach((beat,index)=>{
+    assert(beat.at>timeline.starIntroBeats[index].at+150);
+    assert(beat.at<timeline.starIntroBeats[index+1].at-150);
+    const hit=timeline.starIntroAccent(beat.at+10);
+    assert.equal(hit.power,0,'The offbeat does not trigger a hard flash');
+    assert(hit.secondaryPower>0&&hit.secondaryPower<=.36);
+    assert.equal(timeline.starIntroAccent(beat.at+75).secondaryPower,0,'Secondary flashes release quickly');
+  });
+  for(const beat of timeline.starIntroBeats){
+    const hit=timeline.starIntroAccent(beat.at+18);
+    assert(hit.power>hit.secondaryPower*2,'Hard hits remain visually dominant');
+    assert.equal(timeline.starIntroAccent(beat.at+34).power,hit.power,'The main flash lasts across display frames');
+    assert(hit.power<=1);
+  }
+  assert.equal(timeline.starIntroAccent(0).secondaryPower,0);
+  assert.equal(timeline.starIntroAccent(25000).secondaryPower,0);
+});

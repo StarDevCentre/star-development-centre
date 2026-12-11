@@ -102,6 +102,8 @@ export function StarCinematicIntro({complete,reducedMotion}:{complete:()=>void;r
       root?.style.setProperty('--beat-left',String(accent.side===0?accent.power:0));
       root?.style.setProperty('--beat-right',String(accent.side===1?accent.power:0));
       root?.style.setProperty('--beat-snare',String(accent.snare?accent.power:0));
+      root?.style.setProperty('--secondary-left',String(accent.secondarySide===0?accent.secondaryPower:0));
+      root?.style.setProperty('--secondary-right',String(accent.secondarySide===1?accent.secondaryPower:0));
       // CSS camera moves and transitions use the same media clock, including their delays.
       const active=stage.current;
       if(active?.dataset.shot===starIntroShots[position.index].id){
@@ -140,7 +142,7 @@ export function StarCinematicIntro({complete,reducedMotion}:{complete:()=>void;r
       <div className="film-particles">{Array.from({length:12},(_,i)=><i key={i} style={{'--particle':i} as CSSProperties}/>)}</div>
       <div className="star-film-grain"/>
     </div>
-    <div className="film-beat-lights" aria-hidden="true"><i/><i/><b/></div>
+    <div className="film-beat-lights" aria-hidden="true"><span className="film-beat-impact"/><i/><i/><b/><span className="film-secondary-strobes"><i/><i/></span></div>
     {!started&&!reducedMotion&&<div className="film-start"><div><span>STAR DEVELOPMENT CENTRE</span><h1>MAKE IT<br/><em>YOUR GAME.</em></h1><p>Roxette · Dangerous</p><button type="button" autoFocus disabled={!ready} onClick={()=>void start()}>{ready?'Play film with sound ↗':'Preparing your film…'}</button><button type="button" disabled={!ready} onClick={()=>void start(true)}>Play without sound</button>{audioError&&<p role="status">The music could not start. Try again or play without sound.</p>}</div></div>}
     {started&&audioError&&<div className="film-audio-error" role="status"><p>The music could not play.</p><button type="button" onClick={()=>{setSilent(true);setPaused(false);setWaiting(false);setAudioError(false);}}>Continue without sound</button><button type="button" onClick={finish}>Meet Nova →</button></div>}
     {(started&&waiting&&!paused)&&<p className="star-film-loading" role="status">Loading music…</p>}
