@@ -2,7 +2,7 @@
 
 import {useEffect, useRef, useState, type CSSProperties, type ReactNode} from 'react';
 import {createPortal} from 'react-dom';
-import {starIntroDuration, starIntroPosition, starIntroShots} from '../lib/starIntroTimeline';
+import {starIntroAccent, starIntroAudio, starIntroDuration, starIntroPosition, starIntroShots} from '../lib/starIntroTimeline';
 import {starIntroPhotography as photos, starIntroPhotoSources} from '../lib/starIntroPhotography';
 import {StarIntroBoundary} from './StarIntroBoundary';
 import './star-cinematic-intro.css';
@@ -29,14 +29,25 @@ function PitchMotion(){
   return <div className="film-motion-field"><svg viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="film-field-light"><stop stopColor="#f0be48"/><stop offset="1" stopColor="#728bb8"/></linearGradient></defs><path d="M70 600V90h860v510H70M500 90v510M70 240h140v210H70m860 0H790V240h140"/><circle cx="500" cy="350" r="120"/><path className="film-ball-route" d="M40 590Q360 100 960 220"/></svg></div>;
 }
 
-/** A silent, original motion sequence. Nova mounts only after this dialog closes. */
+/** Original football imagery choreographed to the supplied recording. Nova mounts afterwards. */
 export function StarCinematicIntro({complete,reducedMotion}:{complete:()=>void;reducedMotion:boolean}) {
   const dialog=useRef<HTMLDialogElement>(null), progress=useRef<HTMLDivElement>(null);
+  const media=useRef<HTMLAudioElement>(null), stage=useRef<HTMLDivElement>(null);
   const elapsed=useRef(0), previous=useRef<number|null>(null), current=useRef(-1);
   const [ready,setReady]=useState(false),[paused,setPaused]=useState(false),[hidden,setHidden]=useState(false),[shot,setShot]=useState(0);
-  const [lightFx,setLightFx]=useState(true);
-  const stopped=paused||hidden||reducedMotion;
+  const [lightFx,setLightFx]=useState(true),[started,setStarted]=useState(false),[muted,setMuted]=useState(false);
+  const [silent,setSilent]=useState(false),[waiting,setWaiting]=useState(false),[audioError,setAudioError]=useState(false);
+  const stopped=!started||paused||hidden||waiting||reducedMotion;
 
+  const finish=()=>{media.current?.pause();complete();};
+  const start=async(withoutSound=false)=>{
+    if(!ready)return;
+    setAudioError(false);
+    if(withoutSound){setSilent(true);setStarted(true);return;}
+    const audio=media.current;
+    if(!audio)return;
+    try{await audio.play();setStarted(true);}catch{setAudioError(true);}
+  };
   useEffect(()=>{
     const node=dialog.current;
     node?.showModal();
@@ -52,36 +63,65 @@ export function StarCinematicIntro({complete,reducedMotion}:{complete:()=>void;r
       img.onload=decoded;img.onerror=()=>resolve();img.src=src;
       if(img.complete)decoded();
     }));
-    // An unavailable photo must never trap someone outside their registration.
     const fallback=window.setTimeout(()=>{if(active)setReady(true);},3000);
     void Promise.all(images).then(()=>{if(active)setReady(true);});
     return()=>{active=false;window.clearTimeout(fallback);};
   },[]);
   useEffect(()=>{
+    const audio=media.current;
+    return()=>{audio?.pause();};
+  },[]);
+  useEffect(()=>{
+    if(!started||silent)return;
+    const audio=media.current;
+    if(!audio)return;
+    if(paused||hidden||reducedMotion){audio.pause();return;}
+    void audio.play().catch(()=>{setPaused(true);setAudioError(true);});
+  },[started,silent,paused,hidden,reducedMotion]);
+  useEffect(()=>{
     previous.current=null;
     if(!ready||stopped)return;
     let frame=0;
     const tick=(now:number)=>{
-      // Use wall-clock time so a slow device cannot stretch the opening.
-      // Visibility changes reset this clock, preserving intentional tab pauses.
-      if(previous.current!==null)elapsed.current+=Math.max(now-previous.current,0);
-      previous.current=now;
-      if(elapsed.current>=starIntroDuration){complete();return;}
+      if(silent){
+        if(previous.current!==null)elapsed.current+=Math.max(now-previous.current,0);
+        previous.current=now;
+      }else{
+        // Never advance pictures while the recording is buffering or paused.
+        const audio=media.current;
+        if(!audio||audio.paused||audio.readyState<2){frame=requestAnimationFrame(tick);return;}
+        elapsed.current=audio.currentTime*1000;
+      }
+      if(elapsed.current>=starIntroDuration){media.current?.pause();complete();return;}
       const position=starIntroPosition(elapsed.current);
       if(position.index!==current.current){current.current=position.index;setShot(position.index);}
       progress.current?.style.setProperty('--film-progress',String(elapsed.current/starIntroDuration));
+      const accent=starIntroAccent(elapsed.current);
+      const root=dialog.current;
+      root?.style.setProperty('--beat-power',String(accent.power));
+      root?.style.setProperty('--beat-left',String(accent.side===0?accent.power:0));
+      root?.style.setProperty('--beat-right',String(accent.side===1?accent.power:0));
+      root?.style.setProperty('--beat-snare',String(accent.snare?accent.power:0));
+      // CSS camera moves and transitions use the same media clock, including their delays.
+      const active=stage.current;
+      if(active?.dataset.shot===starIntroShots[position.index].id){
+        for(const animation of active.getAnimations({subtree:true})){
+          animation.pause();animation.currentTime=elapsed.current-position.start;
+        }
+      }
       frame=requestAnimationFrame(tick);
     };
     frame=requestAnimationFrame(tick);
     return()=>{cancelAnimationFrame(frame);previous.current=null;};
-  },[ready,stopped,complete]);
+  },[ready,stopped,silent,complete]);
 
   const selected=reducedMotion?starIntroShots.at(-1)!:starIntroShots[shot];
   const id=selected.id;
-  return createPortal(<dialog ref={dialog} className="star-film" aria-label="Welcome to STAR" aria-describedby="star-film-description" onCancel={e=>{e.preventDefault();complete();}} data-paused={stopped||!ready} data-reduced={reducedMotion} data-light-fx={lightFx&&!reducedMotion}>
-    <p id="star-film-description" className="star-film-sr">A 25-second silent football introduction with fast motion and brief stadium light effects. Use Light FX to turn the light effects off, or skip at any time to meet Nova.</p>
-    <header className="star-film-chrome"><span>STAR <i/> SOMERSET</span><div>{!reducedMotion&&<button type="button" className="film-light-toggle" onClick={()=>setLightFx(value=>!value)} aria-pressed={lightFx} aria-label={lightFx?'Turn light effects off':'Turn light effects on'}>Light FX <b>{lightFx?'ON':'OFF'}</b></button>}{!reducedMotion&&<button type="button" onClick={()=>setPaused(value=>!value)} aria-label={paused?'Play introduction':'Pause introduction'}>{paused?'Play':'Pause'}</button>}<button type="button" autoFocus onClick={complete}>Skip intro <span aria-hidden="true">↗</span></button></div></header>
-    <div key={id} className={`star-film-shot shot-${id}`} style={{'--shot-duration':`${selected.duration}ms`} as CSSProperties} aria-hidden="true">
+  return createPortal(<dialog ref={dialog} className="star-film" aria-label="Welcome to STAR" aria-describedby="star-film-description" onCancel={e=>{e.preventDefault();finish();}} data-paused={stopped||!ready} data-started={started} data-shot={id} data-reduced={reducedMotion} data-light-fx={lightFx&&!reducedMotion}>
+    <p id="star-film-description" className="star-film-sr">A 25-second football introduction set to Roxette — Dangerous, with fast motion and beat-synchronised stadium lights. Play with sound or choose silent playback. Light FX turns the lighting effects off. You can skip at any time to meet Nova.</p>
+    <header className="star-film-chrome"><span>STAR <i/> SOMERSET</span><div>{!reducedMotion&&<button type="button" className="film-light-toggle" onClick={()=>setLightFx(value=>!value)} aria-pressed={lightFx} aria-label={lightFx?'Turn light effects off':'Turn light effects on'}>Light FX <b>{lightFx?'ON':'OFF'}</b></button>}{started&&!reducedMotion&&<button type="button" onClick={()=>setPaused(value=>!value)} aria-label={paused?'Play introduction':'Pause introduction'}>{paused?'Play':'Pause'}</button>}{started&&!silent&&<button type="button" className="film-sound-toggle" aria-label={muted?'Unmute music':'Mute music'} aria-pressed={!muted} onClick={()=>{const next=!muted;setMuted(next);if(media.current)media.current.muted=next;}}>{muted?'Sound OFF':'Sound ON'}</button>}<button type="button" onClick={finish}>Skip intro <span aria-hidden="true">↗</span></button></div></header>
+    <audio ref={media} src={starIntroAudio} preload="auto" onWaiting={()=>setWaiting(true)} onPlaying={()=>setWaiting(false)} onCanPlay={()=>setWaiting(false)} onEnded={finish} onError={()=>{setAudioError(true);if(started){setPaused(true);setWaiting(false);}}}/>
+    <div ref={stage} data-shot={id} key={id} className={`star-film-shot shot-${id}`} style={{'--shot-duration':`${selected.duration}ms`} as CSSProperties} aria-hidden="true">
       {id==='ignition'&&<><PitchMotion/><div className="film-shutter-blades"/><h1 className="film-ignition-type">YOUR<br/><em>GAME.</em></h1><Stroke/></>}
       {(id==='sole'||id==='touch'||id==='detail')&&<><Picture src={photos[id as 'sole'|'touch'|'detail']} className={id==='sole'?'film-sole-photo':id==='touch'?'film-touch-photo':'film-macro-photo'}/><div className="film-scan-line"/>{id!=='touch'&&<span className="star-film-caption">{id==='sole'?'OWN THE BALL.':'EVERY DETAIL.'}</span>}</>}
       {id==='focus'&&<><Picture src={photos.focus} className="film-focus-detail"/><div className="film-edge-marks"/><span className="star-film-caption">LOCK IN.</span></>}
@@ -97,12 +137,14 @@ export function StarCinematicIntro({complete,reducedMotion}:{complete:()=>void;r
       {id==='achieve'&&<><Picture src={photos.achieve} className="film-achieve-photo"/><div className="film-side-shade"/><h1 className="film-single-word">ACHIEVE<span>.</span></h1><Stroke/></>}
       {id==='words'&&<><h1 className="film-word-stack">BELIEVE.<br/><em>DEVELOP.</em><br/>ACHIEVE.</h1><div className="film-stripes"/></>}
       {id==='star'&&<><div className="film-final-field"><PitchMotion/><Stroke circle/></div><div className="film-end-panel"><img className="film-official-logo" src={logo} alt=""/><div className="film-end-rule"/><h1>YOUR JOURNEY<br/><em>STARTS HERE.</em></h1><p>BELIEVE. DEVELOP. ACHIEVE.</p></div><div className="film-end-stripes"/></>}
-      <div className="film-light-rig"><i/><i/><i/></div>
-      <div className="film-lens-hit"/>
       <div className="film-particles">{Array.from({length:12},(_,i)=><i key={i} style={{'--particle':i} as CSSProperties}/>)}</div>
       <div className="star-film-grain"/>
     </div>
+    <div className="film-beat-lights" aria-hidden="true"><i/><i/><b/></div>
+    {!started&&!reducedMotion&&<div className="film-start"><div><span>STAR DEVELOPMENT CENTRE</span><h1>MAKE IT<br/><em>YOUR GAME.</em></h1><p>Roxette · Dangerous</p><button type="button" autoFocus disabled={!ready} onClick={()=>void start()}>{ready?'Play film with sound ↗':'Preparing your film…'}</button><button type="button" disabled={!ready} onClick={()=>void start(true)}>Play without sound</button>{audioError&&<p role="status">The music could not start. Try again or play without sound.</p>}</div></div>}
+    {started&&audioError&&<div className="film-audio-error" role="status"><p>The music could not play.</p><button type="button" onClick={()=>{setSilent(true);setPaused(false);setWaiting(false);setAudioError(false);}}>Continue without sound</button><button type="button" onClick={finish}>Meet Nova →</button></div>}
+    {(started&&waiting&&!paused)&&<p className="star-film-loading" role="status">Loading music…</p>}
     {(!ready&&!reducedMotion)&&<p className="star-film-loading" role="status">Opening your STAR journey…</p>}
-    <footer className="star-film-footer"><span>{reducedMotion?'WELCOME TO STAR':'BELIEVE. DEVELOP. ACHIEVE.'}</span>{(id==='star'||reducedMotion)&&<button type="button" onClick={complete}>Meet Nova <span aria-hidden="true">→</span></button>}<div ref={progress} className="star-film-progress"><div/></div></footer>
+    <footer className="star-film-footer"><span>{reducedMotion?'WELCOME TO STAR':'BELIEVE. DEVELOP. ACHIEVE.'}</span>{(id==='star'||reducedMotion)&&<button type="button" onClick={finish}>Meet Nova <span aria-hidden="true">→</span></button>}<div ref={progress} className="star-film-progress"><div/></div></footer>
   </dialog>,document.body);
 }

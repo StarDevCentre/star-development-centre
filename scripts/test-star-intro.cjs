@@ -85,3 +85,51 @@ test('every photographic beat uses a distinct available image, including the thr
   assert.deepEqual([...used].sort(),[...photography.starIntroPhotoSources].sort());
   for(const source of used)assert(fs.statSync(require('node:path').join(__dirname,'..','public',source)).size>1000,source);
 });
+
+function filmHarness({rejectAudio=false}={}){
+  const state=[],effects=[],frames=new Map(),listeners=new Map(),timers=[];let cursor=0,ec=0,nextFrame=0,tree,completed=0;
+  const style={values:{},setProperty(k,v){this.values[k]=v;}};
+  const animation={currentTime:0,pause(){}};
+  const stage={dataset:{},getAnimations(){return[animation];}};
+  const audio={currentTime:0,readyState:4,paused:true,muted:false,play(){if(rejectAudio)return Promise.reject(Error('blocked'));this.paused=false;return Promise.resolve();},pause(){this.paused=true;}};
+  const dialog={style,showModal(){},close(){}};
+  const document={body:{},hidden:false,addEventListener:(k,f)=>listeners.set(k,f),removeEventListener:k=>listeners.delete(k)};
+  const window={setTimeout:f=>{timers.push(f);return timers.length;},clearTimeout(){}};
+  const hooks={...React,useState(v){const i=cursor++;if(!(i in state))state[i]=v;return[state[i],v=>state[i]=typeof v==='function'?v(state[i]):v];},useRef(v){const i=cursor++;if(!(i in state))state[i]={current:v};return state[i];},useEffect(fn,deps){const i=ec++,old=effects[i];if(!old||deps.some((v,j)=>v!==old.deps[j]))effects[i]={deps,fn,cleanup:old?.cleanup,pending:true};}};
+  const {StarCinematicIntro}=compile('components/StarCinematicIntro.tsx',name=>name==='react'?hooks:name==='react-dom'?{createPortal:n=>n}:name==='react/jsx-runtime'?require(name):name==='../lib/starIntroTimeline'?timeline:name==='../lib/starIntroPhotography'?photography:{},{document,window,Image:class{complete=false;},requestAnimationFrame:fn=>{frames.set(++nextFrame,fn);return nextFrame;},cancelAnimationFrame:id=>frames.delete(id)});
+  const complete=()=>completed++;
+  function nodes(n){return !n||typeof n!=='object'?[]:Array.isArray(n)?n.flatMap(nodes):[n,...nodes(n.props?.children)];}
+  function render(){cursor=ec=0;tree=StarCinematicIntro({complete,reducedMotion:false});for(const n of nodes(tree))if(n.props?.ref){n.props.ref.current=n.type==='audio'?audio:n.type==='dialog'?dialog:n.props['data-shot']?(stage.dataset.shot=n.props['data-shot'],stage):{style};}return tree;}
+  function flush(){for(const e of effects)if(e?.pending){e.cleanup?.();e.pending=false;e.cleanup=e.fn();}render();}
+  function button(label){return nodes(tree).find(n=>n.type==='button'&&(n.props['aria-label']===label||nodes(n).some(x=>x.props?.children===label)||n.props.children===label));}
+  render();flush();timers.forEach(f=>f());render();flush();
+  return {audio,stage,animation,style,document,render,flush,button,get tree(){return tree;},get completed(){return completed;},tick(now){const pending=[...frames.values()];frames.clear();pending.forEach(f=>f(now));render();},hide(value){document.hidden=value;listeners.get('visibilitychange')();render();flush();},unmount(){effects.forEach(e=>e.cleanup?.());}};
+}
+test('the recording drives cuts, camera positions and light cues, including buffering and pause/resume',async()=>{
+  const h=filmHarness();assert.equal(h.audio.paused,true,'No sound before a user gesture');
+  h.button('Play film with sound ↗').props.onClick();await new Promise(setImmediate);h.render();h.flush();
+  h.audio.currentTime=8.9;h.tick(100);h.tick(116);
+  assert.equal(h.stage.dataset.shot,'strike');assert(Math.abs(h.animation.currentTime-75)<1);
+  const before=h.style.values['--film-progress'];
+  h.audio.readyState=1;h.tick(5000);assert.equal(h.style.values['--film-progress'],before,'Buffering freezes the picture');h.audio.readyState=4;
+  h.button('Pause introduction').props.onClick();h.render();h.flush();assert.equal(h.audio.paused,true);
+  h.tick(6000);assert.equal(h.style.values['--film-progress'],before);
+  h.button('Play introduction').props.onClick();h.render();h.flush();await new Promise(setImmediate);assert.equal(h.audio.paused,false);
+  h.audio.currentTime=12.7;h.tick(6020);assert.equal(h.stage.dataset.shot,'kit');
+  h.button('Mute music').props.onClick();h.render();assert.equal(h.audio.muted,true);
+  h.hide(true);assert.equal(h.audio.paused,true);h.hide(false);await new Promise(setImmediate);assert.equal(h.audio.paused,false);
+  h.audio.currentTime=25;h.tick(7000);assert.equal(h.completed,1);assert.equal(h.audio.paused,true);h.unmount();
+});
+test('an audio playback rejection leaves an explicit silent route and never blocks Skip',async()=>{
+  const h=filmHarness({rejectAudio:true});h.button('Play film with sound ↗').props.onClick();await new Promise(setImmediate);h.render();h.flush();
+  assert.equal(h.tree.props['data-started'],false);
+  h.button('Play without sound').props.onClick();h.render();h.flush();h.tick(100);h.tick(4200);assert.equal(h.stage.dataset.shot,'game');
+  h.unmount();assert.equal(h.audio.paused,true);
+});
+test('cut points follow measured musical hits and light envelopes return to darkness between beats',()=>{
+  for(const s of timeline.starIntroShots.slice(1))assert(s.duration>0);
+  let at=0;for(const shot of timeline.starIntroShots){if(at)assert(timeline.starIntroBeats.some(b=>Math.abs(b.at-at)<=1));at+=shot.duration;}
+  for(const beat of timeline.starIntroBeats){assert(timeline.starIntroAccent(beat.at+18).power>0);assert.equal(timeline.starIntroAccent(beat.at+240).power,0);}
+  assert.equal(timeline.starIntroAccent(0).power,0);
+  assert(fs.statSync(require('node:path').join(__dirname,'..','public',timeline.starIntroAudio)).size>100000);
+});
