@@ -54,21 +54,6 @@ test('replay, reduced motion and unavailable storage never prevent reaching Nova
   }
 });
 
-test('light effects can be switched off without skipping, and reduced motion suppresses them',()=>{
-  const states=[];let cursor=0,completed=0;
-  const hooks={...React,useRef:value=>({current:value}),useEffect(){},useState(value){const i=cursor++;if(!(i in states))states[i]=value;return[states[i],v=>states[i]=typeof v==='function'?v(states[i]):v];}};
-  const {StarCinematicIntro}=compile('components/StarCinematicIntro.tsx',name=>name==='react'?hooks:name==='react-dom'?{createPortal:node=>node}:name==='react/jsx-runtime'?require(name):name==='../lib/starIntroTimeline'?timeline:{},{document:{body:{}}});
-  function render(reducedMotion=false){cursor=0;return StarCinematicIntro({complete:()=>completed++,reducedMotion});}
-  function nodes(node){return !node||typeof node!=='object'?[]:Array.isArray(node)?node.flatMap(nodes):[node,...nodes(node.props?.children)];}
-  let tree=render();assert.equal(tree.props['data-light-fx'],true);
-  nodes(tree).find(n=>n.props?.['aria-label']==='Turn light effects off').props.onClick();
-  tree=render();assert.equal(tree.props['data-light-fx'],false);assert.equal(completed,0);
-  nodes(tree).find(n=>n.props?.['aria-label']==='Turn light effects on').props.onClick();
-  tree=render(true);assert.equal(tree.props['data-light-fx'],false);
-  assert(!nodes(tree).some(n=>n.props?.className==='film-light-toggle'));
-  assert(!nodes(tree).some(n=>n.props?.['aria-label']==='Pause introduction'));
-});
-
 test('every photographic beat uses a distinct available image, including the three split panels',()=>{
   let shot=0;
   const hooks={...React,useRef:value=>({current:value}),useEffect(){},useState(value){return[value===0?shot:value,()=>{}];}};
@@ -86,7 +71,7 @@ test('every photographic beat uses a distinct available image, including the thr
   for(const source of used)assert(fs.statSync(require('node:path').join(__dirname,'..','public',source)).size>1000,source);
 });
 
-function filmHarness({rejectAudio=false}={}){
+function filmHarness({rejectAudio=false,reducedMotion=false}={}){
   const state=[],effects=[],frames=new Map(),listeners=new Map(),timers=[];let cursor=0,ec=0,nextFrame=0,tree,completed=0;
   const style={values:{},setProperty(k,v){this.values[k]=v;}};
   const animation={currentTime:0,pause(){}};
@@ -99,32 +84,51 @@ function filmHarness({rejectAudio=false}={}){
   const {StarCinematicIntro}=compile('components/StarCinematicIntro.tsx',name=>name==='react'?hooks:name==='react-dom'?{createPortal:n=>n}:name==='react/jsx-runtime'?require(name):name==='../lib/starIntroTimeline'?timeline:name==='../lib/starIntroPhotography'?photography:{},{document,window,Image:class{complete=false;},requestAnimationFrame:fn=>{frames.set(++nextFrame,fn);return nextFrame;},cancelAnimationFrame:id=>frames.delete(id)});
   const complete=()=>completed++;
   function nodes(n){return !n||typeof n!=='object'?[]:Array.isArray(n)?n.flatMap(nodes):[n,...nodes(n.props?.children)];}
-  function render(){cursor=ec=0;tree=StarCinematicIntro({complete,reducedMotion:false});for(const n of nodes(tree))if(n.props?.ref){n.props.ref.current=n.type==='audio'?audio:n.type==='dialog'?dialog:n.props['data-shot']?(stage.dataset.shot=n.props['data-shot'],stage):{style};}return tree;}
+  function render(){cursor=ec=0;tree=StarCinematicIntro({complete,reducedMotion});for(const n of nodes(tree))if(n.props?.ref){n.props.ref.current=n.type==='audio'?audio:n.type==='dialog'?dialog:n.props['data-shot']?(stage.dataset.shot=n.props['data-shot'],stage):{style};}return tree;}
   function flush(){for(const e of effects)if(e?.pending){e.cleanup?.();e.pending=false;e.cleanup=e.fn();}render();}
-  function button(label){return nodes(tree).find(n=>n.type==='button'&&(n.props['aria-label']===label||nodes(n).some(x=>x.props?.children===label)||n.props.children===label));}
+  function textContent(n){return n==null||typeof n==='boolean'?'':typeof n==='string'?n:Array.isArray(n)?n.map(textContent).join(''):textContent(n.props?.children);}
+  function button(label){return nodes(tree).find(n=>n.type==='button'&&(n.props['aria-label']===label||textContent(n).replace(/[↗→]/g,'').trim()===label));}
   render();flush();timers.forEach(f=>f());render();flush();
-  return {audio,stage,animation,style,document,render,flush,button,get tree(){return tree;},get completed(){return completed;},tick(now){const pending=[...frames.values()];frames.clear();pending.forEach(f=>f(now));render();},hide(value){document.hidden=value;listeners.get('visibilitychange')();render();flush();},unmount(){effects.forEach(e=>e.cleanup?.());}};
+  return {audio,stage,animation,style,document,render,flush,button,allowAudio(){rejectAudio=false;},mediaEvent(name){nodes(tree).find(n=>n.type==='audio').props[name]();},get buttons(){return nodes(tree).filter(n=>n.type==='button');},get tree(){return tree;},get completed(){return completed;},tick(now){const pending=[...frames.values()];frames.clear();pending.forEach(f=>f(now));render();},hide(value){document.hidden=value;listeners.get('visibilitychange')();render();flush();},unmount(){effects.forEach(e=>e.cleanup?.());}};
 }
-test('the recording drives cuts, camera positions and light cues, including buffering and pause/resume',async()=>{
+test('the preparation screen defaults to sound and keeps the FX choice when the control-free film starts',async()=>{
   const h=filmHarness();assert.equal(h.audio.paused,true,'No sound before a user gesture');
-  h.button('Play film with sound ↗').props.onClick();await new Promise(setImmediate);h.render();h.flush();
+  assert.equal(h.buttons.length,2,'Only Begin and the FX choice are offered');
+  assert(h.button("Let's Begin"));assert(h.button('Turn FX Off'));
+  h.button('Turn FX Off').props.onClick();h.render();
+  assert.equal(h.tree.props['data-light-fx'],false);assert.equal(h.completed,0);
+  h.button("Let's Begin").props.onClick();await new Promise(setImmediate);h.render();h.flush();
+  assert.equal(h.audio.paused,false);assert.equal(h.audio.muted,false);
+  assert.equal(h.tree.props['data-light-fx'],false,'The preparation choice lasts throughout playback');
+  assert.equal(h.buttons.length,0,'There are no button controls during the film');
+  h.audio.currentTime=24;h.tick(100);assert.equal(h.buttons.length,0,'The final frame adds no further prompt');
+  h.unmount();assert.equal(h.audio.paused,true);
+});
+test('the recording drives cuts and light cues, pauses when hidden and opens Nova immediately at the end',async()=>{
+  const h=filmHarness();h.button("Let's Begin").props.onClick();await new Promise(setImmediate);h.render();h.flush();
   h.audio.currentTime=8.9;h.tick(100);h.tick(116);
   assert.equal(h.stage.dataset.shot,'strike');assert(Math.abs(h.animation.currentTime-75)<1);
   const before=h.style.values['--film-progress'];
   h.audio.readyState=1;h.tick(5000);assert.equal(h.style.values['--film-progress'],before,'Buffering freezes the picture');h.audio.readyState=4;
-  h.button('Pause introduction').props.onClick();h.render();h.flush();assert.equal(h.audio.paused,true);
+  h.hide(true);assert.equal(h.audio.paused,true);
   h.tick(6000);assert.equal(h.style.values['--film-progress'],before);
-  h.button('Play introduction').props.onClick();h.render();h.flush();await new Promise(setImmediate);assert.equal(h.audio.paused,false);
+  h.hide(false);await new Promise(setImmediate);assert.equal(h.audio.paused,false);
   h.audio.currentTime=12.7;h.tick(6020);assert.equal(h.stage.dataset.shot,'kit');
-  h.button('Mute music').props.onClick();h.render();assert.equal(h.audio.muted,true);
-  h.hide(true);assert.equal(h.audio.paused,true);h.hide(false);await new Promise(setImmediate);assert.equal(h.audio.paused,false);
-  h.audio.currentTime=25;h.tick(7000);assert.equal(h.completed,1);assert.equal(h.audio.paused,true);h.unmount();
+  h.audio.currentTime=25;h.tick(7000);assert.equal(h.completed,1);assert.equal(h.audio.paused,true);
+  h.mediaEvent('onEnded');assert.equal(h.completed,1,'Media end and animation end cannot complete twice');h.unmount();
 });
-test('an audio playback rejection leaves an explicit silent route and never blocks Skip',async()=>{
-  const h=filmHarness({rejectAudio:true});h.button('Play film with sound ↗').props.onClick();await new Promise(setImmediate);h.render();h.flush();
-  assert.equal(h.tree.props['data-started'],false);
-  h.button('Play without sound').props.onClick();h.render();h.flush();h.tick(100);h.tick(4200);assert.equal(h.stage.dataset.shot,'game');
-  h.unmount();assert.equal(h.audio.paused,true);
+test('a blocked audio start can be retried without introducing a silent-play choice',async()=>{
+  const h=filmHarness({rejectAudio:true});h.button("Let's Begin").props.onClick();await new Promise(setImmediate);h.render();h.flush();
+  assert.equal(h.tree.props['data-started'],false);assert.equal(h.buttons.length,2);assert(!h.button('Play without sound'));
+  h.allowAudio();h.button("Let's Begin").props.onClick();await new Promise(setImmediate);h.render();h.flush();
+  assert.equal(h.tree.props['data-started'],true);assert.equal(h.audio.paused,false);assert.equal(h.buttons.length,0);h.unmount();
+});
+test('reduced motion goes directly to Nova from Begin and a media failure during the film cannot trap the user',async()=>{
+  const reduced=filmHarness({reducedMotion:true});assert.equal(reduced.tree.props['data-light-fx'],false);
+  assert(!reduced.button('Turn FX Off'));reduced.button("Let's Begin").props.onClick();
+  assert.equal(reduced.completed,1);assert.equal(reduced.audio.paused,true);reduced.unmount();
+  const h=filmHarness();h.button("Let's Begin").props.onClick();await new Promise(setImmediate);h.render();h.flush();
+  h.mediaEvent('onError');assert.equal(h.completed,1);assert.equal(h.audio.paused,true);h.unmount();
 });
 test('cut points follow measured musical hits and light envelopes return to darkness between beats',()=>{
   for(const s of timeline.starIntroShots.slice(1))assert(s.duration>0);
