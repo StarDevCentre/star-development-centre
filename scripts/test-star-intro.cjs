@@ -11,6 +11,13 @@ function compile(file,requireModule,globals={}){
 }
 const timeline=compile('lib/starIntroTimeline.ts',require);
 const photography=compile('lib/starIntroPhotography.ts',require);
+test('shared intro and former preview links enter live parent signup instead of a fictional form',()=>{
+  for(const file of ['app/onboarding/intro/page.tsx','app/onboarding/preview/page.tsx']){
+    const redirect=destination=>{throw Object.assign(Error('redirect'),{destination});};
+    const page=compile(file,name=>name==='next/navigation'?{redirect}:require(name));
+    assert.throws(()=>page.default(),error=>error.destination==='/parent-portal?mode=signup#parent-account');
+  }
+});
 test('opening has a bounded duration, readable final hold and deterministic cut points',()=>{
   assert.equal(timeline.starIntroDuration,25000,'Opening lasts 25 seconds');
   assert(timeline.starIntroShots.every(shot=>shot.duration>=600),'Cuts remain distinct rather than rapid full-screen flashing');
