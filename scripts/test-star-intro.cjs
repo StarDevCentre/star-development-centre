@@ -18,6 +18,16 @@ test('shared intro and former preview links enter live parent signup instead of 
     assert.throws(()=>page.default(),error=>error.destination==='/parent-portal?mode=signup#parent-account');
   }
 });
+test('public signup gates the entire live portal before account checks, while normal login stays direct',async()=>{
+  const page=compile('app/parent-portal/page.tsx',name=>name==='react/jsx-runtime'?require(name):name.includes('StarCinematicIntro')?{StarCinematicEntry:'FilmEntry'}:name.includes('ParentPortal')?{ParentPortal:'LivePortal'}:name.includes('ParentAppChrome')?{ParentMobileHeader:'MobileHeader'}:name.includes('programmeOptions')?{programmeSignInReturn:()=>undefined}:{programmes:[]});
+  function nodes(n){return !n||typeof n!=='object'?[]:Array.isArray(n)?n.flatMap(nodes):[n,...nodes(n.props?.children)];}
+  const signup=nodes(await page.default({searchParams:Promise.resolve({mode:'signup'})}));
+  const gate=signup.find(n=>n.type==='FilmEntry');assert(gate?.props.forceReplay,'Prior previews cannot skip the assessment film');
+  assert.equal(gate.props.children.type,'LivePortal','Account checks and signed-in screens mount after the film');
+  assert.equal(gate.props.children.props.introEnabled,false,'The account form cannot start a second film');
+  const login=nodes(await page.default({searchParams:Promise.resolve({})}));
+  assert(!login.some(n=>n.type==='FilmEntry'),'Normal parent login is not an assessment entry');
+});
 test('opening has a bounded duration, readable final hold and deterministic cut points',()=>{
   assert.equal(timeline.starIntroDuration,25000,'Opening lasts 25 seconds');
   assert(timeline.starIntroShots.every(shot=>shot.duration>=600),'Cuts remain distinct rather than rapid full-screen flashing');
@@ -59,6 +69,15 @@ test('replay, reduced motion and unavailable storage never prevent reaching Nova
     const h=boundary(options);h.flush();assert(h.controls);assert.equal(h.controls.reducedMotion,!!options.reduced);
     h.controls.complete();h.render();h.flush();assert.equal(h.tree.props.children,h.child);h.unmount();
   }
+});
+test('a fresh assessment entry replays a previously seen intro once before opening live Nova',()=>{
+  const h=boundary({seen:true,forceReplay:true});h.flush();h.flush();
+  assert.notEqual(h.tree.props.children,h.child,'An earlier visit cannot bypass this assessment opening');
+  h.controls.complete();h.render();h.flush();
+  assert.equal(h.tree.props.children,h.child);
+  h.render();h.flush();
+  assert.equal(h.tree.props.children,h.child,'The film does not restart while answering Nova');
+  assert.equal(h.writes,1);h.unmount();
 });
 
 test('every photographic beat uses a distinct available image, including the three split panels',()=>{

@@ -36,7 +36,7 @@ type FamilyData={owner:string;loaded:boolean;loading:boolean;failed:boolean;play
 const emptyFamily:FamilyData={owner:"",loaded:false,loading:false,failed:false,players:[],goals:[],assessments:[],reports:[],sessions:[],positions:[]};
 type Registration=ParentRegistration;
 type AuthMode="login"|"signup"|"confirm"|"reset"|"update";
-export function ParentPortal({initialMode="login",initialProgramme:requestedProgramme="",returnTo}:{initialMode?:"login"|"signup"|"reset";initialProgramme?:string;returnTo?:"/programmes#compare"|"/find-your-programme"}){
+export function ParentPortal({initialMode="login",initialProgramme:requestedProgramme="",returnTo,introEnabled=true}:{initialMode?:"login"|"signup"|"reset";initialProgramme?:string;returnTo?:"/programmes#compare"|"/find-your-programme";introEnabled?:boolean}){
  const supabase=supabaseBrowser;
  const [user,setUser]=useState<User|null>(null),[ready,setReady]=useState(false);
  const accountIdentity=useRef("");accountIdentity.current=user?.id||"";
@@ -221,7 +221,7 @@ export function ParentPortal({initialMode="login",initialProgramme:requestedProg
  <p className="parent-eyebrow">{mode==="signup"?"STEP 1 / YOUR PARENT ACCOUNT":mode==="reset"?"ACCOUNT HELP":mode==="update"?"ACCOUNT RECOVERY":"WELCOME BACK TO STAR"}</p>
  <h2>{mode==="signup"?"Start with you.":mode==="reset"?"Reset your password.":mode==="update"?"A new password.":"Parent sign in."}</h2>
  <p className="parent-form-intro">{mode==="signup"?"Create an account using your own details. You’ll add your player after confirming your email.":mode==="reset"?"Enter your account email and we’ll send you a reset link.":mode==="update"?"Choose a password of at least 12 characters.":"Sign in to register your player or catch up with her STAR development."}</p>
- {mode==="signup"?<StarCinematicEntry><NovaAccountSignup name={name} email={email} password={password} adultConfirmed={adultConfirmed} busy={busy} showPassword={showPassword} onName={setName} onEmail={setEmail} onPassword={setPassword} onAdult={setAdultConfirmed} onTogglePassword={()=>setShowPassword(v=>!v)} onSubmit={submit}/></StarCinematicEntry>:<>
+ {mode==="signup"?<StarCinematicEntry enabled={introEnabled} forceReplay><NovaAccountSignup name={name} email={email} password={password} adultConfirmed={adultConfirmed} busy={busy} showPassword={showPassword} onName={setName} onEmail={setEmail} onPassword={setPassword} onAdult={setAdultConfirmed} onTogglePassword={()=>setShowPassword(v=>!v)} onSubmit={submit}/></StarCinematicEntry>:<>
 <form onSubmit={submit} className="star-portal-form parent-auth-form">
 
  {mode!=="update"&&<label>Email address<input type="email" required autoComplete="email" autoCapitalize="none" spellCheck={false} value={email} onChange={e=>setEmail(e.target.value)} maxLength={200}/></label>}

@@ -60,6 +60,7 @@ function form(h){return find(h,n=>n.type==='form')}
 const event={preventDefault(){}};
 (async()=>{
  const h=harness('components/ParentPortal.tsx',{initialMode:'signup',initialProgramme:'prestige'});await h.flush();
+ assert(find(h,n=>n.props?.forceReplay===true),'A fresh public signup must show the film even after an earlier preview');
  assert(text(h.tree).includes('Start with you.'));assert(text(h.tree).includes('STAR Prestige'));
  let signupFlow=find(h,n=>n.props?.onAdult);signupFlow.props.onName('QA Parent');signupFlow.props.onEmail('parent@example.invalid');signupFlow.props.onPassword('fixture password long enough');signupFlow.props.onAdult(true);h.render();
  await find(h,n=>n.props?.onAdult).props.onSubmit(event);h.render();
