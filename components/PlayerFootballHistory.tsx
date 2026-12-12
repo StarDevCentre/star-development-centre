@@ -33,7 +33,8 @@ type Card = (typeof trailblazers)[number] | (typeof sparks)[number] | (typeof sp
 type Edition = "sparks"|"trailblazers"|"unknown"|"under-five";
 type Progress = {card_id:number; score:number; retry_at:string|null; earned_at:string|null};
 
-export function PlayerFootballHistory({playerId, preview}: {playerId:string; preview:boolean}) {
+export type HistorySnapshot = {edition:Edition; progress:Progress[]};
+export function PlayerFootballHistory({playerId, preview, ownerHistory}: {playerId:string; preview:boolean; ownerHistory?:HistorySnapshot}) {
   const [edition,setEdition] = useState<Edition|null>(preview?"trailblazers":null);
   const [progress,setProgress] = useState<Record<number,Progress>>({});
   const [load,setLoad] = useState<"loading"|"ready"|"error">(preview?"ready":"loading");
@@ -53,6 +54,9 @@ export function PlayerFootballHistory({playerId, preview}: {playerId:string; pre
   const [now,setNow] = useState(() => Date.now());
 
   useEffect(() => {
+    if (ownerHistory) {
+      setEdition(ownerHistory.edition);setProgress(Object.fromEntries(ownerHistory.progress.map(row=>[row.card_id,row])));setLoad("ready");return;
+    }
     if (preview) return;
     const controller = new AbortController();
     async function readProgress() {
@@ -68,9 +72,12 @@ export function PlayerFootballHistory({playerId, preview}: {playerId:string; pre
       setProgress(Object.fromEntries(response.data.map(row => [row.card_id,row])));
       setLoad("ready");
     }
-    void readProgress().catch(() => {if (!controller.signal.aborted) setLoad("error");});
-    return () => controller.abort();
-  },[playerId,preview,loadAttempt]);
+    let running=false;
+    const refresh=()=>{if(running||document.visibilityState==="hidden")return;running=true;void readProgress().catch(()=>{if(!controller.signal.aborted)setLoad("error");}).finally(()=>{running=false;});};
+    refresh();const timer=window.setInterval(refresh,15000);
+    window.addEventListener("focus",refresh);document.addEventListener("visibilitychange",refresh);
+    return ()=>{controller.abort();window.clearInterval(timer);window.removeEventListener("focus",refresh);document.removeEventListener("visibilitychange",refresh);};
+  },[playerId,preview,loadAttempt,ownerHistory]);
 
   const active = selected ? progress[selected.id] : undefined;
   const deadline = active?.retry_at ? Date.parse(active.retry_at) : 0;
@@ -106,7 +113,7 @@ export function PlayerFootballHistory({playerId, preview}: {playerId:string; pre
   }
   async function submit(event:FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!selected || !supabaseBrowser || preview || sending.current || question!==selected.questions.length-1 || choices.filter(Number.isInteger).length !== selected.questions.length) return;
+    if (!selected || !supabaseBrowser || preview || ownerHistory || sending.current || question!==selected.questions.length-1 || choices.filter(Number.isInteger).length !== selected.questions.length) return;
     sending.current=true;setBusy(true);setError("");
     try {
       const {data,error:rpcError} = await supabaseBrowser.rpc("submit_football_history_quiz",{
@@ -202,7 +209,7 @@ export function PlayerFootballHistory({playerId, preview}: {playerId:string; pre
             {"furtherReading" in selected && selected.furtherReading.map(({url,label}) => <a key={url} href={url} target="_blank" rel="noreferrer">{label} ↗</a>)}
           </div>
           {active?.earned_at ? <button type="button" className="ps-history-primary" onClick={() => {setMode("card");setSide("front");}}>View my card</button>
-            : preview ? <p>Sign in to your own Player Space to take the quiz and earn this card.</p>
+            : (preview || ownerHistory) ? <p>Sign in to your own Player Space to take the quiz and earn this card.</p>
             : remaining > 0 ? <p className="ps-history-notice">Retry in <time>{Math.floor(remaining/60)}:{String(remaining%60).padStart(2,"0")}</time>. You can explore another story while you wait.</p>
             : <button type="button" className="ps-history-primary" disabled={load!=="ready"} onClick={() => {setMode("quiz");if (result) {setChoices([]);setQuestion(0);}setResult(null);focusHeading();}}>{!result && choices.some(Number.isInteger)?"Continue quiz":`Start the ${questionCount}-question quiz`}</button>}
         </>}
