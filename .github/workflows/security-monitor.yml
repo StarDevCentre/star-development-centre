@@ -1,0 +1,52 @@
+name: STAR security monitor
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'package.json'
+      - 'package-lock.json'
+      - 'next.config.ts'
+      - 'scripts/test-security-headers.mjs'
+      - 'scripts/check-live-security.mjs'
+      - '.github/workflows/security-monitor.yml'
+  pull_request:
+    paths:
+      - 'package.json'
+      - 'package-lock.json'
+      - 'next.config.ts'
+      - 'scripts/test-security-headers.mjs'
+      - 'scripts/check-live-security.mjs'
+      - '.github/workflows/security-monitor.yml'
+  schedule:
+    - cron: '25 7 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  dependencies-and-headers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '24'
+      - name: Check lockfile against security advisories
+        run: npm audit --package-lock-only --ignore-scripts --audit-level=moderate
+      - name: Test security configuration
+        run: node --test scripts/test-security-headers.mjs
+  production-security:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '24'
+      - name: Check live HTTPS and security headers
+        run: node scripts/check-live-security.mjs
