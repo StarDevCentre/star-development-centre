@@ -19,7 +19,7 @@ test('finder keeps group requests within group provision at every supported age'
     const matches=findProgrammeMatches(age,'group');
     assert.deepEqual(matches.map(p=>p.slug),age<=10?['sparks']:age<=16?['development']:[]);
     const groups=groupSessions.filter(g=>age>=g.minAge&&age<=g.maxAge);
-    assert.equal(groups.length,age<=16?1:0);
+    assert.equal(groups.length,age<=10?2:age<=16?1:0);
   }
 });
 test('individual goals lead with One to One Coaching when eligible; all suggestions respect age limits',()=>{
@@ -40,6 +40,7 @@ test('programme enquiries preserve valid selection and age without trusting arbi
   assert.equal(programmeEnquiryHref('flyers',8),'/contact?programme=flyers&age=8');
   assert.equal(programmeEnquiryHref('unrecognised',99),'/contact');
   assert.equal(programmeEnquiryHref('sparks',6,'sparks-5-7'),'/contact?programme=sparks&age=6&session=sparks-5-7');
+  assert.equal(programmeEnquiryHref('sparks',9,'sparks-pawlett-8-10'),'/contact?programme=sparks&age=9&session=sparks-pawlett-8-10');
   assert.equal(programmeEnquiryHref('prestige',14,'sparks-5-7'),'/contact?programme=prestige&age=14');
 });
 const route=path.resolve('app/api/programme-prices/route.ts');
