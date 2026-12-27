@@ -3,7 +3,7 @@ import {createContext, useContext, type ReactNode} from "react";
 
 type Price = {slug: string; title: string; price: string; unit: string; options: string[]};
 const prices: Price[] = [
-  {slug:"sparks",title:"STAR Sparks",price:"£5",unit:"per 45-minute session",options:["Pay as you go."]},
+  {slug:"sparks",title:"STAR Sparks",price:"£5",unit:"per 60-minute session",options:["Pay as you go."]},
   {slug:"development",title:"Development Groups",price:"£5",unit:"per 45-minute session",options:["Pay as you go."]},
   {slug:"one-to-one",title:"One to One Coaching",price:"£35",unit:"per 60-minute session",options:["Pay per session. No full programme commitment."]},
   {slug:"flyers",title:"STAR Flyers",price:"£375",unit:"upfront · 16 weeks",options:["Or three payments totalling £380."]},
