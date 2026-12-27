@@ -8,6 +8,7 @@ const pages={
  '/':['app/page.tsx','components/HomeExperience.tsx'],
  '/our-approach':['app/our-approach/page.tsx','components/ApproachExample.tsx'],
  '/inclusion':['app/inclusion/page.tsx'],
+ '/safeguarding':['app/safeguarding/page.tsx'],
  '/coaches':['app/coaches/page.tsx'],
  '/pathways':['app/pathways/page.tsx','components/PathwayExplorer.tsx'],
  '/contact':['app/contact/page.tsx'],

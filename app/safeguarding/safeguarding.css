@@ -1,0 +1,60 @@
+.assurance-page{--assurance-navy:#071326;--assurance-gold:#e3c783;--assurance-cream:#f2ede2;--assurance-red:#d71434;background:var(--assurance-navy);color:#f7f4ed}
+.assurance-page h1,.assurance-page h2,.assurance-page h3{line-height:1.04;letter-spacing:-.02em;margin:0 0 18px}
+.assurance-page h1{font-size:clamp(64px,7.8vw,110px);font-weight:800}
+.assurance-page h1 span{color:var(--assurance-gold)}
+.assurance-page h2{font-size:clamp(42px,5.2vw,70px);font-weight:700}
+.assurance-page h3{font-size:clamp(25px,2.7vw,36px);font-weight:700}
+.assurance-page p{line-height:1.7;margin:0 0 16px;font-size:16px}
+.assurance-page a:focus-visible{outline:3px solid var(--assurance-gold);outline-offset:5px}
+.assurance-hero{padding:36px 0 76px;background:radial-gradient(ellipse at 85% 25%,#25405c90,transparent 60%),var(--assurance-navy)}
+.assurance-breadcrumb{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:44px;font-size:12px;color:#b8c6d7}
+.assurance-breadcrumb a{text-decoration:underline;text-underline-offset:3px;color:inherit}
+.assurance-hero-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:52px;align-items:center}
+.assurance-intro{max-width:660px;color:#c6d2e1;font-size:18px!important}
+.assurance-actions{display:flex;flex-wrap:wrap;align-items:center;gap:20px;margin-top:26px}
+.assurance-button{display:inline-flex;align-items:center;justify-content:space-between;gap:24px;min-height:54px;padding:15px 22px;background:var(--assurance-red);border:1px solid #ec5a71;border-radius:3px;color:white!important;font-size:14px;font-weight:800;text-decoration:none}
+.assurance-button:hover{background:#ad102b}
+.assurance-inline-link,.assurance-page article a,.assurance-page .assurance-section-lead a,.assurance-report a{text-decoration:underline;text-underline-offset:4px;font-weight:700;color:inherit}
+.assurance-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid #e3c78355;background:#0e1e32}
+.assurance-facts>div{min-height:150px;padding:24px;display:flex;flex-direction:column;justify-content:center;border:1px solid #e3c78322}
+.assurance-facts strong{font-family:"Barlow Condensed",sans-serif;font-size:clamp(35px,4.5vw,57px);line-height:1;color:var(--assurance-gold);font-weight:800}
+.assurance-facts span{margin-top:12px;font-size:13px;color:#d6dfeb;line-height:1.45}
+.assurance-section{padding:72px 0;scroll-margin-top:100px}
+.assurance-documents,.assurance-policy-index{background:var(--assurance-cream);color:#14243b}
+.assurance-section-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;margin-bottom:28px}
+.assurance-section-heading>div{max-width:720px}
+.assurance-section-heading p,.assurance-note{color:#405267}
+.assurance-section-heading .assurance-review{font-size:13px;min-width:180px;padding-left:17px;border-left:3px solid #9b3340}
+.assurance-document-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.assurance-document{padding:28px;display:flex;flex-direction:column;align-items:flex-start;background:#fff;border:1px solid #c9c2b4;border-radius:4px}
+.assurance-document-primary{background:var(--assurance-navy);color:#fff;border-color:var(--assurance-navy)}
+.assurance-doc-format{font-size:12px;font-weight:700;line-height:1.5;margin-bottom:22px;color:#526176}
+.assurance-document-primary .assurance-doc-format{color:var(--assurance-gold)}
+.assurance-document h3{font-size:35px}
+.assurance-document p{font-size:15px;margin:0 0 25px}
+.assurance-download{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:auto;border-top:1px solid #a8a8a870;padding-top:18px;color:#172943!important}
+.assurance-document-primary .assurance-download{color:var(--assurance-gold)!important}
+.assurance-note{font-size:13px!important;margin:20px 0 0!important}
+.assurance-section-lead{max-width:790px}
+.assurance-standards .assurance-section-lead{color:#c6d2e1}
+.assurance-standard-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:30px}
+.assurance-standard-grid article{padding:28px;border:1px solid #e3c78340;background:#102039}
+.assurance-standard-grid h3{color:var(--assurance-gold)}
+.assurance-standard-grid p{color:#d5dfeb}
+.assurance-standard-grid a{color:var(--assurance-gold)!important;font-size:14px}
+.assurance-policy-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:42px;list-style:decimal;margin:34px 0 0;padding-left:32px}
+.assurance-policy-list li{padding:16px 0;border-bottom:1px solid #c9c2b4}
+.assurance-policy-list li::marker{font-weight:800;color:#8f2638}
+.assurance-policy-list h3{font-size:27px;margin-bottom:8px}
+.assurance-policy-list p{font-size:14px;color:#405267;margin:0}
+.assurance-report{background:#102039}
+.assurance-report-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:54px;align-items:start}
+.assurance-report p{color:#d5dfeb}
+.assurance-report a{color:var(--assurance-gold)}
+.assurance-emergency{padding:28px;background:#071326;border-top:4px solid var(--assurance-red)}
+.assurance-emergency p:last-child{margin-bottom:0}
+.assurance-clubs{border-top:1px solid #e3c78340}
+.assurance-club-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:36px;align-items:center}
+.assurance-club-grid p{color:#d5dfeb}
+@media(max-width:900px){.assurance-hero-grid,.assurance-report-grid,.assurance-club-grid{grid-template-columns:1fr;gap:28px}.assurance-document-grid{grid-template-columns:1fr}.assurance-document h3{font-size:34px}.assurance-hero{padding-bottom:48px}.assurance-section{padding:50px 0}}
+@media(max-width:600px){.assurance-hero h1{font-size:clamp(50px,11vw,68px)}.assurance-facts>div{min-height:115px;padding:16px}.assurance-section-heading{display:block}.assurance-standard-grid,.assurance-policy-list{grid-template-columns:1fr}.assurance-section-heading .assurance-review{margin-top:18px}.assurance-document,.assurance-standard-grid article,.assurance-emergency{padding:22px}.assurance-breadcrumb{margin-bottom:28px}.assurance-actions{align-items:flex-start}.assurance-section{scroll-margin-top:75px}}
