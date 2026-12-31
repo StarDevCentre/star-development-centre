@@ -1,10 +1,12 @@
 "use client";
 
 import {useState, useRef, useEffect} from "react";
-import {Plane} from "./Plane";
+import {Jet, Wings} from "./Plane";
 import skills from "./skills.json";
 
-function Drill({activity}:{activity:(typeof skills)[number]["stops"][number]}){
+const stages=["Take-off","Climb","Cruise","Landing"];
+
+function Drill({activity,onPlay}:{activity:(typeof skills)[number]["stops"][number];onPlay:()=>void}){
   const [run,setRun]=useState(0);
   const route=useRef<SVGPathElement>(null);
   const ball=useRef<SVGGElement>(null);
@@ -59,7 +61,7 @@ function Drill({activity}:{activity:(typeof skills)[number]["stops"][number]}){
           <path d="M0 -8V-4M-8 3-4 1M8 3 4 1M0 8 3 4M0 8-3 4" stroke="#082854" strokeWidth="1"/>
       </g>
     </svg>
-    <button type="button" className="ff-replay" onClick={()=>setRun(n=>n+1)}>
+    <button type="button" className="ff-replay" onClick={()=>{setRun(n=>n+1);onPlay()}}>
       <span aria-hidden="true">{run?"↻":"▶"}</span>
       <span className="ff-motion">{run?"Play again":"Play the move"}</span>
       <span className="ff-step">{run%5===4?"Back to start":"Step through the move"}</span>
@@ -70,33 +72,48 @@ function Drill({activity}:{activity:(typeof skills)[number]["stops"][number]}){
 export default function FlightPlan(){
   const [skillIndex,setSkill]=useState(0);
   const [stop,setStop]=useState(0);
+  // The logbook is just this visit's set of demonstrations, not a player record.
+  const [played,setPlayed]=useState<string[]>([]);
   const skill=skills[skillIndex];
   const activity=skill.stops[stop];
+  const counts=skills.map(item=>item.stops.filter((_,i)=>played.includes(item.id+i)).length);
+  const earned=counts[skillIndex]===skill.stops.length;
+  const allEarned=counts.every((count,i)=>count===skills[i].stops.length);
+  function logMove(){
+    const key=skill.id+stop;
+    setPlayed(log=>log.includes(key)?log:[...log,key]);
+  }
   return <section className="ff-flight" id="flight-plan" aria-labelledby="ff-plan-title">
     <div className="ff-wrap">
       <div className="ff-plan-intro">
-        <div><p className="ff-label">For the player</p><h2 id="ff-plan-title">Your flight plan<span>.</span></h2></div>
-        <p>Pick a skill you’d love to improve. Visit the four stops to try a game for each part of your journey.</p>
+        <div><p className="ff-label">You’re the pilot</p><h2 id="ff-plan-title">Your flight plan<span>.</span></h2></div>
+        <p>Pick a skill and play all four moves to earn your wings. Can you collect all four pairs in one visit?</p>
       </div>
       <div className="ff-pass">
+        <div className="ff-logbook" data-earned={earned}>
+          <span><Wings/>Pilot’s logbook</span>
+          <strong role="status" aria-atomic="true">{allEarned?"All four pairs of wings earned!":earned?skill.label+" wings earned!":skill.label+" · "+counts[skillIndex]+" of 4 played"}</strong>
+        </div>
         <div className="ff-skills" role="group" aria-label="Pick a football skill">
           {skills.map((item,i)=><button type="button" key={item.id} aria-pressed={i===skillIndex} aria-controls="ff-activity"
+            aria-label={item.label+(counts[i]===item.stops.length?", wings earned":", "+counts[i]+" of 4 moves played")}
             onClick={()=>{setSkill(i);setStop(0)}}>
-            <span aria-hidden="true">{i===skillIndex?"✓":"0"+(i+1)}</span>{item.label}
+            {counts[i]===item.stops.length?<Wings/>:<span aria-hidden="true">{i===skillIndex?"✓":"0"+(i+1)}</span>}{item.label}
           </button>)}
         </div>
         <div className="ff-stops" role="group" aria-label="Choose a four-week stage">
-          <div className="ff-route" aria-hidden="true"><span style={{width:(stop/3*100)+"%"}}><Plane/></span></div>
+          <div className="ff-route" aria-hidden="true"><span style={{width:(stop/3*100)+"%"}}><Jet/></span></div>
           {skill.stops.map((s,i)=><button key={i} type="button" aria-controls="ff-activity"
-            aria-pressed={stop===i} aria-label={"Weeks "+(i*4+1)+" to "+(i*4+4)+". "+s.title} onClick={()=>setStop(i)}>
-            <span className="ff-point" aria-hidden="true"/><span>Weeks </span>{i*4+1}–{i*4+4}
+            aria-pressed={stop===i} aria-label={stages[i]+", weeks "+(i*4+1)+" to "+(i*4+4)+". "+s.title+(played.includes(skill.id+i)?", played":"")} onClick={()=>setStop(i)}>
+            <span className="ff-point" aria-hidden="true"/><b>{stages[i]}</b>
+            <span className="ff-weeks">{played.includes(skill.id+i)?"✓ ":""}Weeks {i*4+1}–{i*4+4}</span>
           </button>)}
         </div>
         <div className="ff-activity" id="ff-activity">
-          <Drill key={skill.id+stop} activity={activity}/>
+          <Drill key={skill.id+stop} activity={activity} onPlay={logMove}/>
           <div className="ff-task">
             <div aria-live="polite" aria-atomic="true">
-              <p className="ff-label">{skill.label} <span>/</span> Stop {stop+1} of 4</p>
+              <p className="ff-label">{skill.label} <span>/</span> {stages[stop]}</p>
               <h3>{activity.title}</h3>
               <p>{activity.try}</p>
               <p className="ff-ask"><span aria-hidden="true">?</span>{activity.ask}</p>

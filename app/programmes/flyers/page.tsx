@@ -6,7 +6,7 @@ import {pageMetadata,siteOrigin} from "../../../lib/siteMetadata";
 import {flyers} from "../../../lib/siteData";
 import {programmeEnquiryHref} from "../../../lib/programmeOptions";
 import FlightPlan from "./FlightPlan";
-import {Plane} from "./Plane";
+import {Plane, Jet, Wings} from "./Plane";
 import "./flyers.css";
 
 const url=siteOrigin+flyers.path;
@@ -65,24 +65,28 @@ export default function FlyersPage(){
           </div>
         </div>
         <div className="ff-air" aria-hidden="true">
-          <svg viewBox="0 0 220 120" fill="none"><path d="M2 109C82 115 124 7 69 35S138 141 197 23" stroke="#164c92" strokeWidth="2.5" strokeLinecap="round" strokeDasharray="5 9"/></svg>
-          <Plane/>
+          <svg viewBox="0 0 240 145" fill="none">
+            <path d="M5 136C109 116 102 24 57 64S94 142 188 48" stroke="white" strokeWidth="9" opacity=".68"/>
+            <path d="M5 136C109 116 102 24 57 64S94 142 188 48" stroke="#12589e" strokeWidth="3" strokeLinecap="round" strokeDasharray="6 10"/>
+          </svg>
+          <Jet/>
         </div>
       </div>
     </section>
-    <div className="ff-band">
-      <dl className="ff-wrap">
+    <div className="ff-band"><div className="ff-wrap ff-ticket">
+      <div className="ff-boarding"><Wings/><span>Boarding pass</span><b>SF 016</b><i aria-hidden="true"/></div>
+      <dl>
         <div><dt>Programme</dt><dd>16 weeks</dd></div>
         <div><dt>Each week</dt><dd>60 minutes</dd></div>
         <div><dt>Start dates</dt><dd>Rolling starts</dd></div>
         <div><dt>Full course</dt><dd><a href="#fees">£{flyers.upfront} upfront <span aria-hidden="true">↓</span></a></dd></div>
       </dl>
-    </div>
+    </div></div>
     <FlightPlan/>
     <section className="ff-wrap ff-course" aria-labelledby="ff-how-title" id="how-it-works">
       <div className="ff-course-head">
-        <p className="ff-label">For parents and carers</p>
-        <h2 id="ff-how-title">What happens<br/>over <em>16 weeks?</em></h2>
+        <p className="ff-label">Pre-flight briefing for families</p>
+        <h2 id="ff-how-title">What happens <span>over <em>16 weeks?</em></span></h2>
         <p>Flyers gives her time to work on a skill with a coach, try it in a game and come back with questions.</p>
         <Link className="ff-text" href="/coaches">Meet the coaches →</Link>
       </div>
