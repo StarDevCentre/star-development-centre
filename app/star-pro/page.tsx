@@ -1,3 +1,4 @@
+import {Pricing, PlanProvider} from './Pricing';
 import {Motion,Board} from './Motion';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function StarProPage() {
   return (
-    <Motion>
+    <Motion><PlanProvider>
       <section className={styles.hero}>
         <div className={styles.heroInner}>
           <div>
@@ -20,7 +21,7 @@ export default function StarProPage() {
             <h1>Stronger teams.<br/><em>Better together.</em></h1>
             <p className={styles.lead}>Specialist football coaching for women’s and girls’ teams in Somerset. Bring a STAR coach into your next training session.</p>
             <div className={styles.actions}>
-              <a className={styles.primary} href="#enquire">Enquire about coaching ↗</a>
+              <a className={styles.primary} href="#pricing">Packages &amp; pricing ↓</a>
               <Link className={styles.secondary} href="/school-club-portal">Partner sign in</Link>
             </div>
           </div>
@@ -36,9 +37,10 @@ export default function StarProPage() {
           <article><h3>Coach collaboration</h3><p>Your coaches are welcome to participate, share insights and work alongside STAR during the sessions.</p></article>
         </div>
       </section>
+      <Pricing/>
       <section className={styles.venue}>
         <div className={styles.section}>
-          <p className={styles.eyebrow}>02 / THE VENUE</p><h2>At your ground or ours.</h2>
+          <p className={styles.eyebrow}>03 / THE VENUE</p><h2>At your ground or ours.</h2>
           <div className={styles.services}>
             <article><h3>Come to STAR</h3><p>Arrange a visit to an agreed STAR coaching venue, subject to availability.</p></article>
             <article><h3>We come to you</h3><p>Host a STAR coaching session at your club’s own training facility, by arrangement.</p></article>
@@ -48,10 +50,10 @@ export default function StarProPage() {
       </section>
       <section className={styles.section} id="enquire" aria-labelledby="enquiry-heading">
         <div className={styles.enquiry}>
-          <div><p className={styles.eyebrow}>03 / GET IN TOUCH</p><h2 id="enquiry-heading">Tell us about your team.</h2><p>Share your coaching requirements so we can discuss session content, availability and a quote. A request is not a confirmed booking.</p><p>Already working with STAR? <Link href="/school-club-portal">Sign in to your existing partner account.</Link></p></div>
+          <div><p className={styles.eyebrow}>04 / GET IN TOUCH</p><h2 id="enquiry-heading">Tell us about your team.</h2><p>Share your coaching requirements so we can discuss session content, availability and a quote. A request is not a confirmed booking.</p><p>Already working with STAR? <Link href="/school-club-portal">Sign in to your existing partner account.</Link></p></div>
           <CoachingEnquiry/>
         </div>
       </section>
-    </Motion>
+    </PlanProvider></Motion>
   );
 }

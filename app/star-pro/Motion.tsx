@@ -66,7 +66,7 @@ export function Motion({children}:{children:ReactNode}){
     const control=event.target.closest<HTMLElement>('a,button');
     if(!control)return;
     light(control,event.clientX,event.clientY);
-    if(!control.matches('button, a[href="#enquire"], a[href="/school-club-portal"]')||
+    if(!control.matches('button, a[href="#pricing"], a[href="#enquire"], a[href="/school-club-portal"]')||
       matchMedia('(prefers-reduced-motion: reduce)').matches)return;
     const wave=document.createElement('span');
     wave.className=s.wave;
@@ -85,11 +85,13 @@ export function Motion({children}:{children:ReactNode}){
     }
   }} onSubmitCapture={event=>{
     if(event.target instanceof HTMLFormElement){
-      const button=event.target.querySelector('button');
+      const button=event.target.querySelector<HTMLButtonElement>('button[type="submit"]');
       if(button)pulse(button,'draft');
     }
   }} onClickCapture={event=>{
     if(!(event.target instanceof Element))return;
+    const option=event.target.closest<HTMLButtonElement>('button[data-option]');
+    if(option)pulse(option,'option');
     const link=event.target.closest('a');
     if(link)pulse(link,link.getAttribute('href')==='#enquire'?'enquire':'link');
   }}>{children}</div>
