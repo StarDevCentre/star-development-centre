@@ -1,7 +1,7 @@
 import {publicPages} from './siteMetadata';
 import {hubArticles} from './footballHub';
 import {programmes,programmeForAge} from './siteData';
-import {groupSessions, programmeDetails} from './programmeOptions';
+import {groupSessions, programmeDetails, sparksGroups, sparksHref} from './programmeOptions';
 import help from './content/site-help.json';
 import pageText from './content/site-page-text.json';
 
@@ -14,15 +14,24 @@ export const siteDirectory:DirectoryEntry[] = [
   ...publicPages.map(p=>({href:p.path,title:p.title,description:p.description,category:'Pages' as const,body:(pageText as Record<string,string>)[p.path]})),
   ...programmes.map(p=>{
     const d=programmeDetails[p.slug];
-    return {href:'/programmes#'+p.slug,title:p.title,description:p.age+' · '+p.summary,category:'Programmes' as const,
+    return {href:p.slug==='sparks'?'/programmes/sparks':'/find-your-programme#'+p.slug,title:p.title,description:p.age+' · '+p.summary,category:'Programmes' as const,
       keywords:(p.slug==='one-to-one'?'individual private ad hoc 1 to 1 1-1 1:1':p.slug==='season-support'?'match observation club visit':p.slug)+' age '+Array.from({length:14},(_,i)=>i+5).filter(age=>programmeForAge(p.slug,age)).join(' '),
       body:[p.detail,...(d?[d.intro,d.fit,...d.includes,d.duration,d.format,d.schedule,d.note]:[])].join(' ')};
   }),
-  ...groupSessions.map(g=>({href:'/programmes#'+g.id,title:g.title+' · ages '+g.minAge+'–'+g.maxAge,description:g.schedule+(g.slug==='sparks'?' · 60 minutes. ':' · 45 minutes. ')+g.focus,category:'Programmes' as const,keywords:'group timetable schedule after school age '+Array.from({length:g.maxAge-g.minAge+1},(_,i)=>g.minAge+i).join(' ')})),
+  ...groupSessions.map(g=>{
+    const spark=sparksGroups.find(group=>group.id===g.id);
+    return {
+      href:spark?sparksHref(spark.venue.id,g.minAge):'/contact?programme=development&session='+g.id+'#enquiry',
+      title:g.title+(spark?' '+spark.venue.town:'')+' · ages '+g.minAge+'–'+g.maxAge,
+      description:g.schedule+(spark?' · 60 minutes. ':' · 45 minutes. ')+g.focus,
+      category:'Programmes' as const,
+      keywords:'group timetable schedule after school age '+Array.from({length:g.maxAge-g.minAge+1},(_,i)=>g.minAge+i).join(' ')
+    };
+  }),
   {href:'/#parent-support',title:'For parents: support and common questions',description:'Coaching feedback, confidence, balancing football with school and preparing for a first session.',category:'Help & accounts',keywords:'mum dad family FAQ questions school nervous beginner venue kit'},
   {href:'/#home-members-pack',title:'The STAR members’ pack',description:'Training top, bag, bottle and practical extras. Flyers and Prestige on joining; One to One Coaching after five sessions.',category:'Help & accounts',keywords:'kit shirt socks bands stickers notebook gifts uniform'},
   {href:'/inclusion',title:'Autism friendly coaching and individual support',description:'Talk to STAR about autism, ADHD, sensory needs, communication preferences and what helps her learn.',category:'Help & accounts',keywords:'neurodivergent neurodiversity autistic inclusive inclusion additional needs SEN SEND'},
-  {href:'/programmes#compare',title:'Programme prices and payment options',description:'Sign in on the Programmes page to view prices and payment options. You can enquire without an account.',category:'Help & accounts',keywords:'coaching cost fees pricing affordable pay payments instalments'},
+  {href:'/find-your-programme',title:'Programme prices and payment options',description:'Choose her age and goals to see matching programmes, prices and payment options.',category:'Help & accounts',keywords:'coaching cost fees pricing affordable pay payments instalments'},
   {href:'/register',title:'Free assessment and getting started',description:'Create a parent account, complete her player profile and request a free 30-minute assessment and introduction. STAR confirms the arrangements.',category:'Help & accounts',keywords:'join signup sign up register first session introduction assessment'},
   {href:'/parent-portal',title:'Parent Portal login',description:'Sign in to your family account for sessions, development updates and the private Parent Learning Hub.',category:'Help & accounts',keywords:'parent sign in account password learning hub reports gallery consent'},
   {href:'/player-portal',title:'Player Space login',description:'Sign in to your Player Space for coach-assigned practice, personal goals and achievements.',category:'Help & accounts',keywords:'player portal sign in account trophies badges training practice'},

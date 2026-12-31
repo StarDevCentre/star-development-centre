@@ -1,10 +1,10 @@
 "use client";
 
 import {useEffect, useState} from "react";
-import {groupSessions, programmeEnquiryHref} from "../../../lib/programmeOptions";
+import Image from "next/image";
+import {sparksVenues, sparksTime, sparksGroups, sparksHref, programmeEnquiryHref} from "../../../lib/programmeOptions";
 import {ProgrammePrice} from "../../../components/ProgrammePricing";
 
-const groups = groupSessions.filter(group => group.id.startsWith("sparks-pawlett-"));
 const ideas = [
   {
     title: "Through the gates",
@@ -18,30 +18,103 @@ const ideas = [
   }
 ];
 
-function trackEnquiry() {
+function trackEnquiry(location: string) {
   // STAR loads its tag manager only after analytics consent. Send no age or form data.
   const browser = window as Window & {dataLayer?: Record<string, unknown>[]};
-  browser.dataLayer?.push({event:"sparks_enquiry_click", programme:"sparks_bridgwater"});
+  browser.dataLayer?.push({event:"sparks_enquiry_click", programme:"sparks_"+location});
 }
 
-export function GroupChooser() {
+export function SparksSessions() {
+  const [venue, setVenue] = useState<(typeof sparksVenues)[number]>(sparksVenues[0]);
   const [selected, setSelected] = useState(0);
-  return <div className="sp-chooser">
-    <div className="sp-ages" role="group" aria-label="Choose an age group">
-      {groups.map((group,i)=><button type="button" key={group.id} aria-pressed={selected===i}
-        aria-controls={"sp-example-"+i} onClick={()=>setSelected(i)}>Ages {group.minAge}–{group.maxAge}</button>)}
-    </div>
-    {groups.map((group,i)=><div id={"sp-example-"+i} key={group.id} hidden={i!==selected} className="sp-example">
-      <p className="sp-mini">A game she could try · Ages {group.minAge}–{group.maxAge}</p>
-      <h3>{ideas[i].title}</h3>
-      <p>{ideas[i].intro} {ideas[i].game}</p>
-      <ProgrammePrice slug="sparks"/>
-      <a className="sp-btn" href={programmeEnquiryHref(group.slug, undefined, group.id)+"#enquiry"} onClick={trackEnquiry}>
-        Enquire for ages {group.minAge}–{group.maxAge} <span aria-hidden="true">→</span>
-      </a>
-    </div>)}
-    <p className="sp-small">We’ll confirm availability and your place separately.</p>
-  </div>;
+  const groups = sparksGroups.filter(group => group.venue.id === venue.id);
+  const group = groups[selected];
+  const directions = "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(venue.destination);
+
+  useEffect(() => {
+    function restore() {
+      const params = new URLSearchParams(window.location.search);
+      setVenue(sparksVenues.find(v => v.id === params.get("location")) ?? sparksVenues[0]);
+      setSelected(params.get("group") === "8-10" ? 1 : 0);
+    }
+    restore();
+    window.addEventListener("popstate", restore);
+    return () => window.removeEventListener("popstate", restore);
+  }, []);
+
+  function choose(next: typeof venue, index: number) {
+    setVenue(next);
+    setSelected(index);
+    const url = new URL(window.location.href);
+    const selection = new URL(sparksHref(next.id, groups[index].minAge), url);
+    selection.searchParams.forEach((value, key) => url.searchParams.set(key, value));
+    url.hash = selection.hash;
+    window.history.replaceState(null, "", url);
+  }
+
+  return <>
+    <section id="groups" className="sp-wrap sp-split sp-space" aria-labelledby="sp-groups-title">
+      <div>
+        <p className="sp-tag">Find a session</p>
+        <h2 id="sp-groups-title">Where will<br/>she <em>play?</em></h2>
+        <div className="sp-venues" role="group" aria-label="Choose a location">
+          {sparksVenues.map(v => <button type="button" key={v.id} aria-pressed={v.id === venue.id}
+            aria-controls="sp-session visit" onClick={() => choose(v, selected)}>
+            <span>{v.day}s</span>
+            <strong>{v.town}</strong>
+            <span>{v.name}</span>
+          </button>)}
+        </div>
+        <div id="sp-session" aria-live="polite" aria-atomic="true">
+          <strong>{venue.name} · {venue.day}s · {sparksTime}</strong>
+          {venue.start && <span>From {venue.start}</span>}
+          <a className="sp-text" href={directions}>Directions to {venue.town} <span aria-hidden="true">↗</span></a>
+        </div>
+        <p>Both groups play from {sparksTime}, with a coach and up to ten girls in each. Choose her age group to try a game.</p>
+        <div className="sp-chooser">
+          <div className="sp-ages" role="group" aria-label="Choose an age group">
+            {groups.map((g,i)=><button type="button" key={g.minAge} aria-pressed={selected===i}
+              aria-controls="sp-example" onClick={()=>choose(venue,i)}>Ages {g.minAge}–{g.maxAge}</button>)}
+          </div>
+          <div id="sp-example" className="sp-example">
+            <p className="sp-mini">A game she could try · Ages {group.minAge}–{group.maxAge}</p>
+            <h3 aria-live="polite">{ideas[selected].title}</h3>
+            <p>{ideas[selected].intro} {ideas[selected].game}</p>
+            <ProgrammePrice slug="sparks"/>
+            <a className="sp-btn" href={programmeEnquiryHref(group.slug, undefined, group.id)+"#enquiry"} onClick={()=>trackEnquiry(venue.id)}>
+              Enquire for {venue.town} · Ages {group.minAge}–{group.maxAge} <span aria-hidden="true">→</span>
+            </a>
+          </div>
+          <p className="sp-small">We’ll confirm availability and your place separately.</p>
+        </div>
+      </div>
+      <figure className="sp-team">
+        <Image src="/images/sparks/high-five.webp" alt="Illustration of young teammates sharing a high five" width={770} height={962} sizes="(max-width: 760px) 90vw, 495px"/>
+        <figcaption>The game is hers.</figcaption>
+      </figure>
+    </section>
+    <SparkStriker/>
+    <section className="sp-wrap sp-space sp-split sp-visit" id="visit" aria-labelledby="sp-visit-title">
+      <div>
+        <p className="sp-tag">Your first {venue.day}</p>
+        <h2 id="sp-visit-title">See you in<br/><em>{venue.town}.</em></h2>
+        <p>Once STAR confirms her place, we’ll let you know exactly where to meet the coach at {venue.name}. Please check the footwear and shin pad requirements with us before buying new kit.</p>
+        <div className="sp-address">
+          <strong>{venue.name} · {venue.day}s {sparksTime}</strong>
+          <address>{venue.address}</address>
+          <a href={directions} className="sp-text">Get directions <span aria-hidden="true">↗</span></a> <a className="sp-text sp-change" href="#groups">Change venue ↑</a>
+        </div>
+      </div>
+      <div className="sp-ticket">
+        <strong className="sp-stub">STAR Sparks <span>{venue.town.toUpperCase()}</span></strong>
+        <h3>Pack your kit bag</h3>
+        <p>Tick each one as you pack together.</p>
+        {["Comfortable sports kit","Water bottle","Footwear and shin pads checked with STAR","An extra layer for chilly days"].map(item=>
+          <label key={item}><input type="checkbox"/><span>{item}</span></label>)}
+        <strong className="sp-ready">All packed. Let’s play!</strong>
+      </div>
+    </section>
+  </>;
 }
 
 const targets = ["Left", "Middle", "Right"];

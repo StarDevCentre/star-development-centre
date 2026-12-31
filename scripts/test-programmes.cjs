@@ -87,8 +87,17 @@ test('missing configuration and auth-service failure fail closed',async()=>{
   });
 });
 
-test('pricing sign-in returns are limited to the two supported local pages',()=>{
-  assert.equal(programmeSignInReturn('programmes'),'/programmes#compare');
+test('old and current pricing sign-in returns use the local finder',()=>{
+  assert.equal(programmeSignInReturn('programmes'),'/find-your-programme');
   assert.equal(programmeSignInReturn('finder'),'/find-your-programme');
   for(const value of ['https://untrusted.example','//untrusted.example','javascript:alert(1)','/staff-portal',null,undefined])assert.equal(programmeSignInReturn(value),undefined);
+});
+
+test('Sparks groups keep their established enquiry IDs and venue-specific timetable',()=>{
+  const sparks=groupSessions.filter(g=>g.slug==='sparks');
+  assert.equal(sparks.length,4);
+  for(const age of ['5-7','8-10']){
+    assert.equal(sparks.find(g=>g.id==='sparks-'+age).schedule,'Galmington Park, Taunton · Tuesday · 4–5pm');
+    assert.equal(sparks.find(g=>g.id==='sparks-pawlett-'+age).schedule,'Pawlett Pavilion, Bridgwater · Monday · 4–5pm · From 18 January 2027');
+  }
 });

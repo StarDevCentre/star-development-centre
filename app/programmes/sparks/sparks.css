@@ -214,3 +214,26 @@
   body:has(.sp-page) .home-header .home-header-badge-sasp { width:108px; }
   body:has(.sp-page) .home-header .home-nav-register { gap:10px; padding-inline:12px; }
 }
+
+.sp-venues { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.sp-venues button { position:relative; text-align:left; font:inherit; color:var(--ink); background:white; padding:15px 16px; border-radius:10px; border:2px solid var(--ink); cursor:pointer; }
+.sp-venues button[aria-pressed=true] { background:var(--ink); color:white; box-shadow:0 5px 0 var(--sun); }
+.sp-venues button[aria-pressed=true]::after { content:"✓"; position:absolute; right:10px; top:9px; background:var(--sun); color:var(--ink); font:bold 15px/22px Arial,sans-serif; text-align:center; width:22px; border-radius:50%; }
+.sp-venues button:hover { box-shadow:0 5px 0 var(--sun); }
+.sp-venues button span { display:block; font-size:14px; line-height:1.3; }
+.sp-venues button span:first-child { font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:.06em; }
+.sp-venues button[aria-pressed=true] span:first-child { color:var(--sun); }
+.sp-venues strong { display:block; font:900 clamp(26px,2.6vw,39px)/1 var(--display); margin:7px 0; }
+.sp-page #sp-session { display:grid; gap:2px; border-left:5px solid var(--sun); margin:25px 0 16px; font-size:16px; padding-left:15px; }
+.sp-page #sp-session a { width:fit-content; font-size:14px; padding:5px 0; }
+.sp-change { display:inline-block; margin-left:12px; }
+.sp-page #groups { scroll-margin-top:48px; }
+@media(max-width:480px) {
+  .sp-venues { gap:8px; }
+  .sp-venues button { padding:14px 8px; }
+  .sp-venues button span { font-size:12px; }
+  .sp-venues button span:first-child { font-size:11px; }
+  .sp-venues button[aria-pressed=true]::after { right:6px; width:19px; font-size:13px; line-height:19px; }
+  .sp-example .sp-btn { width:100%; padding-inline:10px; gap:8px; font-size:14px; }
+  .sp-change { display:block; margin:12px 0 0; }
+}

@@ -3,50 +3,49 @@ import Image from "next/image";
 import Link from "next/link";
 import {StructuredData} from "../../../components/StructuredData";
 import {pageMetadata, siteOrigin} from "../../../lib/siteMetadata";
-import {sparksFee} from "../../../lib/programmeOptions";
-import {GroupChooser, SparkStriker} from "./SparksPlay";
+import {sparksFee, sparksVenues, sparksTime} from "../../../lib/programmeOptions";
+import {SparksSessions} from "./SparksPlay";
 import "./sparks.css";
 
-const path = "/programmes/sparks-bridgwater";
+const path = "/programmes/sparks";
 const url = siteOrigin + path;
 const base = pageMetadata(path);
-const title = "Girls’ Football Coaching in Bridgwater | STAR Sparks";
-const image = {url: siteOrigin + "/images/sparks/bridgwater-social.jpg", width: 1200, height: 630, alt: "STAR Sparks Bridgwater. Small boots. Big energy."};
+const title = "STAR Sparks | Girls’ Football in Bridgwater & Taunton";
+const image = {url: siteOrigin + "/images/sparks/somerset-social.jpg", width: 1200, height: 630, alt: "STAR Sparks. Small boots. Big energy."};
 export const metadata: Metadata = {
   ...base, title: {absolute: title},
   openGraph: {...base.openGraph, title, images: [image]},
   twitter: {...base.twitter, title, images: [image]}
 };
 
-const venue = "Pawlett Pavilion";
-const directions = "https://www.google.com/maps/dir/?api=1&destination=Pawlett+Pavilion%2C+38+Gaunts+Road%2C+Pawlett%2C+TA6+4SB";
 const service = {
   "@context": "https://schema.org",
   "@graph": [
     {"@type":"BreadcrumbList", itemListElement:[
       {"@type":"ListItem", position:1, name:"STAR", item:siteOrigin+"/"},
-      {"@type":"ListItem", position:2, name:"Programmes", item:siteOrigin+"/programmes"},
-      {"@type":"ListItem", position:3, name:"STAR Sparks Bridgwater", item:url}
+      {"@type":"ListItem", position:2, name:"STAR Sparks", item:url}
     ]},
-    {"@type":"Service", "@id":url+"#service", name:"STAR Sparks Bridgwater", url,
+    {"@type":"Service", "@id":url+"#service", name:"STAR Sparks", url,
       description:base.description, image:image.url, serviceType:"Girls’ football coaching",
-      provider:{"@id":siteOrigin+"/#organisation"}, areaServed:["Bridgwater","Pawlett"],
+      provider:{"@id":siteOrigin+"/#organisation"}, areaServed:["Bridgwater","Pawlett","Taunton"],
       audience:{"@type":"PeopleAudience",suggestedMinAge:5,suggestedMaxAge:10},
-      availableChannel:{"@type":"ServiceChannel", serviceLocation:{"@type":"Place", name:venue,
-        address:{"@type":"PostalAddress", streetAddress:"38 Gaunts Road", addressLocality:"Pawlett", addressRegion:"Somerset", postalCode:"TA6 4SB", addressCountry:"GB"}}},
+      availableChannel:sparksVenues.map(venue=>({
+        "@type":"ServiceChannel", name:venue.day+"s · "+sparksTime,
+        serviceLocation:{"@type":"Place", name:venue.name, address:venue.address}
+      })),
       offers:{"@type":"Offer", name:"One 60-minute session", price:sparksFee, priceCurrency:"GBP", url:url+"#groups"}
     }
   ]
 };
 
 const facts = [
-  ["M8 2v4m8-4v4M3 10h18M5 4h14q2 0 2 2v13q0 2-2 2H5q-2 0-2-2V6q0-2 2-2ZM8 15h2m4 0h2", "Mondays", "From 18 January 2027"],
-  ["M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM12 6v6l4 2", "4–5pm", "Both age groups"],
-  ["M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z", venue, "Pawlett, near Bridgwater"],
+  ["M8 2v4m8-4v4M3 10h18M5 4h14q2 0 2 2v13q0 2-2 2H5q-2 0-2-2V6q0-2 2-2ZM8 15h2m4 0h2", "Bridgwater", "Mondays · Pawlett Pavilion"],
+  ["M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z", "Taunton", "Tuesdays · Galmington Park"],
+  ["M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM12 6v6l4 2", sparksTime, "Both age groups"],
   ["M3 5h18v4a3 3 0 0 0 0 6v4H3v-4a3 3 0 0 0 0-6ZM15 5v2m0 4v2m0 4v2", "£"+sparksFee+" a session", "Pay as you go"]
 ];
 
-export default function SparksBridgwater() {
+export default function Sparks() {
   return <div className="sp-page">
     <StructuredData data={service}/>
     <section className="sp-hero" aria-labelledby="sparks-heading">
@@ -55,15 +54,15 @@ export default function SparksBridgwater() {
         <div className="sp-copy">
           <div className="sp-brand">
             <Image alt="STAR Sparks" src="/images/sparks/wordmark.webp" width={302} height={164} unoptimized/>
-            <span>Bridgwater</span>
+            <span>Ages 5–10</span>
           </div>
-          <h1 id="sparks-heading"><span className="sp-sr">STAR Sparks girls’ football in Bridgwater. </span>
+          <h1 id="sparks-heading"><span className="sp-sr">STAR Sparks girls’ football in Bridgwater and Taunton. </span>
             Small boots.<br/><em>Big energy.</em>
             <svg viewBox="0 0 440 34" aria-hidden="true"><path d="M2 28 30 18 9 21Q136 -1 419 3L389 7 438 9 392 13 408 15Q208 12 38 33L75 24Z" fill="currentColor"/></svg>
           </h1>
-          <p>Girls-only football for ages 5–10 at Pawlett Pavilion. First time kicking a ball? Come and join in.</p>
+          <p>Girls-only football in Bridgwater and Taunton. Her first kick or her hundredth, she’s welcome here.</p>
           <div className="sp-actions">
-            <a className="sp-btn" href="#groups">Find her group <span aria-hidden="true">↓</span></a>
+            <a className="sp-btn" href="#groups">Find a session <span aria-hidden="true">↓</span></a>
             <a className="sp-play-link" href="#shootout"><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="none" stroke="currentColor" strokeWidth="2.5"/><path fill="currentColor" d="M12 9v12l9-6z"/></svg>Play Spark Striker</a>
           </div>
         </div>
@@ -75,39 +74,7 @@ export default function SparksBridgwater() {
         <div><strong>{label}</strong><span>{caption}</span></div>
       </li>)}</ul>
     </div>
-    <section id="groups" className="sp-wrap sp-split sp-space" aria-labelledby="sp-groups-title">
-      <div>
-        <p className="sp-tag">Two groups · One kick-off</p>
-        <h2 id="sp-groups-title">Which group<br/>is <em>hers?</em></h2>
-        <p>Choose her age group to see what she could try. Both groups play at the same time with separate coaches and up to ten girls in each.</p>
-        <GroupChooser/>
-      </div>
-      <figure className="sp-team">
-        <Image src="/images/sparks/high-five.webp" alt="Illustration of young teammates sharing a high five" width={770} height={962} sizes="(max-width: 760px) 90vw, 495px"/>
-        <figcaption>The game is hers.</figcaption>
-      </figure>
-    </section>
-    <SparkStriker/>
-    <section className="sp-wrap sp-space sp-split sp-visit" id="visit" aria-labelledby="sp-visit-title">
-      <div>
-        <p className="sp-tag">Your first Monday</p>
-        <h2 id="sp-visit-title">See you at<br/><em>Pawlett.</em></h2>
-        <p>Once STAR confirms her place, we’ll let you know exactly where to meet the coach at Pawlett Pavilion. Please check the footwear and shin pad requirements with us before buying new kit.</p>
-        <div className="sp-address">
-          <strong>Pawlett Pavilion</strong>
-          <address>38 Gaunts Road, Pawlett, Bridgwater<br/>Somerset TA6 4SB</address>
-          <a href={directions} className="sp-text">Get directions <span aria-hidden="true">↗</span></a>
-        </div>
-      </div>
-      <div className="sp-ticket">
-        <strong className="sp-stub">STAR Sparks <span>BRIDGWATER</span></strong>
-        <h3>Pack your kit bag</h3>
-        <p>Tick each one as you pack together.</p>
-        {["Comfortable sports kit","Water bottle","Footwear and shin pads checked with STAR","An extra layer for chilly days"].map(item=>
-          <label key={item}><input type="checkbox"/><span>{item}</span></label>)}
-        <strong className="sp-ready">All packed. Let’s play!</strong>
-      </div>
-    </section>
+    <SparksSessions/>
     <aside className="sp-voice">
       <div className="sp-wrap">
         <blockquote>“She’s not the loudest kid and sometimes gets a bit lost in big groups. Here she gets proper attention and it’s helped her confidence loads.”</blockquote>
@@ -132,15 +99,15 @@ export default function SparksBridgwater() {
         <details><summary>How do you support different needs?</summary><p>Tell us privately what helps her join in. That might be seeing a game demonstrated, having a clear routine or getting a little more time to try a skill. <Link href="/inclusion">Explore our approach to inclusion.</Link></p></details>
         <details><summary>Who will she play with?</summary><p>She’ll play with girls in her age group. Keeping the groups small means plenty of turns on the ball and chances to get to know the other girls, whether she comes with a friend or on her own.</p></details>
         <details><summary>Do I need to pay for a whole term?</summary><p>No. Each one-hour session costs £{sparksFee} per player, pay as you go. If cost is a barrier, <Link href="/scholarships">explore coaching support</Link>.</p></details>
-        <details><summary>How do I get a place?</summary><p>Choose her group and send an enquiry. STAR will confirm availability and the next steps. An enquiry alone doesn’t reserve a place. Already with STAR? Check released dates and spaces in the <Link prefetch={false} href="/parent-portal">Parent Portal</Link>.</p></details>
+        <details><summary>How do I get a place?</summary><p>Choose a venue and her age group, then send an enquiry. STAR will confirm availability and the next steps. An enquiry alone doesn’t reserve a place. Already with STAR? Check released dates and spaces in the <Link prefetch={false} href="/parent-portal">Parent Portal</Link>.</p></details>
       </div>
     </section>
     <div className="sp-end"><div className="sp-wrap">
       <h2>Ready to <em>play?</em></h2>
-      <a className="sp-btn" href="#groups">Choose her group <span aria-hidden="true">↑</span></a>
+      <a className="sp-btn" href="#groups">Choose a session <span aria-hidden="true">↑</span></a>
     </div></div>
     <nav className="sp-wrap sp-crumbs" aria-label="Breadcrumb">
-      <Link href="/">STAR</Link> / <Link href="/programmes">Programmes</Link> / <span aria-current="page">Sparks Bridgwater</span>
+      <Link href="/">STAR</Link> / <span aria-current="page">STAR Sparks</span>
     </nav>
   </div>;
 }

@@ -48,6 +48,8 @@ test('preview retains global protection and no-index behaviour',async()=>{
 
 test('existing website redirects stay intact',async()=>{
   const rules=await config.redirects();
+  assert.ok(rules.some(r=>r.source==='/programmes'&&r.destination==='/find-your-programme'&&r.permanent));
+  assert.ok(rules.some(r=>r.source==='/programmes/sparks-bridgwater'&&r.destination==='/programmes/sparks'&&r.permanent));
   assert.ok(rules.some(r=>r.source==='/book'&&r.destination==='/register'&&r.permanent));
   assert.ok(rules.some(r=>r.destination==='https://starfootball.uk/:path*'&&r.permanent));
 });

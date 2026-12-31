@@ -2,11 +2,44 @@ import {programmes, programmeForAge} from "./siteData";
 
 export const playerAges = Array.from({length: 14}, (_, i) => i + 5);
 export const sparksFee = 5;
+export const sparksTime = "4–5pm";
+export const sparksVenues = [
+  {
+    id: "bridgwater", town: "Bridgwater", day: "Monday", name: "Pawlett Pavilion",
+    address: "38 Gaunts Road, Pawlett, Bridgwater, Somerset TA6 4SB",
+    destination: "Pawlett Pavilion, 38 Gaunts Road, Pawlett, TA6 4SB",
+    start: "18 January 2027", sessionPrefix: "sparks-pawlett-"
+  },
+  {
+    id: "taunton", town: "Taunton", day: "Tuesday", name: "Galmington Park",
+    address: "Galmington Park, Taunton, Somerset",
+    destination: "Galmington Recreation Ground, Taunton, Somerset",
+    start: "", sessionPrefix: "sparks-"
+  }
+] as const;
+
+const sparksAges = [
+  {minAge: 5, maxAge: 7, focus: "Discover football through movement, simple games and plenty of time on the ball."},
+  {minAge: 8, maxAge: 10, focus: "Build ball skills, confidence and teamwork through enjoyable football challenges."}
+];
+
+// Keep the original enquiry identifiers for both venues, including the unprefixed Taunton groups.
+export const sparksGroups = sparksVenues.flatMap(venue => sparksAges.map(age => ({
+  ...age, venue, slug: "sparks", title: "STAR Sparks",
+  id: venue.sessionPrefix + age.minAge + "-" + age.maxAge,
+  schedule: venue.name + ", " + venue.town + " · " + venue.day + " · " + sparksTime + (venue.start ? " · From " + venue.start : "")
+})));
+
+export function sparksHref(id: string, minAge?: number) {
+  const venue = sparksVenues.find(v => v.id === id);
+  const params = new URLSearchParams();
+  if (venue) params.set("location", venue.id);
+  if (minAge === 8 || minAge === 5) params.set("group", minAge === 8 ? "8-10" : "5-7");
+  return "/programmes/sparks" + (params.size ? "?" + params.toString() : "") + "#groups";
+}
+
 export const groupSessions = [
-  {id: "sparks-5-7", slug: "sparks", title: "STAR Sparks", minAge: 5, maxAge: 7, schedule: "Taunton · Monday · 3:45–4:45pm", focus: "Discover football through movement, simple games and plenty of time on the ball."},
-  {id: "sparks-8-10", slug: "sparks", title: "STAR Sparks", minAge: 8, maxAge: 10, schedule: "Taunton · Monday · 3:45–4:45pm", focus: "Build ball skills, confidence and teamwork through enjoyable football challenges."},
-  {id: "sparks-pawlett-5-7", slug: "sparks", title: "STAR Sparks", minAge: 5, maxAge: 7, schedule: "Pawlett Pavilion, Bridgwater · Monday · 4–5pm · From 18 January 2027", focus: "Discover football through movement, simple games and plenty of time on the ball."},
-  {id: "sparks-pawlett-8-10", slug: "sparks", title: "STAR Sparks", minAge: 8, maxAge: 10, schedule: "Pawlett Pavilion, Bridgwater · Monday · 4–5pm · From 18 January 2027", focus: "Build ball skills, confidence and teamwork through enjoyable football challenges."},
+  ...sparksGroups,
   {id: "development-11-13", slug: "development", title: "Development Group", minAge: 11, maxAge: 13, schedule: "Tuesday · 4pm", focus: "Practise technique, awareness and decisions with other girls at a similar stage."},
   {id: "development-14-16", slug: "development", title: "Development Group", minAge: 14, maxAge: 16, schedule: "Tuesday · 5pm", focus: "Develop technique and game understanding through realistic football situations."}
 ];
@@ -74,6 +107,6 @@ export function programmeEnquiryHref(slug = "", age?: number, sessionId?: string
 }
 
 export function programmeSignInReturn(value: unknown) {
-  return value === "programmes" ? "/programmes#compare" as const : value === "finder" ? "/find-your-programme" as const : undefined;
+  return value === "programmes" || value === "finder" ? "/find-your-programme" as const : undefined;
 }
 

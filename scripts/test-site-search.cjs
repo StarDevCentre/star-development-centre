@@ -8,15 +8,17 @@ const {siteDirectory}=require('../lib/siteDirectory.ts');
 const {GET}=require('../app/api/site-search/route.ts');
 const {hubArticles}=require('../lib/footballHub.ts');
 test('search finds programmes, common questions and account destinations',()=>{
- assert.equal(searchSite('Flyers').results[0].href,'/programmes#flyers');
+ assert.equal(searchSite('Flyers').results[0].href,'/find-your-programme#flyers');
  for(const query of ['careers','recruitment','vacancies','operations'])assert.ok(searchSite(query).results.some(r=>r.href==='/careers'),query);
  assert.equal(searchSite('1:1').results[0].category,'Programmes');
  assert.ok(searchSite('parent login').results.some(r=>r.href==='/parent-portal'));
  assert.ok(searchSite('fees').results.some(r=>r.title==='Programme prices and payment options'));
  assert.ok(searchSite('what should she bring').results.some(r=>r.title.includes('bring')));
- assert.ok(searchSite('Monday').results.some(r=>r.href==='/programmes#sparks-5-7'));
+ assert.ok(searchSite('Monday').results.some(r=>r.href==='/programmes/sparks?location=bridgwater&group=5-7#groups'));
+ assert.ok(searchSite('Galmington').results.some(r=>r.href==='/programmes/sparks?location=taunton&group=8-10#groups'));
+ assert.ok(!siteDirectory.some(e=>/^\/programmes(?:$|#|\/sparks-bridgwater)/.test(e.href)));
  assert.ok(searchSite('how much does training cost').results.some(r=>r.title==='Programme prices and payment options'));
- assert.ok(searchSite('individual coaching age 12').results.some(r=>r.href==='/programmes#one-to-one'));
+ assert.ok(searchSite('individual coaching age 12').results.some(r=>r.href==='/find-your-programme#one-to-one'));
  assert.ok(searchSite('playing surface').results.some(r=>r.href==='/first-session'));
  assert.ok(searchSite('autistic').results.some(r=>r.href==='/inclusion'));
 });
@@ -36,8 +38,8 @@ test('bounds queries, handles punctuation safely and refuses unrelated matches',
  assert.equal(searchSite('coaching','nonsense').total,0);
 });
 test('public index contains no private paths or signed-in pricing data',()=>{
- const allowed=new Set(['/careers','/partnerships','/scholarships','/','/site-index','/search','/where-we-coach','/first-session','/programmes','/find-your-programme','/our-approach','/inclusion','/coaches','/pathways','/contact','/register','/privacy','/articles','/parent-portal','/player-portal','/staff',...hubArticles.map(a=>'/articles/'+a.slug)]);
- for(const e of siteDirectory){assert.ok(allowed.has(e.href.split('#')[0]),e.href);assert.ok(!/[£]|\bGBP\b|service_role|portal_player_id/.test(JSON.stringify(e)))}
+ const allowed=new Set(['/careers','/partnerships','/scholarships','/','/site-index','/search','/where-we-coach','/first-session','/programmes/sparks','/safeguarding','/find-your-programme','/our-approach','/inclusion','/coaches','/pathways','/contact','/register','/privacy','/articles','/parent-portal','/player-portal','/staff',...hubArticles.map(a=>'/articles/'+a.slug)]);
+ for(const e of siteDirectory){assert.ok(allowed.has(e.href.split(/[?#]/)[0]),e.href);assert.ok(!/[£]|\bGBP\b|service_role|portal_player_id/.test(JSON.stringify(e)))}
  for(const e of siteDirectory.filter(e=>['/parent-portal','/player-portal','/staff'].includes(e.href))){assert.equal(e.body,undefined);assert.match(e.title,/login/)}
 });
 test('suggestions API returns a bounded public projection and no-cache/noindex headers',async()=>{
