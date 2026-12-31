@@ -53,4 +53,5 @@ export default function StarProPage() {
         </div>
       </section>
     </Motion>
+  );
 }
