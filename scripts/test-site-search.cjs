@@ -9,6 +9,8 @@ const {GET}=require('../app/api/site-search/route.ts');
 const {hubArticles}=require('../lib/footballHub.ts');
 test('search finds programmes, common questions and account destinations',()=>{
  assert.equal(searchSite('Flyers').results[0].href,'/programmes/flyers');
+ assert.equal(searchSite('Flyers').results.filter(r=>r.href==='/programmes/flyers').length,1);
+ assert.equal(searchSite('Flyers fees').results[0].href,'/programmes/flyers#fees');
  assert.equal(searchSite('Flyers flight plan').results[0].href,'/programmes/flyers#flight-plan');
  assert.ok(!siteDirectory.some(p=>p.href.endsWith('#flyers')));
  for(const query of ['careers','recruitment','vacancies','operations'])assert.ok(searchSite(query).results.some(r=>r.href==='/careers'),query);

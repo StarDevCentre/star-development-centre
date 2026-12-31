@@ -71,7 +71,7 @@
 .ff-flight::before,.ff-flight::after { content:""; position:absolute; inset:0; z-index:-1; pointer-events:none; }
 .ff-flight::before { background:radial-gradient(circle at 0% 100%,#0d91ed88,transparent 45%),radial-gradient(circle at 96% 0,#28d6fc66,transparent 40%); }
 .ff-flight::after { background:repeating-radial-gradient(ellipse at 14% 8%,transparent 0,transparent 68px,#95d5ff28 69px,transparent 70px); mask-image:linear-gradient(125deg,#000,transparent 45%,#000); }
-.ff-plan-intro { display:flex; align-items:end; justify-content:space-between; gap:32px; margin-bottom:34px; }
+.ff-plan-intro { display:flex; align-items:flex-end; justify-content:space-between; gap:32px; margin-bottom:34px; }
 .ff-plan-intro .ff-label,.ff-fees .ff-label,.ff-plan-intro h2 span,.ff-fees h2 span { color:var(--ff-yellow); }
 .ff-plan-intro>p { width:min(39%,410px); font-size:18px; }
 .ff-pass { position:relative; background:white; border-radius:25px; box-shadow:0 16px 48px #0017454a; color:var(--ff-ink); }
@@ -124,7 +124,7 @@
 .ff-course,.ff-questions,.ff-fees>.ff-wrap { display:grid; grid-template-columns:.92fr 1.08fr; gap:9%; padding-block:clamp(65px,8vw,122px); }
 .ff-course-head>p:not(.ff-label),.ff-fees h2+p { margin-top:24px; }
 .ff-course ol { display:grid; gap:32px; list-style:none; padding:0; position:relative; }
-.ff-course ol::before { content:""; left:22px; position:absolute; top:20px; height:calc(100% - 105px); border-left:2px dashed #93c4ec; }
+.ff-course li:not(:last-child)::before { content:""; left:22px; position:absolute; top:46px; bottom:-32px; border-left:2px dashed #93c4ec; }
 .ff-course li { display:flex; align-items:flex-start; gap:22px; position:relative; }
 .ff-count { flex:none; width:46px; height:46px; display:grid; place-items:center; background:var(--ff-light); color:var(--ff-blue); border:2px solid #a6dcfa; border-radius:50%; font-size:21px; font-weight:800; }
 .ff-course li:last-child .ff-count { background:var(--ff-yellow); border-color:var(--ff-yellow); color:var(--ff-ink); }
@@ -199,7 +199,7 @@
   .ff-page h2 { font-size:clamp(36px,9.2vw,49px); }
   .ff-pass { border-radius:19px; }
   .ff-skills { padding:10px; grid-template-columns:1fr 1fr; gap:5px; }
-  .ff-skills button { padding:11px 8px; font-size:15px; border-radius:10px; justify-content:start; }
+  .ff-skills button { padding:11px 8px; font-size:15px; border-radius:10px; justify-content:flex-start; }
   .ff-skills button span { font-size:11px; width:23px; height:23px; }
   .ff-stops { margin:16px auto 18px; }
   .ff-stops button { font-size:14px; line-height:1.3; }
@@ -222,7 +222,7 @@
   .ff-course,.ff-questions,.ff-fees>.ff-wrap { grid-template-columns:1fr; gap:34px; padding-block:50px; }
   .ff-course li { gap:15px; }
   .ff-count { width:37px; height:37px; font-size:18px; }
-  .ff-course ol::before { left:17px; }
+  .ff-course li:not(:last-child)::before { left:17px; top:37px; }
   .ff-course h2 br { display:none; }
   .ff-course h2 em::before { content:" "; }
   .ff-course-head>p:not(.ff-label),.ff-fees h2+p { margin-top:17px; }
