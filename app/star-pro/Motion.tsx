@@ -4,6 +4,7 @@ import {useEffect,useRef,useState,type ReactNode} from 'react';
 import s from './star-pro.module.css';
 
 export function Motion({children}:{children:ReactNode}){
+  const lastError=useRef(0);
   const root=useRef<HTMLDivElement>(null);
   useEffect(()=>{
     const observer=new IntersectionObserver(entries=>entries.forEach(e=>{
@@ -16,11 +17,19 @@ export function Motion({children}:{children:ReactNode}){
       root.current?.querySelectorAll('article,h2,form').forEach(el=>observer.observe(el));
     return ()=>observer.disconnect();
   },[]);
-  return <div ref={root} className={s.page} onClickCapture={event=>{
+  return <div ref={root} className={s.page} onChangeCapture={event=>{
+    if(event.target instanceof HTMLSelectElement)navigator.vibrate?.([28,32,48]);
+  }} onInvalidCapture={()=>{
+    const now=Date.now();
+    if(now-lastError.current>700)navigator.vibrate?.([65,55,65]);
+    lastError.current=now;
+  }} onSubmitCapture={()=>navigator.vibrate?.([40,35,65,40,115])}
+  onClickCapture={event=>{
     if(!(event.target instanceof Element))return;
     const el=event.target.closest('a,button');
     if(!el)return;
-    navigator.vibrate?.(el.matches('button[type=submit]')?[12,38,12]:10);
+    if(el.matches('a'))navigator.vibrate?.(el.getAttribute('href')==='#enquire'?[70,45,105]:55);
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
     el.animate([{transform:'scale(.94)'},{transform:'scale(1.025)'},{transform:'scale(1)'}],{duration:230});
   }}>{children}</div>
 }
@@ -42,10 +51,15 @@ export function Board(){
     const board=box.current!, track=path.current!, marker=ball.current!;
     const length=track.getTotalLength();
     const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-    let start=0,frame=0;
+    let last=0,elapsed=0,frame=0;
     function tick(time:number){
-      if(!start)start=time;
-      const progress=reduced.matches?1:Math.min(1,((time-start)%5800)/4850);
+      if(last)elapsed+=Math.min(time-last,100);
+      last=time;
+      if(!reduced.matches && elapsed>=6500){
+        select(i=>(i+1)%patterns.length);
+        return;
+      }
+      const progress=reduced.matches?1:Math.max(0,Math.min(1,(elapsed-550)/4850));
       const distance=length*progress;
       const p=track.getPointAtLength(distance);
       marker.setAttribute('transform','translate('+p.x+' '+p.y+')');
@@ -54,6 +68,7 @@ export function Board(){
     }
     let visible=false;
     function sync(){
+      last=0;
       cancelAnimationFrame(frame);
       if(visible&&!document.hidden)frame=requestAnimationFrame(tick);
     }
@@ -64,13 +79,9 @@ export function Board(){
     return ()=>{cancelAnimationFrame(frame);watch.disconnect();document.removeEventListener('visibilitychange',sync);reduced.removeEventListener('change',sync)};
   },[choice]);
   const route=points.map(p=>p.join(',')).join(' ');
-  return <div className={s.board} ref={box} role="group" aria-label="Explore attacking patterns">
+  return <div className={s.board} ref={box} role="figure" aria-label="Attacking patterns">
     <div className={s.label}><span>TACTICAL VIEW</span><span>0{choice+1} / 03</span></div>
-    <div className={s.stage} onPointerMove={e=>{
-      if(e.pointerType!=='mouse')return;
-      const b=e.currentTarget.getBoundingClientRect();
-      e.currentTarget.style.setProperty('--turn',((e.clientX-b.left)/b.width-.5)*12+'deg');
-    }} onPointerLeave={e=>e.currentTarget.style.removeProperty('--turn')}>
+    <div className={s.stage}>
       <svg viewBox="0 0 520 462" aria-hidden="true">
         <defs>
           <pattern id="proGrid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#ccdeee" strokeOpacity=".13"/></pattern>
@@ -87,10 +98,10 @@ export function Board(){
         <polyline points={route} fill="none" stroke="#ffe4cb" strokeWidth="2" strokeDasharray="5 7"/>
         <polyline ref={path} points={route} fill="none" stroke="#ff722a" strokeWidth="4" strokeLinejoin="round" className={s.glow}/>
         {points.slice(0,-1).map(([x,y],i)=><g key={i} className={s.player} style={{transform:'translate('+x+'px,'+y+'px)'}}><circle r="24" fill="#ff5e0022" stroke="#ff782966"/><circle r="13" fill="#ff621a" stroke="#ffb68d" strokeWidth="2"/><text y="5" textAnchor="middle" fontSize="15" fontWeight="900">{i+1}</text></g>)}
-        <g ref={ball}><circle r="95" fill="url(#proLight)"/><circle r="17" fill="none" stroke="white" className={s.pulse}/><circle r="7" fill="white"/></g>
+        <g ref={ball} transform={`translate(${points[0].join(" ")})`}><circle r="95" fill="url(#proLight)"/><circle r="17" fill="none" stroke="white" className={s.pulse}/><circle r="7" fill="white"/></g>
       </svg>
     </div>
-    <div className={s.choices}>{patterns.map(({name},i)=><button type="button" key={name} aria-pressed={choice===i} onClick={()=>select(i)}>{name}</button>)}</div>
-    <p aria-live="polite">{line}</p>
+    <div className={s.caption}>{patterns[choice].name}</div>
+    <p>{line}</p>
   </div>
 }
