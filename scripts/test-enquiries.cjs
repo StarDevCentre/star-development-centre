@@ -70,6 +70,16 @@ test('confirmed enquiries use the fixed STAR address and retain the selected gro
 });
 
 
+test('both Development Group enquiries use the Wednesday session and correct age band',()=>{
+  for(const [age,band] of [['13','11-13'],['14','14-16']]){
+    const session='development-'+band;
+    const selection=initialEnquirySelection(new URLSearchParams({age,session,programme:'development'}));
+    assert.equal(selection.session,session);
+    assert.ok(enquiryText({...valid,...selection}).includes('Group: Ages '+band.replace('-','–')+' · Galmington Park, Taunton · Wednesday · 4–5pm'));
+    assert.equal(initialEnquirySelection(new URLSearchParams({...selection,age:'10'})).session,'');
+  }
+});
+
 test('Pawlett location and start date are retained through enquiry and delivery', async()=>{
   assert.deepEqual(initialEnquirySelection(new URLSearchParams('programme=sparks&session=sparks-pawlett-8-10')),{programme:'sparks',age:'',session:'sparks-pawlett-8-10'});
   assert.equal(initialEnquirySelection(new URLSearchParams('programme=sparks&age=6&session=sparks-pawlett-8-10')).session,'');

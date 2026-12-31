@@ -43,6 +43,18 @@ test('programme enquiries preserve valid selection and age without trusting arbi
   assert.equal(programmeEnquiryHref('sparks',9,'sparks-pawlett-8-10'),'/contact?programme=sparks&age=9&session=sparks-pawlett-8-10');
   assert.equal(programmeEnquiryHref('prestige',14,'sparks-5-7'),'/contact?programme=prestige&age=14');
 });
+test('the finder and enquiry links agree on both Wednesday groups',()=>{
+  const groups=groupSessions.filter(g=>g.slug==='development');
+  assert.equal(groups.length,2);
+  for(const age of [11,13,14,16]){
+    const id=age<14?'development-11-13':'development-14-16';
+    const group=groups.find(g=>age>=g.minAge && age<=g.maxAge);
+    assert.equal(group.id,id);
+    assert.equal(group.schedule,'Galmington Park, Taunton · Wednesday · 4–5pm');
+    assert.equal(programmeEnquiryHref('development',age,id),'/contact?programme=development&age='+age+'&session='+id);
+  }
+});
+
 const route=path.resolve('app/api/programme-prices/route.ts');
 function request(token){return new Request('https://star.example/api/programme-prices',{headers:token?{Authorization:token}:{}})}
 async function withConfig(run) {

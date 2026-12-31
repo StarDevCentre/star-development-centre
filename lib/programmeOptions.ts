@@ -1,4 +1,4 @@
-import {programmes, programmeForAge} from "./siteData";
+import {developmentSchedule, programmes, programmeForAge} from "./siteData";
 
 export const playerAges = Array.from({length: 14}, (_, i) => i + 5);
 export const sparksFee = 5;
@@ -40,8 +40,8 @@ export function sparksHref(id: string, minAge?: number) {
 
 export const groupSessions = [
   ...sparksGroups,
-  {id: "development-11-13", slug: "development", title: "Development Group", minAge: 11, maxAge: 13, schedule: "Tuesday · 4pm", focus: "Practise technique, awareness and decisions with other girls at a similar stage."},
-  {id: "development-14-16", slug: "development", title: "Development Group", minAge: 14, maxAge: 16, schedule: "Tuesday · 5pm", focus: "Develop technique and game understanding through realistic football situations."}
+  {id: "development-11-13", slug: "development", title: "Development Group", minAge: 11, maxAge: 13, schedule: developmentSchedule, focus: "Practise technique, awareness and decisions with other girls at a similar stage."},
+  {id: "development-14-16", slug: "development", title: "Development Group", minAge: 14, maxAge: 16, schedule: developmentSchedule, focus: "Develop technique and game understanding through realistic football situations."}
 ];
 
 export const programmeDetails: Record<string, {intro: string; fit: string; includes: string[]; duration: string; format: string; schedule: string; note: string}> = {
