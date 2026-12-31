@@ -1,6 +1,7 @@
 import {programmes, programmeForAge} from "./siteData";
 
 export const playerAges = Array.from({length: 14}, (_, i) => i + 5);
+export const sparksFee = 5;
 export const groupSessions = [
   {id: "sparks-5-7", slug: "sparks", title: "STAR Sparks", minAge: 5, maxAge: 7, schedule: "Taunton · Monday · 3:45–4:45pm", focus: "Discover football through movement, simple games and plenty of time on the ball."},
   {id: "sparks-8-10", slug: "sparks", title: "STAR Sparks", minAge: 8, maxAge: 10, schedule: "Taunton · Monday · 3:45–4:45pm", focus: "Build ball skills, confidence and teamwork through enjoyable football challenges."},
