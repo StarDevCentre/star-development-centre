@@ -24,7 +24,7 @@ export const siteDirectory:DirectoryEntry[] = [
     const summary=p.slug==='flyers'?'Compare the upfront price and three instalments for 16 one-to-one sessions. Ask about start dates and availability.'
       :p.slug==='prestige'?'Compare payment options for 24 weeks of individual coaching, including three or six instalments.':p.summary;
     return {href,title,description:p.age+' · '+summary,category:'Programmes' as const,
-      keywords:(p.slug==='one-to-one'?'individual private ad hoc 1 to 1 1-1 1:1':p.slug==='season-support'?'match observation club visit':p.slug)+' age '+Array.from({length:14},(_,i)=>i+5).filter(age=>programmeForAge(p.slug,age)).join(' '),
+      keywords:(p.slug==='one-to-one'?'individual private ad hoc 1 to 1 1-1 1:1':p.slug)+' age '+Array.from({length:14},(_,i)=>i+5).filter(age=>programmeForAge(p.slug,age)).join(' '),
       body:[p.detail,...(d?[d.intro,d.fit,...d.includes,d.duration,d.format,d.schedule,d.note]:[])].join(' ')};
   }),
   ...groupSessions.map(g=>{

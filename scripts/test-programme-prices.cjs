@@ -36,7 +36,7 @@ async function check({auth=true,anonymous=false,profile=true,registration=true,d
  assert.match(response.headers.get('Cache-Control'),/private, no-store/);
  const body=await response.json();
  if(expected===200){
-  assert.equal(body.prices.length,6);
+  assert.equal(body.prices.length,5);
   assert(body.prices.find(p=>p.slug==='prestige').options.some(o=>o.includes('£900 total')));
   assert(!JSON.stringify(body).includes('guardian-test'));
  }else assert(!('prices' in body));

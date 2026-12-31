@@ -38,13 +38,12 @@ These are business requirements provided in earlier planning; check with the own
 - Flyers ages 7–10: 16 weekly one-hour individual sessions; £375 upfront or £380 total across three payments.
 - One to One Coaching ages 11–18: £35 per one-hour session.
 - Prestige ages 11–18: 24 weeks, typically weekly 90-minute individual sessions; £800 upfront, 3 × £280 or 6 × £150.
-- Player Season Support: £25 per visit, with agreed observations and coaching support.
 - Ages 17–18: individual coaching only.
 - Do not imply external academy endorsement or guarantee trials/pathway outcomes.
 
 ## Programmes page and finder
 - One to One Coaching is the lead service and its consistent public name. Keep the agreed website design; the audience includes players and families.
-- `/programmes` has an age filter, an individual-coaching feature, Flyers/Prestige cards, separate cards for group ages 5–7, 8–10, 11–13 and 14–16, and a separate Player Season Support section. Preserve existing programme anchor IDs.
+- `/programmes` has an age filter, an individual-coaching feature, Flyers/Prestige cards and separate cards for group ages 5–7, 8–10, 11–13 and 14–16. Preserve existing programme anchor IDs.
 - Reuse `/find-your-programme` as the single guided finder. Match age and stated focus, show the reason for each suggestion and rank One to One Coaching first for eligible individual goals. Do not suggest individual programmes as group matches; explain ages 17–18 have individual options.
 - Public descriptions and enquiries do not require an account. Programme enquiries use the existing contact form with the programme and selected age carried through.
 - All programme prices and payment options are public and visible without sign-in on programme pages and the finder. Keep enrolment and private player records protected separately.\n- Run `node --test scripts/test-programmes.cjs` for age/focus matching and mocked pricing authentication checks when modifying these areas.

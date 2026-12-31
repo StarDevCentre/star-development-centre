@@ -63,12 +63,6 @@ export const programmeDetails: Record<string, {intro: string; fit: string; inclu
     includes: ["24 weekly 90-minute sessions, mainly one to one", "Initial assessment and Individual Development Plan", "Monthly reports, regular reviews and parent involvement", "Targeted independent development work", "Video feedback and pathway preparation where useful", "STAR members’ pack on joining"],
     duration: "90 minutes", format: "24-week programme", schedule: "One session each week, arranged with STAR.", note: "The player’s goals guide the programme. Trials, academy selection and placements are never guaranteed."
   },
-  "season-support": {
-    intro: "Connect individual development with the player’s own team. Club visits and match observations help us understand her role and the situations she faces.",
-    fit: "Players already involved in club football who want support applying their development goals in their team environment.",
-    includes: ["Club training visits, usually around monthly", "30 minutes of individual work during an agreed club visit", "Two match observations across the season", "Practical feedback to inform future coaching"],
-    duration: "By arrangement", format: "Club & match support", schedule: "Visits agreed with the family, STAR and the club.", note: "Travel, club access and match arrangements are confirmed before a visit is booked."
-  }
 };
 
 export type FinderGoal = "start" | "group" | "individual" | "match";
@@ -76,13 +70,13 @@ export const finderGoals: {value: FinderGoal; label: string}[] = [
   {value: "start", label: "Build confidence and enjoy football"},
   {value: "group", label: "Develop skills with other players"},
   {value: "individual", label: "Work towards individual football goals"},
-  {value: "match", label: "Get feedback from club match performances"}
+  {value: "match", label: "Work on situations from matches"}
 ];
 
 export function findProgrammeMatches(age: number, goal: FinderGoal) {
   const order = goal === "group" ? ["sparks", "development"]
     : goal === "individual" ? ["one-to-one", "flyers", "prestige"]
-    : goal === "match" ? ["season-support", "one-to-one", "prestige"]
+    : goal === "match" ? ["one-to-one", "flyers", "prestige"]
     : ["sparks", "development", "one-to-one", "flyers"];
   const reasons: Record<string, string> = {
     sparks: "A welcoming group setting to enjoy football and grow in confidence.",
@@ -90,7 +84,6 @@ export function findProgrammeMatches(age: number, goal: FinderGoal) {
     "one-to-one": goal === "match" ? "Individual sessions can focus on a specific situation from the player’s club game." : "Personal attention and sessions shaped around the player’s own goals, with flexible arrangements.",
     flyers: "A structured individual programme designed for younger players, with regular progress reviews.",
     prestige: "A 24-week elite programme for individual coaching, match decisions and regular progress reviews.",
-    "season-support": "Club visits and match observations connect feedback directly to the player’s team football."
   };
   return order.flatMap(slug => {
     const programme = programmes.find(p => p.slug === slug);

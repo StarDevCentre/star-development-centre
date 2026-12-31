@@ -30,7 +30,7 @@ export const programmes=[
 {slug:"flyers",title:"STAR Flyers",age:"AGES 7–10",summary:"Structured one-to-one development with individual goals and progress reviews.",detail:"16 weekly sessions · 60 minutes each",index:"03"},
 {slug:"prestige",title:"STAR Prestige",age:"AGES 11–18",summary:"Elite football coaching alongside her club, with a personal development plan, monthly reports and trial preparation where appropriate.",detail:"24 weekly sessions · 90 minutes each",index:"04"},
 {slug:"one-to-one",title:"One to One Coaching",age:"AGES 11–18",summary:"Personal coaching focused on the individual player and her football goals.",detail:"Sessions arranged individually",index:"05"},
-{slug:"season-support",title:"Player Season Support",age:"CLUB PLAYERS",summary:"Club training support and match observations that connect coaching with her team football.",detail:"Club visits and match observations · Arranged individually",index:"06"}];
+];
 export const method=["Observe & assess","Understand","Plan","Coach","Challenge","Apply","Review & adapt"];
 
 export function programmeForAge(slug:string,age:number){
@@ -39,7 +39,7 @@ export function programmeForAge(slug:string,age:number){
  if(slug==="development")return age>=11&&age<=16;
  if(slug==="flyers")return age>=7&&age<=10;
  if(slug==="prestige"||slug==="one-to-one")return age>=11;
- return slug==="season-support";
+ return false;
 }
 
 export function playerAge(dateOfBirth:string,today=new Date()){

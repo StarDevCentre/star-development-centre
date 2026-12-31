@@ -33,7 +33,8 @@ test('individual goals lead with One to One Coaching when eligible; all suggesti
     }
   }
   for(const age of [4,19,NaN,10.5])assert.equal(findProgrammeMatches(age,'individual').length,0);
-  assert.equal(findProgrammeMatches(13,'match')[0].slug,'season-support');
+  assert.equal(findProgrammeMatches(13,'match')[0].slug,'one-to-one');
+  assert.equal(programmeForAge('season-support',13),false);
 });
 test('programme enquiries preserve valid selection and age without trusting arbitrary query values',()=>{
   assert.equal(programmeEnquiryHref('one-to-one',14),'/contact?programme=one-to-one&age=14');
@@ -109,7 +110,7 @@ test('a validated sign-in can read prices without registering or accessing famil
       return {auth:{getUser:async token=>{assert.equal(token,'signed-in-token');return {data:{user:{id:'signed-in-user',is_anonymous:false}},error:null}}},from:()=>{throw Error('Family records must not be queried to view pricing')}};
     }}).GET;
     const response=await get(request('Bearer signed-in-token'));assert.equal(response.status,200);
-    const {prices}=await response.json();assert.equal(prices.length,6);
+    const {prices}=await response.json();assert.equal(prices.length,5);
     assert.equal(prices.find(p=>p.slug==='one-to-one').title,'One to One Coaching');
     assert.equal(prices.find(p=>p.slug==='one-to-one').price,'£40');
     assert.equal(prices.find(p=>p.slug==='flyers').price,'£375');

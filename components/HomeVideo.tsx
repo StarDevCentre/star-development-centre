@@ -17,6 +17,12 @@ export default function HomeVideo() {
     void video.play().catch(() => {});
   }
 
+  // Skip the withdrawn service in the existing film, including when seeking.
+  function skipRetiredOffer() {
+    const video = player.current;
+    if (video && video.currentTime >= 214.75 && video.currentTime < 219.81) video.currentTime = 219.81;
+  }
+
   function stop() {
     const video = player.current!;
     video.pause();
@@ -37,10 +43,10 @@ export default function HomeVideo() {
       onClick={event => { if (event.target === event.currentTarget) dialog.current?.close(); }}>
       <div className="star-film-bar">
         <strong>How STAR works</strong>
-        <a href={film}>Open video</a>
+        <button type="button" onClick={() => void player.current?.requestFullscreen?.()}>Full screen</button>
         <button type="button" onClick={() => dialog.current?.close()} aria-label="Close video">×</button>
       </div>
-      <video ref={player} controls playsInline preload="none" aria-label="How STAR works">
+      <video onTimeUpdate={skipRetiredOffer} onSeeking={skipRetiredOffer} ref={player} controls playsInline preload="none" aria-label="How STAR works">
         <track kind="captions" src="/video/how-star-works.vtt" srcLang="en" label="English"/>
       </video>
     </dialog>

@@ -4,7 +4,7 @@ import {createClient} from "@supabase/supabase-js";
 type Application={id:string;guardian_id:string;player_first_name:string;player_last_name:string;date_of_birth:string;programme:string;status:string;recommended_programme:string|null;created_at:string;submitted_at:string|null;enrolled_player_id:string|null;source_registration_id:string|null};
 export type IntakeApplicationContext={guardian_id:string|null;first_name:string;last_name:string;date_of_birth:string|null};
 type Note={application_id:string;note:string};
-const programmes=[["sparks","Sparks"],["development","Development"],["flyers","Flyers"],["prestige","Prestige"],["one-to-one","One-to-one"],["season-support","Season support"]];
+const programmes=[["sparks","Sparks"],["development","Development"],["flyers","Flyers"],["prestige","Prestige"],["one-to-one","One-to-one"]];
 const statuses=["submitted","under_review","waitlisted","accepted","declined","enrolled"];
 export function AdmissionsManagement({userId,intake,onBook,onOpenPlayer}:{userId:string;intake?:IntakeApplicationContext;onBook?:(id:string,programme:string)=>void;onOpenPlayer?:(id:string)=>void}){
  const db=useMemo(()=>{const u=process.env.NEXT_PUBLIC_SUPABASE_URL,k=process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;return u&&k?createClient(u,k):null},[]);
