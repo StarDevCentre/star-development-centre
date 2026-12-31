@@ -15,6 +15,10 @@ export default function ProgrammeFinder() {
     // Old /programmes bookmarks keep their fragment through the permanent redirect.
     function openProgramme() {
       const slug = window.location.hash.slice(1);
+      if (slug === "one-to-one") {
+        window.location.replace("/programmes/one-to-one");
+        return;
+      }
       if (slug === "prestige") {
         window.location.replace(prestige.path);
         return;
@@ -64,13 +68,15 @@ export default function ProgrammeFinder() {
         {options.map((p, i) => <article id={linked ? "linked-programme" : undefined} className={"finder-result" + (p.slug === "one-to-one" ? " finder-result-featured" : "")} key={p.slug}><span className="finder-result-index">{String(i + 1).padStart(2, "0")} / {p.age}</span><h3>{p.title}</h3><p>{p.summary}</p><div className="finder-reason"><strong>Why this could fit</strong><p>{p.reason}</p></div><p className="finder-detail">{p.detail}</p><ProgrammePrice slug={p.slug}/><div className="finder-result-bottom">
           {p.slug==="sparks" ? <Link className="programme-button" href={sparksHref("",age>=8?8:5)}>Choose a Sparks venue →</Link>
             : p.slug==="development" ? <a className="programme-button" href={development.path+(age<14?"#development-11-13":"#development-14-16")}>Explore Development Groups →</a>
+            : p.slug==="one-to-one" ? <Link className="programme-button" href="/programmes/one-to-one">Explore One-to-One →</Link>
             : p.slug==="prestige" ? <Link className="programme-button" href={prestige.path}>Explore STAR Prestige →</Link>
             : p.slug==="flyers" ? <Link className="programme-button" href={flyers.path}>Explore STAR Flyers →</Link>
             : <Link className="programme-button" href={programmeEnquiryHref(p.slug, linked ? undefined : age)+"#enquiry"}>Enquire about this programme →</Link>}
+          {p.slug==="one-to-one" && <Link href={programmeEnquiryHref(p.slug,age)+"#enquiry"}>Enquire about One-to-One ↗</Link>}
           {p.slug==="flyers" && <Link href={programmeEnquiryHref(p.slug,age)+"#enquiry"}>Enquire about Flyers ↗</Link>}
           {p.slug==="prestige" && <Link href={programmeEnquiryHref(p.slug,age)+"#enquiry"}>Enquire about Prestige ↗</Link>}
         </div></article>)}
-        {!linked && complete && !matches.length && <div className="finder-result"><h3>{age < 7 ? "A first step with STAR Sparks." : "Let’s discuss an individual option."}</h3><p>{age < 7 ? "Our individual programmes begin at age 7. STAR Sparks offers group coaching for ages 5–7; we can discuss whether that setting would suit the player." : "STAR’s group sessions cover ages 5–16. For ages 17–18, explore One to One Coaching or Prestige, or ask us about a suitable starting point."}</p><Link className="programme-button" href={programmeEnquiryHref("", age)}>Discuss coaching options →</Link><Link className="finder-alternative" href={age < 7 ? "/programmes/sparks" : "/find-your-programme#one-to-one"}>{age < 7 ? "Explore STAR Sparks →" : "Explore individual coaching →"}</Link></div>}
+        {!linked && complete && !matches.length && <div className="finder-result"><h3>{age < 7 ? "A first step with STAR Sparks." : "Let’s discuss an individual option."}</h3><p>{age < 7 ? "Our individual programmes begin at age 7. STAR Sparks offers group coaching for ages 5–7; we can discuss whether that setting would suit the player." : "STAR’s group sessions cover ages 5–16. For ages 17–18, explore One to One Coaching or Prestige, or ask us about a suitable starting point."}</p><Link className="programme-button" href={programmeEnquiryHref("", age)}>Discuss coaching options →</Link><Link className="finder-alternative" href={age < 7 ? "/programmes/sparks" : "/programmes/one-to-one"}>{age < 7 ? "Explore STAR Sparks →" : "Explore individual coaching →"}</Link></div>}
         <Link href="/contact#enquiry" className="programme-text-link">Ask STAR for help choosing →</Link>
       </div>
     </section>
