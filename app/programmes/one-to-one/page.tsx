@@ -3,7 +3,6 @@ import Link from "next/link";
 import {StructuredData} from "../../../components/StructuredData";
 import {siteOrigin,pageMetadata} from "../../../lib/siteMetadata";
 import {programmeEnquiryHref} from "../../../lib/programmeOptions";
-import Lab from "./Lab";
 import "./lab.css";
 
 const path="/programmes/one-to-one";
@@ -39,11 +38,10 @@ export default function Page(){
           <p className="pl-tag">STAR / Performance Lab</p>
           <h1>One-to-one <em>coaching</em></h1>
           <p>Individual football coaching for girls aged 11–18 in Somerset. Bring a moment from your last match and spend an hour working on it with a STAR coach.</p>
-          <div className="pl-actions"><a className="pl-primary" href="#session-builder">Build my session ↓</a><Link href={enquiry}>Enquire now ↗</Link></div>
+          <div className="pl-actions"><Link className="pl-primary" href={enquiry}>Enquire now ↗</Link></div>
         </div>
       </div>
     </section>
-    <Lab/>
     <section className="pl-width pl-info" id="coaching">
       <div><p className="pl-tag">On the pitch</p><h2>One player. <em>One focus.</em></h2>
       <Link href="/coaches">Meet the coaching team ↗</Link></div>

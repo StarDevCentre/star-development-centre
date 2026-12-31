@@ -37,7 +37,6 @@ export const siteDirectory:DirectoryEntry[] = [
       keywords:(spark?'':'tactics board pass carry support ')+'group timetable schedule after school age '+Array.from({length:g.maxAge-g.minAge+1},(_,i)=>g.minAge+i).join(' ')
     };
   }),
-  {href:'/programmes/one-to-one#session-builder',title:'Performance Lab session builder',description:'Choose a position and a skill to explore a 60-minute one-to-one session.',category:'Programmes',keywords:'first touch passing 1v1 winger midfielder striker defender'},
   {href:flyers.path+'#flight-plan',title:'STAR Flyers flight plan and printable practice games',description:'For ages 7–10. Follow the ball, try a skill and take home a four-game practice sheet.',category:'Programmes',keywords:'STAR Flyers dribbling passing finishing first touch practice flight plan PDF'},
   {href:prestige.path+'#session',title:'Prestige sample session',description:'See how a 90-minute individual session builds from a first touch to a decision under pressure.',category:'Programmes',keywords:'midfielder elite training example'},
   {href:prestige.path+'#progress',title:'Prestige monthly progress report',description:'See an example of a player’s development goal, match feedback and next challenge.',category:'Programmes',keywords:'sample review individual development plan'},

@@ -27,7 +27,7 @@ test('search finds programmes, common questions and account destinations',()=>{
  assert.equal(searchSite('Flyers flight plan').results[0].href,'/programmes/flyers#flight-plan');
  assert.ok(!siteDirectory.some(p=>p.href.endsWith('#flyers')));
  for(const query of ['careers','recruitment','vacancies','operations'])assert.ok(searchSite(query).results.some(r=>r.href==='/careers'),query);
- assert.equal(searchSite('Performance Lab').results[0].href,'/programmes/one-to-one#session-builder');
+ assert.equal(searchSite('Performance Lab').results[0].href,'/programmes/one-to-one');
  assert.equal(searchSite('one-to-one coaching').results[0].href,'/programmes/one-to-one');
  assert.equal(searchSite('1:1').results[0].category,'Programmes');
  assert.ok(searchSite('parent login').results.some(r=>r.href==='/parent-portal'));
