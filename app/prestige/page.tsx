@@ -1,51 +1,151 @@
 import type {Metadata} from "next";
+import Image from "next/image";
 import Link from "next/link";
+import {StructuredData} from "../../components/StructuredData";
+import {programmeEnquiryHref} from "../../lib/programmeOptions";
+import {prestige} from "../../lib/siteData";
+import {pageMetadata,siteOrigin} from "../../lib/siteMetadata";
+import LiquidGold from "./LiquidGold";
+import PositionStudy from "./PositionStudy";
 import "./prestige.css";
 
-export const metadata: Metadata = {
-  title: "Prestige | Elite Pathway Development | STAR",
-  description: "Prestige is STAR's 24-week individual football development programme for ambitious girls aged 11–18. Discover how we build technical quality, game intelligence and pathway readiness."
+const base=pageMetadata(prestige.path);
+const url=siteOrigin+prestige.path;
+const title="STAR Prestige | Individual Girls’ Football Coaching in Somerset";
+const image={url:siteOrigin+"/images/prestige/prestige.jpg",width:1200,height:630,alt:"STAR Prestige. Individual football coaching for girls aged 11–18 in Somerset."};
+export const metadata:Metadata={
+  ...base,title:{absolute:title},
+  openGraph:{...base.openGraph,title,images:[image]},
+  twitter:{...base.twitter,title,images:[image]}
+};
+const enquiry=programmeEnquiryHref("prestige")+"#enquiry";
+const schema={
+  "@context":"https://schema.org",
+  "@graph":[
+    {"@type":"BreadcrumbList",itemListElement:[
+      {"@type":"ListItem",position:1,name:"STAR",item:siteOrigin+"/"},
+      {"@type":"ListItem",position:2,name:"STAR Prestige",item:url}
+    ]},
+    {"@type":"Service","@id":url+"#service",url,name:"STAR Prestige",
+      description:base.description,image:image.url,serviceType:"Individual girls’ football coaching",
+      provider:{"@id":siteOrigin+"/#organisation"},areaServed:{"@type":"AdministrativeArea",name:"Somerset"},
+      audience:{"@type":"PeopleAudience",suggestedMinAge:11,suggestedMaxAge:18},
+      offers:prestige.payments.map(({count,amount})=>({
+        "@type":"Offer",price:count*amount,priceCurrency:"GBP",url:url+"#fees",
+        name:count===1?"24 weeks paid upfront":"Total for 24 weeks in "+count+" instalments"
+      }))
+    }
+  ]
 };
 
-const pillars = [
-  {n:"01",title:"Technical excellence",focus:"Execute under pressure",text:"Refine receiving, passing, turning, dribbling, finishing and defending with position-specific detail. We progress from clean execution to making the right action when time and space disappear.",example:"A midfielder practises receiving across her body, scanning before the ball arrives and playing forward with a defender closing."},
-  {n:"02",title:"Game intelligence",focus:"See it. Decide. Act.",text:"Build scanning, awareness, positioning and decision-making through realistic situations. The objective is not simply to perform a skill in training, but to recognise when and why to use it in a match.",example:"A winger learns to recognise when to attack the outside, combine inside or retain possession based on the defender and supporting players."},
-  {n:"03",title:"Physical & movement qualities",focus:"Move with purpose",text:"Use age-appropriate agility, coordination, balance, acceleration and changes of direction within football activities. Work is adapted to the player's development and readiness, never forced.",example:"A defender combines body positioning, short acceleration and controlled changes of direction before a 1v1 duel."},
-  {n:"04",title:"Confidence & mindset",focus:"Be brave enough to grow",text:"Support the player to take responsibility, recover from mistakes, communicate and try challenging actions. Confidence is built through purposeful practice, honest encouragement and achievable targets.",example:"A player who avoids duels starts with supported shielding tasks, progresses into realistic contests and reflects on the decisions she made."}
-];
-const steps = [
-  {n:"01",title:"Discover",when:"THE START",text:"A free introduction and individual assessment help us understand her experience, strengths, preferred positions, goals and what may be holding her back."},
-  {n:"02",title:"Plan",when:"THE FOUNDATION",text:"We create a living Individual Development Plan with a small number of meaningful targets. The player understands what she is working towards and why."},
-  {n:"03",title:"Develop",when:"WEEKS 1–24",text:"Typically one 90-minute individual session each week. Sessions are designed around her priorities, with realistic football challenges and independent development work between visits."},
-  {n:"04",title:"Evaluate",when:"THROUGHOUT",text:"Monthly reports, regular reviews and player reflection show what is improving and what needs to change. Parents are included in the development conversation."},
-  {n:"05",title:"Prepare",when:"WHEN APPROPRIATE",text:"For players exploring higher-level football, we discuss suitable opportunities, identify pathway-relevant qualities and help prepare for trials and assessment environments."}
-];
-const pathway = [
-  {number:"01",title:"Know the standard",text:"Understand the technical, tactical, physical and psychological demands of the level she hopes to reach, without pretending every pathway is the same."},
-  {number:"02",title:"Close the gaps",text:"Use match observations where practical, coach assessment and player reflection to identify the biggest priorities. Train them deliberately, then reassess."},
-  {number:"03",title:"Perform when it matters",text:"Practise first touches, decisions, duels, movement and communication in demanding, realistic situations rather than isolated repetition alone."},
-  {number:"04",title:"Approach opportunities prepared",text:"Talk through suitable talent environments, expectations and trial preparation. Support the player to demonstrate her qualities while keeping her confidence and enjoyment intact."}
-];
-const inspirations = [
-  {name:"INAC Kobe Leonessa",short:"Long-term, age-appropriate growth",url:"https://inac-kobe.com/academy",logo:"https://www.kindpng.com/picc/m/158-1583029_inac-kobe-leonessa-logo-hd-png-download.png"},
-  {name:"Future Matildas",short:"High-performance preparation",url:"https://www.footballaustralia.com.au/",logo:"https://i.logos-download.com/19422/3975-s640-f5283220d5b33929e4f307000d76cc5e.png/Football_Australia_Logo_2020-s640.png"},
-  {name:"Ajax · De Toekomst",short:"Technique, insight and personality",url:"https://english.ajax.nl/club/youth-academy/",logo:"https://commons.wikimedia.org/wiki/Special:FilePath/Logo_AFC_Ajax_(1928-1991,_2025-).svg"},
-  {name:"U.S. Soccer",short:"Player-centred learning",url:"https://www.ussoccer.com/us-way/player-development",logo:"https://commons.wikimedia.org/wiki/Special:FilePath/United_States_Soccer_Federation_logo.svg"},
-  {name:"England FA",short:"Future Lioness characteristics",url:"https://www.englandfootball.com/england/youth/womens-talent-pathway/discover-my-talent/Future-Lioness-Characteristics",logo:"https://commons.wikimedia.org/wiki/Special:FilePath/The_FA_logo.svg"}
+const journey=[
+  ["Meet her coach","The free 30-minute introduction gives her time on the ball. We ask where she likes to play and which moments in a match she’d like to handle differently."],
+  ["Set her priorities","She and her coach agree a few goals for her Individual Development Plan. If she wants to play forward more often, the starting point might be a look over her shoulder before she receives."],
+  ["Take it onto the pitch","Each week she has 90 minutes of coaching, mainly one-to-one. Her coach changes the pace, space and pressure as she progresses. A short task between sessions helps her try it for herself."],
+  ["Look back together","She brings examples from matches. Monthly reports and regular reviews with her family show what’s changed. Her coach updates the plan as new priorities emerge."],
+  ["Prepare for what’s next","That might mean taking on a new role at her club or preparing for a trial. If she’s interested in a talent pathway, we can discuss the level and practise what an assessment may ask of her."]
 ];
 
-function Start({small=false}:{small?:boolean}) {return <Link href="/onboarding" className={"prestige-primary"+(small?" prestige-primary-small":"")}>Request a FREE assessment <span aria-hidden="true">↗</span></Link>;}
+const influences=[
+  ["INAC Kobe Leonessa","Long-term development","https://inac-kobe.com/academy"],
+  ["Future Matildas","Preparation for higher-level football","https://www.footballaustralia.com.au/"],
+  ["Ajax · De Toekomst","Technique and decision-making","https://english.ajax.nl/club/youth-academy/"],
+  ["U.S. Soccer","Player-centred learning","https://www.ussoccer.com/us-way/player-development"],
+  ["England FA","Future Lioness characteristics","https://www.englandfootball.com/england/youth/womens-talent-pathway/discover-my-talent/Future-Lioness-Characteristics"]
+];
 
-export default function PrestigePage(){return <main className="prestige-page">
-  <section className="prestige-hero"><div className="prestige-hero-photo"><img src="/images/star-player-individual.webp" width="850" height="1366" fetchPriority="high" alt="STAR player training at a floodlit football pitch"/></div><div className="prestige-hero-shade"/><div className="home-width prestige-hero-content"><p className="prestige-kicker">STAR DEVELOPMENT CENTRE / PRESTIGE</p><p className="prestige-hero-overline">THE INDIVIDUAL DEVELOPMENT PROGRAMME</p><h1>BUILT FOR<br/><span>WHAT'S NEXT.</span></h1><p className="prestige-hero-lead">Elite ambition. Individual attention. A plan that belongs to her.</p><p className="prestige-hero-copy">Prestige is a 24-week coaching journey for girls aged 11–18 who want to push their football further. We turn ambition into a structured plan, purposeful practice and measurable development — whether the next step is stronger club performances or exploring an elite pathway.</p><div className="prestige-hero-actions"><Start/><a href="#what-is-prestige" className="prestige-secondary">Discover Prestige ↓</a></div><p className="prestige-note">Believe. Develop. Achieve.</p></div><span className="prestige-hero-vertical" aria-hidden="true">PRESTIGE / PLAYER DEVELOPMENT</span></section>
-  <section className="prestige-metrics"><div className="home-width prestige-metrics-grid"><div><strong>24<span> WEEKS</span></strong><small>One connected development journey</small></div><div><strong>90<span> MIN</span></strong><small>Typically weekly individual coaching</small></div><div><strong>1<span> PLAYER</span></strong><small>Her strengths. Her goals. Her plan.</small></div><div><strong>360°</strong><small>Coaching, reflection, reviews and support</small></div></div></section>
-  <section id="what-is-prestige" className="prestige-section prestige-definition"><div className="home-width prestige-definition-grid"><div><p className="prestige-kicker">01 / THE PROGRAMME</p><h2>NOT JUST MORE TRAINING.<br/><span>BETTER DIRECTION.</span></h2><p className="prestige-big-statement">An ambitious player needs more than an extra hour on the ball. She needs to understand her game, know what to improve and have the support to do it.</p><p>Prestige brings individual coaching, a development plan, feedback, independent work and regular reviews into one sustained programme. Every part connects back to her football, so progress can be recognised, discussed and built upon.</p><p>It is designed for players who want to challenge themselves and are ready to work consistently — not just players who already compete at an elite level.</p></div><div className="prestige-editorial"><img src="/images/star-player-individual.webp" width="850" height="1366" loading="lazy" alt="Individual football development at STAR"/><div className="prestige-editorial-label"><span>THE STAR APPROACH</span><strong>ONE PLAYER.<br/>A CLEAR PURPOSE.</strong></div></div></div></section>
-  <section className="prestige-section prestige-pillars"><div className="home-width"><div className="prestige-heading-row"><div><p className="prestige-kicker">02 / THE DEVELOPMENT FOCUS</p><h2>THE QUALITIES THAT<br/><span>CHANGE HER GAME.</span></h2></div><p>Elite pathways assess much more than tricks or isolated technique. Prestige develops football qualities that transfer into matches, with each player's priorities chosen through assessment.</p></div><div className="prestige-pillars-grid">{pillars.map(p=><article key={p.n} className="prestige-pillar"><span className="prestige-pillar-n">{p.n} / DEVELOPMENT</span><h3>{p.title}</h3><strong>{p.focus}</strong><p>{p.text}</p><details><summary>On the training pitch <span aria-hidden="true">+</span></summary><p>{p.example}</p></details></article>)}</div></div></section>
-  <section className="prestige-statement"><div className="home-width"><p className="prestige-kicker">TECHNIQUE IS THE START. APPLICATION IS THE GOAL.</p><p>DON'T JUST TRAIN<br/>THE SKILL.<br/><em>TRAIN THE MOMENT.</em></p><span>We connect the detail of individual coaching to the speed, pressure and decisions of real football.</span></div></section>
-  <section className="prestige-section prestige-journey" id="journey"><div className="home-width"><p className="prestige-kicker">03 / THE 24-WEEK JOURNEY</p><h2>A PLAN. A PROCESS.<br/><span>VISIBLE PROGRESS.</span></h2><p className="prestige-section-intro">There is no one-size-fits-all 24-week syllabus. Her assessment determines the starting point, and reviews keep the programme responsive as she improves.</p><div className="prestige-timeline">{steps.map(s=><article key={s.n} className="prestige-timeline-step"><div className="prestige-step-index">{s.n}</div><div><span>{s.when}</span><h3>{s.title}</h3></div><p>{s.text}</p></article>)}</div></div></section>
-  <section className="prestige-section prestige-pathway"><div className="home-width"><p className="prestige-kicker">04 / ELITE PATHWAY READINESS</p><h2>AMBITIOUS ABOUT<br/><span>THE NEXT LEVEL?</span></h2><p className="prestige-section-intro">Prestige helps turn the idea of playing at a higher level into practical development priorities. That might mean an Emerging Talent Centre, academy, representative opportunity or simply being ready to stand out at a more demanding level of club football.</p><div className="prestige-pathway-grid">{pathway.map(p=><article key={p.number}><span>{p.number}</span><h3>{p.title}</h3><p>{p.text}</p></article>)}</div><div className="prestige-pathway-truth"><strong>PREPARATION, NOT PROMISES.</strong><p>STAR can explain suitable pathways, help identify opportunities and prepare players for trials. We do not control invitations, selection decisions or placements, and we never guarantee them. Our priority is developing a better, more confident footballer.</p></div></div></section>
-  <section className="prestige-section prestige-included"><div className="home-width prestige-included-grid"><div><p className="prestige-kicker">05 / EVERYTHING AROUND THE COACHING</p><h2>SUPPORT THAT<br/><span>GOES FURTHER.</span></h2><p>Prestige is a relationship and a development process, not a bundle of appointments. The player and her family can see what we are working on, why it matters and how her football is changing.</p><div className="prestige-pack-image"><img src="/images/star-members-pack.webp" width="1085" height="1536" loading="lazy" alt="Official STAR Members Pack"/><div>STAR MEMBERS PACK <strong>INCLUDED ON JOINING</strong></div></div></div><div className="prestige-benefits"><div><b>01</b><p><strong>Initial assessment and living development plan</strong><span>Clear priorities shaped around her needs and ambitions.</span></p></div><div><b>02</b><p><strong>Weekly individual coaching</strong><span>Typically 90 minutes each week over 24 weeks, arranged with STAR.</span></p></div><div><b>03</b><p><strong>Monthly reports and regular reviews</strong><span>Track strengths, emerging qualities and the next areas to work on.</span></p></div><div><b>04</b><p><strong>Independent development work</strong><span>Targeted practice between sessions to reinforce learning.</span></p></div><div><b>05</b><p><strong>Player and parent involvement</strong><span>Reflection, conversations and shared understanding of progress.</span></p></div><div><b>06</b><p><strong>Pathway and performance support</strong><span>Video feedback, trial preparation and club or match visits where useful and feasible. Visits depend on availability and are not a fixed entitlement.</span></p></div></div></div></section>
-  <section className="prestige-section prestige-influences" id="influences"><div className="home-width"><p className="prestige-kicker">06 / OUR COACHING THINKING</p><div className="prestige-influences-header"><h2>INSPIRED GLOBALLY.<br/><span>DELIVERED BY STAR.</span></h2><p>We learn from respected football development environments and adapt useful principles to our own player-centred coaching. These organisations do not run, approve or endorse Prestige.</p></div><div className="prestige-logo-row">{inspirations.map(i=><a href={i.url} key={i.name} target="_blank" rel="noopener noreferrer" className="prestige-logo-tile">{i.logo?<span className="prestige-logo-image"><img src={i.logo} alt={i.name+" logo"} loading="lazy"/></span>:<span className="prestige-logo-unavailable">INAC<br/>KOBE</span>}<strong>{i.name}</strong><small>{i.short}</small></a>)}</div><p className="prestige-logo-note">Logos identify the organisations whose development philosophies are referenced; they do not imply an official STAR partnership or endorsement.</p></div></section>
-  <section className="prestige-section prestige-faq"><div className="home-width"><p className="prestige-kicker">07 / PRACTICAL QUESTIONS</p><h2>THE DETAILS<br/><span>THAT MATTER.</span></h2><div className="prestige-faq-grid"><details><summary>Does she have to be in an academy already?</summary><p>No. Prestige is for ambitious girls aged 11–18 who will benefit from consistent individual development. We assess whether it is the right fit for her current stage.</p></details><details><summary>How does Prestige differ from one-off coaching?</summary><p>It connects 24 weeks of sessions to an Individual Development Plan, regular reports, reviews, independent practice and ongoing support — so each session builds on the last.</p></details><details><summary>Will STAR help with trials and elite pathways?</summary><p>Where appropriate, we explain relevant opportunities, prepare the player for the demands of assessments and help identify her development priorities. Trials and selection are never guaranteed.</p></details><details><summary>Are match observations and club visits included?</summary><p>They may be arranged when useful, subject to scheduling, club permission and availability. There is no guaranteed number of visits.</p></details><details><summary>What does the programme cost?</summary><p>View <Link href="/find-your-programme#prestige">Prestige prices and payment options</Link> in the Programme Finder. The initial assessment is free and does not commit you to enrol.</p></details><details><summary>When does she receive the Members Pack?</summary><p>The official STAR Members Pack is included when a Prestige player joins.</p></details></div></div></section>
-  <section className="prestige-finish"><div className="home-width"><p className="prestige-kicker">BELIEVE. DEVELOP. ACHIEVE.</p><h2>THE NEXT LEVEL<br/><span>STARTS WITH A PLAN.</span></h2><p>Tell us about her game and where she wants to go. We'll start with a free 30-minute assessment and introduction, then discuss whether Prestige is right for her.</p><Start/><p className="prestige-note">Assessment arrangements are confirmed separately. No commitment to a paid programme.</p></div></section>
-</main>;}
+function Assessment(){
+  return <Link prefetch={false} href="/onboarding" className="pg-cta">Request a free assessment <span aria-hidden="true">↗</span></Link>;
+}
+
+export default function PrestigePage(){
+  return <LiquidGold>
+    <StructuredData data={schema}/>
+    <section className="pg-hero" aria-labelledby="pg-title">
+      <div className="pg-photo">
+        <Image src="/images/prestige/night.webp" width={1536} height={1024} priority sizes="(max-width:740px) 110vw, (min-width:1600px) 1200px, 80vw" alt="Illustration of a STAR player controlling the ball under floodlights"/>
+      </div>
+      <div className="pg-wrap">
+        <div className="pg-intro">
+          <h1 id="pg-title"><Image className="pg-mark" src="/images/prestige/emblem.webp" alt="STAR Prestige" width={890} height={395} priority unoptimized/>Built for <em>what’s next.</em></h1>
+          <p>24 weeks of individual football coaching for girls aged 11–18 in Somerset, shaped around the way she plays.</p>
+          <div className="pg-actions"><Assessment/><a href="#what-is-prestige" className="pg-link">Explore Prestige ↓</a></div>
+        </div>
+      </div>
+      <canvas aria-hidden="true" className="pg-gold"/>
+    </section>
+    <dl className="pg-facts pg-wrap">
+      <div><dt>Programme</dt><dd>24 weeks</dd></div>
+      <div><dt>Each week</dt><dd>90 minutes</dd></div>
+      <div><dt>Coaching time</dt><dd>36 hours</dd></div>
+      <div><dt>Full programme</dt><dd><a href="#fees">£{prestige.payments[0].amount} upfront <span aria-hidden="true">↓</span></a></dd></div>
+    </dl>
+    <section className="pg-focus" id="what-is-prestige" aria-labelledby="pg-study-title">
+      <div className="pg-wrap pg-space" id="positions">
+        <div className="pg-split">
+          <div>
+            <p className="pg-kicker">The player’s perspective</p>
+            <h2 id="pg-study-title">Read <em>the game.</em></h2>
+          </div>
+          <p>Choose a position on the pitch, then decide what you’d do in a match. Try both options to see how a Prestige coach could work on each decision with you.</p>
+        </div>
+        <PositionStudy/>
+      </div>
+    </section>
+    <section className="pg-wrap pg-space pg-split pg-journey" id="journey" aria-labelledby="pg-journey-title">
+      <div>
+        <p className="pg-kicker">Inside Prestige</p>
+        <h2 id="pg-journey-title">Her plan, <em>week by week.</em></h2>
+        <p>A coach can see the quality of a pass. Only she can say what she saw before she played it. Both shape her next session.</p>
+        <Link href="/coaches" className="pg-link">Meet the coaches ↗</Link>
+      </div>
+      <ol>{journey.map(([heading,body],index)=><li key={heading}>
+        <span aria-hidden="true">0{index+1}</span><div><h3>{heading}</h3><p>{body}</p></div>
+      </li>)}</ol>
+    </section>
+    <section className="pg-fees" id="fees" aria-labelledby="pg-fees-title">
+      <canvas aria-hidden="true" className="pg-gold"/>
+      <div className="pg-wrap pg-space pg-split">
+        <div>
+          <p className="pg-kicker">Fees and enrolment</p>
+          <h2 id="pg-fees-title">One programme. <em>Three ways to pay.</em></h2>
+          <p>Every option covers all 24 sessions, her individual plan, independent practice, monthly reports and reviews. She also receives the <Link href="/#home-members-pack">STAR members’ pack</Link> when she joins.</p>
+        </div>
+        <div className="pg-invoice">
+          <dl>{prestige.payments.map(({count,amount})=><div key={count}>
+            <dt>{count===1?"Pay upfront":count+" payments of £"+amount}</dt>
+            <dd>£{count*amount} <small>total</small></dd>
+          </div>)}</dl>
+          <p>Paying upfront saves £{3*prestige.payments[1].amount-prestige.payments[0].amount} compared with three payments or £{6*prestige.payments[2].amount-prestige.payments[0].amount} compared with six.</p>
+          <Link href={enquiry} className="pg-cta">Enquire about Prestige <span aria-hidden="true">↗</span></Link>
+        </div>
+      </div>
+    </section>
+    <section className="pg-wrap pg-space pg-split pg-faq" aria-labelledby="pg-details">
+      <div>
+        <p className="pg-kicker">For families</p>
+        <h2 id="pg-details">Before <em>she starts.</em></h2>
+        <Link className="pg-link" href="/safeguarding">Safeguarding at STAR ↗</Link>
+      </div>
+      <div>
+        <details open><summary>Who is Prestige for?</summary><p>Girls aged 11–18 who want to work on their game consistently. She doesn’t need an academy place. The free assessment helps her decide whether the 24-week commitment suits her. We also offer <Link href="/find-your-programme#one-to-one">individual sessions without a full programme</Link>.</p></details>
+        <details><summary>Where and when will we meet?</summary><p>We agree a weekly time and venue with you. Tell us which days and <Link href="/where-we-coach">locations in Somerset</Link> work for your family and we’ll check availability.</p></details>
+        <details><summary>What will her coach work on?</summary><p>Her plan combines technique, reading the game, movement and confidence. For example, a defender might practise how to slow down an attacker, adjust her body position and choose when to challenge. The coach adapts the difficulty and physical demands to her stage of development.</p></details>
+        <details><summary>Can STAR help with trials?</summary><p>We can help her understand the <Link href="/pathways">pathways available</Link> and prepare for an assessment. We can’t guarantee a trial, selection or a place at an academy.</p></details>
+        <details><summary>Will her coach watch her play?</summary><p>Video feedback or a club visit can help when a particular match situation keeps coming up. Visits depend on club permission, timing and coach availability. There’s no fixed number included.</p></details>
+        <details><summary>Is help with fees available?</summary><p>Families can <Link href="/scholarships">enquire privately about coaching support</Link>. Applications are considered individually.</p></details>
+        <details id="influences"><summary>What influences the coaching?</summary>
+          <p>We draw ideas from these programmes. STAR is independent. None of these organisations runs or endorses Prestige.</p>
+          <ul>{influences.map(([name,focus,href])=><li key={name}><a href={href} target="_blank" rel="noopener noreferrer">{name} ↗</a> · {focus}</li>)}</ul>
+        </details>
+      </div>
+    </section>
+    <section className="pg-finale" aria-labelledby="pg-start">
+      <p className="pg-kicker">A free 30-minute introduction</p>
+      <h2 id="pg-start">Start with <em>her game.</em></h2>
+      <p>Meet her coach and see whether Prestige feels right. There’s no commitment to join.</p>
+      <div className="pg-actions"><Assessment/><Link className="pg-link" href={enquiry}>Ask a question ↗</Link></div>
+      <canvas aria-hidden="true" className="pg-gold"/>
+    </section>
+  </LiquidGold>;
+}

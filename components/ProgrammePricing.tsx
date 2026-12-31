@@ -1,7 +1,7 @@
 "use client";
 import {createContext, useContext, type ReactNode} from "react";
 
-import {development, flyers} from "../lib/siteData";
+import {development, flyers, prestige} from "../lib/siteData";
 import {sparksFee} from "../lib/programmeOptions";
 
 type Price = {slug: string; title: string; price: string; unit: string; options: string[]};
@@ -10,7 +10,7 @@ const prices: Price[] = [
   {slug:"development",title:"Development Groups",price:"£"+development.fee,unit:"per "+development.minutes+"-minute session",options:["Pay as you go."]},
   {slug:"one-to-one",title:"One to One Coaching",price:"£35",unit:"per 60-minute session",options:["Pay per session. No full programme commitment."]},
   {slug:"flyers",title:"STAR Flyers",price:"£"+flyers.upfront,unit:"upfront · 16 weeks",options:["Or three payments totalling £"+flyers.instalments+"."]},
-  {slug:"prestige",title:"STAR Prestige",price:"£800",unit:"upfront · 24 weeks",options:["Or 3 payments of £280 (£840 total).","Or 6 payments of £150 (£900 total)."]},
+  {slug:"prestige",title:"STAR Prestige",price:"£"+prestige.payments[0].amount,unit:"upfront · 24 weeks",options:prestige.payments.slice(1).map(({count,amount})=>"Or "+count+" payments of £"+amount+" (£"+count*amount+" total).")},
   {slug:"season-support",title:"Player Season Support",price:"£25",unit:"per visit",options:["Family or club may pay. Visits arranged individually."]}
 ];
 const PricingContext = createContext(prices);

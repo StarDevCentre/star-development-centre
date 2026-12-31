@@ -74,6 +74,15 @@ test('Flyers skills have four practice stops each, a diagram and a matching down
   }
 });
 
+test('Prestige retains its public URL, payment totals and programme finder age range',()=>{
+  const {prestige}=require('../lib/siteData.ts');
+  assert.deepEqual(prestige.payments.map(p=>p.amount*p.count),[800,840,900]);
+  assert.equal(prestige.path,'/prestige');
+  for(const age of [10,11,18]){
+    assert.equal(findProgrammeMatches(age,'individual').some(p=>p.slug==='prestige'),age>=11);
+  }
+});
+
 const route=path.resolve('app/api/programme-prices/route.ts');
 function request(token){return new Request('https://star.example/api/programme-prices',{headers:token?{Authorization:token}:{}})}
 async function withConfig(run) {

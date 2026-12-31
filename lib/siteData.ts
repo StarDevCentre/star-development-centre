@@ -1,3 +1,12 @@
+export const prestige = {
+  path: "/prestige",
+  payments: [
+    {count:1,amount:800},
+    {count:3,amount:280},
+    {count:6,amount:150}
+  ]
+} as const;
+
 export const flyers = {
   path: "/programmes/flyers",
   upfront: 375,

@@ -8,6 +8,14 @@ const {siteDirectory}=require('../lib/siteDirectory.ts');
 const {GET}=require('../app/api/site-search/route.ts');
 const {hubArticles}=require('../lib/footballHub.ts');
 test('search finds programmes, common questions and account destinations',()=>{
+ const {publicPages,pageMetadata}=require('../lib/siteMetadata.ts');
+ assert.equal(publicPages.filter(p=>p.path==='/prestige').length,1);
+ assert.equal(pageMetadata('/prestige').alternates.canonical,'https://starfootball.uk/prestige');
+ assert.equal(searchSite('STAR Prestige').results[0].href,'/prestige');
+ assert.equal(searchSite('Prestige').results[0].href,'/prestige');
+ assert.equal(searchSite('Prestige fees').results[0].href,'/prestige#fees');
+ assert.equal(searchSite('Prestige position guide').results[0].href,'/prestige#positions');
+ assert.ok(!siteDirectory.some(p=>p.href.endsWith('#prestige')));
  assert.equal(searchSite('Flyers').results[0].href,'/programmes/flyers');
  assert.equal(searchSite('Flyers').results.filter(r=>r.href==='/programmes/flyers').length,1);
  assert.equal(searchSite('Flyers fees').results[0].href,'/programmes/flyers#fees');
@@ -47,7 +55,7 @@ test('bounds queries, handles punctuation safely and refuses unrelated matches',
  assert.equal(searchSite('coaching','nonsense').total,0);
 });
 test('public index contains no private paths or signed-in pricing data',()=>{
- const allowed=new Set(['/careers','/partnerships','/scholarships','/','/site-index','/search','/where-we-coach','/first-session','/programmes/sparks','/programmes/development-groups','/programmes/flyers','/safeguarding','/find-your-programme','/our-approach','/inclusion','/coaches','/pathways','/contact','/register','/privacy','/articles','/parent-portal','/player-portal','/staff',...hubArticles.map(a=>'/articles/'+a.slug)]);
+ const allowed=new Set(['/careers','/partnerships','/scholarships','/','/site-index','/search','/where-we-coach','/first-session','/programmes/sparks','/programmes/development-groups','/programmes/flyers','/prestige','/safeguarding','/find-your-programme','/our-approach','/inclusion','/coaches','/pathways','/contact','/register','/privacy','/articles','/parent-portal','/player-portal','/staff',...hubArticles.map(a=>'/articles/'+a.slug)]);
  for(const e of siteDirectory){assert.ok(allowed.has(e.href.split(/[?#]/)[0]),e.href);assert.ok(!/[£]|\bGBP\b|service_role|portal_player_id/.test(JSON.stringify(e)))}
  for(const e of siteDirectory.filter(e=>['/parent-portal','/player-portal','/staff'].includes(e.href))){assert.equal(e.body,undefined);assert.match(e.title,/login/)}
 });
