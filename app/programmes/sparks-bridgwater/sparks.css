@@ -205,3 +205,12 @@
   .sp-page * { animation:none!important; transition:none!important; }
   html:has(.sp-page) { scroll-behavior:auto; }
 }
+
+/* Fit the existing login, registration, search and menu controls on small tablets. */
+@media (min-width:701px) and (max-width:850px) {
+  body:has(.sp-page) .home-header .home-nav { gap:10px; width:calc(100% - 36px); }
+  body:has(.sp-page) .home-header .home-logo { width:136px; height:70px; }
+  body:has(.sp-page) .home-header .home-header-badge-ptw { width:80px; }
+  body:has(.sp-page) .home-header .home-header-badge-sasp { width:108px; }
+  body:has(.sp-page) .home-header .home-nav-register { gap:10px; padding-inline:12px; }
+}
