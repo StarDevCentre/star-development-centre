@@ -3,7 +3,7 @@ import Image from "next/image";
 import {ScholarshipApplicationForm} from "../../components/ScholarshipApplicationForm";
 import "./scholarships.css";
 export const metadata={
- title:"Apply for Coaching Support & Scholarships | STAR Development Centre",
+ title:"Girls’ Football Scholarships in Somerset",
  description:"Confidentially request help with girls' football coaching costs in Somerset. Explore independent local grants and STAR's sponsored-session support.",
  alternates:{canonical:"https://starfootball.uk/scholarships"}
 };
