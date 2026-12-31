@@ -1,6 +1,6 @@
 import {publicPages} from './siteMetadata';
 import {hubArticles} from './footballHub';
-import {development,programmes,programmeForAge} from './siteData';
+import {development,flyers,programmes,programmeForAge} from './siteData';
 import {groupSessions, programmeDetails, sparksGroups, sparksHref} from './programmeOptions';
 import help from './content/site-help.json';
 import pageText from './content/site-page-text.json';
@@ -14,7 +14,11 @@ export const siteDirectory:DirectoryEntry[] = [
   ...publicPages.map(p=>({href:p.path,title:p.title,description:p.description,category:'Pages' as const,body:(pageText as Record<string,string>)[p.path]})),
   ...programmes.map(p=>{
     const d=programmeDetails[p.slug];
-    return {href:p.slug==='sparks'?'/programmes/sparks':p.slug==='development'?development.path:'/find-your-programme#'+p.slug,title:p.title,description:p.age+' · '+p.summary,category:'Programmes' as const,
+    const href=p.slug==='sparks'?'/programmes/sparks'
+      :p.slug==='development'?development.path
+      :p.slug==='flyers'?flyers.path
+      :'/find-your-programme#'+p.slug;
+    return {href,title:p.title,description:p.age+' · '+p.summary,category:'Programmes' as const,
       keywords:(p.slug==='one-to-one'?'individual private ad hoc 1 to 1 1-1 1:1':p.slug==='season-support'?'match observation club visit':p.slug)+' age '+Array.from({length:14},(_,i)=>i+5).filter(age=>programmeForAge(p.slug,age)).join(' '),
       body:[p.detail,...(d?[d.intro,d.fit,...d.includes,d.duration,d.format,d.schedule,d.note]:[])].join(' ')};
   }),
@@ -28,6 +32,7 @@ export const siteDirectory:DirectoryEntry[] = [
       keywords:(spark?'':'tactics board pass carry support ')+'group timetable schedule after school age '+Array.from({length:g.maxAge-g.minAge+1},(_,i)=>g.minAge+i).join(' ')
     };
   }),
+  {href:flyers.path+'#flight-plan',title:'STAR Flyers flight plan and printable practice games',description:'For ages 7–10. Follow the ball, try a skill and take home a four-game practice sheet.',category:'Programmes',keywords:'STAR Flyers dribbling passing finishing first touch practice flight plan PDF'},
   {href:'/#parent-support',title:'For parents: support and common questions',description:'Coaching feedback, confidence, balancing football with school and preparing for a first session.',category:'Help & accounts',keywords:'mum dad family FAQ questions school nervous beginner venue kit'},
   {href:'/#home-members-pack',title:'The STAR members’ pack',description:'Training top, bag, bottle and practical extras. Flyers and Prestige on joining; One to One Coaching after five sessions.',category:'Help & accounts',keywords:'kit shirt socks bands stickers notebook gifts uniform'},
   {href:'/inclusion',title:'Autism friendly coaching and individual support',description:'Talk to STAR about autism, ADHD, sensory needs, communication preferences and what helps her learn.',category:'Help & accounts',keywords:'neurodivergent neurodiversity autistic inclusive inclusion additional needs SEN SEND'},

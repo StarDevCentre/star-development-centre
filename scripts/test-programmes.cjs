@@ -55,6 +55,25 @@ test('the finder and enquiry links agree on both Wednesday groups',()=>{
   }
 });
 
+test('Flyers skills have four practice stops each, a diagram and a matching downloadable sheet',()=>{
+  const plans=require('../app/programmes/flyers/skills.json');
+  assert.deepEqual(plans.map(plan=>plan.id).sort(),['dribbling','finishing','first-touch','passing']);
+  for(const plan of plans){
+    const pdf=fs.readFileSync(path.resolve('public/flyers',plan.id+'.pdf'));
+    assert.equal(pdf.subarray(0,5).toString(),'%PDF-');
+    assert.equal(plan.stops.length,4);
+    for(const stop of plan.stops){
+      assert.match(stop.path,/^M[0-9]+ [0-9]+ /);
+      assert.ok(stop.cones.length>0 && stop.title && stop.try && stop.ask);
+    }
+  }
+  for(const age of [6,7,10,11]){
+    const eligible=age===7||age===10;
+    assert.equal(programmeForAge('flyers',age),eligible);
+    assert.equal(findProgrammeMatches(age,'individual').some(p=>p.slug==='flyers'),eligible);
+  }
+});
+
 const route=path.resolve('app/api/programme-prices/route.ts');
 function request(token){return new Request('https://star.example/api/programme-prices',{headers:token?{Authorization:token}:{}})}
 async function withConfig(run) {

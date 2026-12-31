@@ -1,3 +1,9 @@
+export const flyers = {
+  path: "/programmes/flyers",
+  upfront: 375,
+  instalments: 380
+} as const;
+
 export const development = {
   path: "/programmes/development-groups",
   venue: "Galmington Park",

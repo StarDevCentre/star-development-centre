@@ -1,0 +1,38 @@
+[
+  {
+    "id":"dribbling","label":"Dribbling",
+    "stops":[
+      {"title":"Thread the gates","try":"Make two gates with four flat markers. Take little touches through both, then turn around and come back with your other foot.","ask":"How close can you keep the ball when you turn?","path":"M44 156 Q80 142 110 111 C153 68 190 94 231 75 L282 45","cones":[[89,91],[131,131],[219,48],[243,102]]},
+      {"title":"Draw a figure of eight","try":"Put two markers a few big steps apart. Dribble a loop around one, cross the middle and loop around the other.","ask":"Which part of your foot helps you turn tightly?","path":"M160 98 C51 -32 0 219 160 98 C321 -35 268 222 160 98","cones":[[89,99],[231,99]]},
+      {"title":"Sell a dummy","try":"Pretend a marker is a defender. Drop your shoulder one way, then push the ball past the other side and speed away.","ask":"Can you make a grown-up guess the wrong way?","path":"M42 110 L100 98 Q139 81 132 108 C127 148 179 161 213 135 L277 77","cones":[[168,89]]},
+      {"title":"Pick your escape","try":"Build two exit gates. Ask a grown-up to point at one as you dribble towards them. Change direction and escape through the other.","ask":"When did you look up to choose your gate?","path":"M42 98 L122 98 C153 98 158 141 197 141 L287 141","cones":[[237,28],[237,78],[237,116],[237,166]]}
+    ]
+  },
+  {
+    "id":"first-touch","label":"First touch",
+    "stops":[
+      {"title":"Soft landing","try":"Make a small square. Ask a grown-up to roll a ball in. Cushion it with the inside of your foot so it stays in the square.","ask":"Can you make your foot soft as the ball arrives?","path":"M32 99 L205 99 Q215 99 211 105","cones":[[152,49],[261,49],[152,148],[261,148]]},
+      {"title":"Open the door","try":"Stand beside a marker. As a pass comes towards you, turn your body and guide the ball past the marker with one touch.","ask":"Which way do you need to face before the pass arrives?","path":"M44 154 L139 98 Q155 86 181 93 L265 108","cones":[[185,53]]},
+      {"title":"Touch into space","try":"Ask a grown-up to roll the ball towards you. Take your first touch through a gate to your left. Switch sides for the next pass.","ask":"How far should the ball travel so you can catch it?","path":"M44 142 L143 102 Q155 96 155 84 L152 27","cones":[[118,56],[188,56]]},
+      {"title":"See it early","try":"Set up two gates behind you. Glance over your shoulder as your partner calls left or right. Take the pass towards that gate.","ask":"What did you see before the ball reached you?","path":"M43 97 L140 97 L272 46","cones":[[229,30],[251,84],[226,112],[248,166]]}
+    ]
+  },
+  {
+    "id":"passing","label":"Passing",
+    "stops":[
+      {"title":"Find the gap","try":"Set up a wide gate between you and a grown-up. Pass along the ground through it, using the inside of your foot.","ask":"Where is your standing foot pointing?","path":"M33 101 L281 92","cones":[[159,53],[159,141]]},
+      {"title":"Get the weight right","try":"Make a landing box beyond the gate. Try to pass the ball so it stops in the box. Move the box further away and try again.","ask":"What changes when the box moves further away?","path":"M35 137 L244 99","cones":[[120,90],[134,150],[203,55],[279,55],[203,131],[279,131]]},
+      {"title":"Play the return","try":"Pass through a gate to a grown-up, then move sideways. Can they pass it back through the next gate to your new spot?","ask":"Where could you move to help your partner?","path":"M44 152 L248 94 L49 41","cones":[[146,95],[163,157],[143,34]]},
+      {"title":"Lead the runner","try":"Ask your partner to walk across the space. Pass the ball just ahead of them so they can keep moving as they collect it.","ask":"Where will your partner be when the ball arrives?","path":"M54 148 L267 57","cones":[[191,48],[284,48],[193,114],[284,114]]}
+    ]
+  },
+  {
+    "id":"finishing","label":"Finishing",
+    "stops":[
+      {"title":"Pick a corner","try":"Make a wide goal with two markers. From a few steps away, roll the ball into one corner with the inside of your foot.","ask":"Can you look at your corner before you strike?","path":"M47 98 L276 53","cones":[[261,28],[261,166]]},
+      {"title":"Set up the shot","try":"Take one touch to move the ball away from a marker. Step alongside the ball and aim low through your goal.","ask":"Which first touch gives you room to shoot?","path":"M52 68 L121 127 L282 130","cones":[[149,68],[253,46],[253,157]]},
+      {"title":"Finish on the move","try":"Ask a grown-up to roll the ball gently across you. Step towards it and guide it into your goal without stopping it first.","ask":"When do you need to start your run?","path":"M89 31 L109 127 L284 70","cones":[[259,40],[259,151]]},
+      {"title":"Spot the open goal","try":"Make two mini goals. Ask your partner to point to the one that’s closed. Take a touch and finish in the open one.","ask":"How late can you change your mind and still hit the target?","path":"M43 94 Q96 110 137 88 L282 50","cones":[[249,27],[249,78],[249,115],[249,166]]}
+    ]
+  }
+]
