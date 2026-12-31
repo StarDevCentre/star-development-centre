@@ -15,11 +15,15 @@ function paint(canvas:HTMLCanvasElement, seconds:number, offset:number){
     const u=i/n;
     const y=.55+.141*sin(u*6.25-t*.63)+.082*cos(u*9.6+t*.79)+.035*sin(15*u-t);
     const size=.044+.070*(1+cos(u*10.5-.81*t))+.035*sin(13*u-1.32*t);
-    return {x:u*w,mid:h*y,depth:h*size,eddy:h*(.08*sin(12*u-t*1.25)+.073*cos(u*4.7+t*.38))};
+    return {x:u*w,mid:h*y,depth:h*size*.84,eddy:h*(.08*sin(12*u-t*1.25)+.073*cos(u*4.7+t*.38))};
   });
   function edge(i:number,k:number,twist:number){
     const s=sections[i];
-    return s.mid+k*s.depth+twist*s.eddy;
+    // Ease the outer filaments back inside the canvas, even at a wave crest.
+    const y=(s.mid+k*s.depth+twist*s.eddy)/h;
+    if(y<.14)return h*(.02+.12*Math.exp((y-.14)/.12));
+    if(y>.86)return h*(.98-.12*Math.exp((.86-y)/.12));
+    return h*y;
   }
   // Oscillating stops model moving reflections without pixel filters or a video.
   function band(low:number,high:number,a:number,b:number,colours:string[],phase:number){
@@ -127,7 +131,7 @@ export default function LiquidGold({children}:{children:ReactNode}){
       aria-label={motion?"Pause liquid gold animation":"Play liquid gold animation"}>
       <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
         <path d={motion?"M2 1h3v10H2zM7 1h3v10H7z":"M2 0l9 6-9 6Z"}/>
-      </svg>{motion?"Pause motion":"Play motion"}
+      </svg><span>{motion?"Pause motion":"Play motion"}</span>
     </button>
     {children}
   </div>;
