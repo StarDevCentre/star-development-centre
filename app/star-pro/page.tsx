@@ -1,3 +1,4 @@
+import {Motion,Board} from './Motion';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { CoachingEnquiry } from './CoachingEnquiry';
@@ -10,24 +11,24 @@ export const metadata: Metadata = {
 
 export default function StarProPage() {
   return (
-    <div className={styles.page}>
+    <Motion>
       <section className={styles.hero}>
         <div className={styles.heroInner}>
           <div>
-            <div className={styles.wordmark} aria-label="STAR Pro">STAR <span>PRO</span></div>
+            <div className={styles.wordmark} aria-label="STAR Pro"><svg aria-hidden="true" viewBox="0 0 60 52" width="54"><path fill="currentColor" d="M34 1l5 18h21L29 42l7-15H5L0 19h22zM22 31h7L9 52zM42 36l8 16-15-11z"/></svg> STAR <span>PRO</span></div>
             <p className={styles.eyebrow}>CLUB &amp; TEAM COACHING</p>
             <h1>Stronger teams.<br/><em>Better together.</em></h1>
-            <p className={styles.lead}>Specialist football coaching that works alongside your club, develops your players and supports your coaching team.</p>
+            <p className={styles.lead}>Specialist football coaching for women’s and girls’ teams in Somerset. Bring a STAR coach into your next training session.</p>
             <div className={styles.actions}>
-              <a className={styles.primary} href="#enquire">Enquire about coaching</a>
-              <Link className={styles.secondary} href="/school-club-portal">Existing partner sign in</Link>
+              <a className={styles.primary} href="#enquire">Enquire about coaching ↗</a>
+              <Link className={styles.secondary} href="/school-club-portal">Partner sign in</Link>
             </div>
           </div>
-          <div className={styles.photo} role="img" aria-label="STAR football player on the pitch" />
+          <Board/>
         </div>
       </section>
       <section className={styles.section} aria-labelledby="services-heading">
-        <p className={styles.eyebrow}>YOUR TEAM, YOUR NEEDS</p>
+        <p className={styles.eyebrow}>01 / THE COACHING</p>
         <h2 id="services-heading">Coaching that fits your club.</h2>
         <div className={styles.services}>
           <article><h3>Guest coaching</h3><p>Bring a fresh perspective to an individual training session with a focus agreed with your regular coaches.</p></article>
@@ -37,20 +38,19 @@ export default function StarProPage() {
       </section>
       <section className={styles.venue}>
         <div className={styles.section}>
-          <h2>At your ground or ours.</h2>
+          <p className={styles.eyebrow}>02 / THE VENUE</p><h2>At your ground or ours.</h2>
           <div className={styles.services}>
             <article><h3>Come to STAR</h3><p>Arrange a visit to an agreed STAR coaching venue, subject to availability.</p></article>
             <article><h3>We come to you</h3><p>Host a STAR coaching session at your club’s own training facility, by arrangement.</p></article>
           </div>
-          <p className={styles.promise}>Your players remain with your club. STAR is here to complement your coaching, not replace it.</p>
+          <p className={styles.promise}>Your players remain with your club. Our coaches work alongside yours.</p>
         </div>
       </section>
       <section className={styles.section} id="enquire" aria-labelledby="enquiry-heading">
         <div className={styles.enquiry}>
-          <div><p className={styles.eyebrow}>LET’S WORK TOGETHER</p><h2 id="enquiry-heading">Tell us about your team.</h2><p>Share your coaching requirements so we can discuss session content, availability and a quote. A request is not a confirmed booking.</p><p>Already working with STAR? <Link href="/school-club-portal">Sign in to your existing partner account.</Link></p></div>
+          <div><p className={styles.eyebrow}>03 / GET IN TOUCH</p><h2 id="enquiry-heading">Tell us about your team.</h2><p>Share your coaching requirements so we can discuss session content, availability and a quote. A request is not a confirmed booking.</p><p>Already working with STAR? <Link href="/school-club-portal">Sign in to your existing partner account.</Link></p></div>
           <CoachingEnquiry/>
         </div>
       </section>
-    </div>
-  );
+    </Motion>
 }
