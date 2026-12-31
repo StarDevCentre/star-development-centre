@@ -3,6 +3,46 @@
 import {useEffect,useRef,useState,type ReactNode} from 'react';
 import s from './star-pro.module.css';
 
+// The motor and the visual beats use the same on/off durations in milliseconds.
+const rhythms={
+  enquire:[70,45,105], link:[55], option:[28,32,48],
+  error:[65,55,65], draft:[40,35,65,40,115]
+};
+const running=new WeakMap<HTMLElement,Animation>();
+function pulse(el:HTMLElement,kind:keyof typeof rhythms){
+  const rhythm=rhythms[kind];
+  navigator.vibrate?.(rhythm);
+  if(!el.animate)return;
+  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const tint=kind==='error'?'255,94,95':kind==='draft'?'105,244,198':'255,126,53';
+  const duration=rhythm.reduce((sum,n)=>sum+n,0)+235;
+  const frames:Keyframe[]=[];
+  const rest={boxShadow:'0 0 0 0 rgba('+tint+',0)',transform:'none'};
+  let time=0;
+  rhythm.forEach((ms,i)=>{
+    if(i%2===0){
+      const strength=1+i*.21;
+      frames.push({...rest,offset:time/duration});
+      frames.push({
+        offset:(time+ms*.64)/duration,
+        boxShadow:'0 0 0 '+(calm?2:3*strength)+'px rgba('+tint+',.68), 0 0 '+(calm?0:23*strength)+'px rgba('+tint+',.5)',
+        transform:calm?'none':kind==='error'?'translateX('+(i===0?-4:4)+'px)':'scale('+(1-.032*strength)+')'
+      });
+    }
+    time+=ms;
+  });
+  if(!calm)frames.push({...rest,offset:(time+45)/duration,transform:'scale(1.018)'});
+  frames.push({...rest,offset:1});
+  running.get(el)?.cancel();
+  running.set(el,el.animate(frames,{duration,easing:'linear'}));
+}
+
+function light(el:HTMLElement,x:number,y:number){
+  const rect=el.getBoundingClientRect();
+  el.style.setProperty('--spot-x',(x-rect.left)+'px');
+  el.style.setProperty('--spot-y',(y-rect.top)+'px');
+}
+
 export function Motion({children}:{children:ReactNode}){
   const lastError=useRef(0);
   const root=useRef<HTMLDivElement>(null);
@@ -17,20 +57,41 @@ export function Motion({children}:{children:ReactNode}){
       root.current?.querySelectorAll('article,h2,form').forEach(el=>observer.observe(el));
     return ()=>observer.disconnect();
   },[]);
-  return <div ref={root} className={s.page} onChangeCapture={event=>{
-    if(event.target instanceof HTMLSelectElement)navigator.vibrate?.([28,32,48]);
-  }} onInvalidCapture={()=>{
-    const now=Date.now();
-    if(now-lastError.current>700)navigator.vibrate?.([65,55,65]);
-    lastError.current=now;
-  }} onSubmitCapture={()=>navigator.vibrate?.([40,35,65,40,115])}
-  onClickCapture={event=>{
+  return <div ref={root} className={s.page} onPointerMove={event=>{
+    if(event.pointerType!=='mouse'||!(event.target instanceof Element))return;
+    const control=event.target.closest<HTMLElement>('a,button');
+    if(control)light(control,event.clientX,event.clientY);
+  }} onPointerDown={event=>{
     if(!(event.target instanceof Element))return;
-    const el=event.target.closest('a,button');
-    if(!el)return;
-    if(el.matches('a'))navigator.vibrate?.(el.getAttribute('href')==='#enquire'?[70,45,105]:55);
-    if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-    el.animate([{transform:'scale(.94)'},{transform:'scale(1.025)'},{transform:'scale(1)'}],{duration:230});
+    const control=event.target.closest<HTMLElement>('a,button');
+    if(!control)return;
+    light(control,event.clientX,event.clientY);
+    if(!control.matches('button, a[href="#enquire"], a[href="/school-club-portal"]')||
+      matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    const wave=document.createElement('span');
+    wave.className=s.wave;
+    wave.setAttribute('aria-hidden','true');
+    control.appendChild(wave);
+    const anim=wave.animate([{transform:'translate(-50%,-50%) scale(0)',opacity:.8},
+      {transform:'translate(-50%,-50%) scale(1)',opacity:0}],{duration:540,easing:'ease-out'});
+    anim.onfinish=anim.oncancel=()=>wave.remove();
+  }} onChangeCapture={event=>{
+    if(event.target instanceof HTMLSelectElement)pulse(event.target,'option');
+  }} onInvalidCapture={event=>{
+    const now=Date.now();
+    if(now-lastError.current>700 && event.target instanceof HTMLElement){
+      pulse(event.target,'error');
+      lastError.current=now;
+    }
+  }} onSubmitCapture={event=>{
+    if(event.target instanceof HTMLFormElement){
+      const button=event.target.querySelector('button');
+      if(button)pulse(button,'draft');
+    }
+  }} onClickCapture={event=>{
+    if(!(event.target instanceof Element))return;
+    const link=event.target.closest('a');
+    if(link)pulse(link,link.getAttribute('href')==='#enquire'?'enquire':'link');
   }}>{children}</div>
 }
 
