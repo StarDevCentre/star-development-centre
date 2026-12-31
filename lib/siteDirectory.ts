@@ -11,7 +11,7 @@ export type DirectoryEntry = {href:string; title:string; description:string; cat
 
 // Deliberate public allowlist: never discover routes, query family records or import portal content.
 export const siteDirectory:DirectoryEntry[] = [
-  ...publicPages.map(p=>({href:p.path,title:p.title,description:p.description,category:'Pages' as const,body:(pageText as Record<string,string>)[p.path]})),
+  ...publicPages.map(p=>({href:p.path,title:p.title,description:p.description,category:'Pages' as const,keywords:p.path===prestige.path?'Taunton Bridgwater Wellington elite one-to-one individual academy trial preparation weekly 90 minutes 24 weeks':undefined,body:(pageText as Record<string,string>)[p.path]})),
   ...programmes.map(p=>{
     const d=programmeDetails[p.slug];
     const href=p.slug==='sparks'?'/programmes/sparks'
@@ -37,6 +37,8 @@ export const siteDirectory:DirectoryEntry[] = [
     };
   }),
   {href:flyers.path+'#flight-plan',title:'STAR Flyers flight plan and printable practice games',description:'For ages 7–10. Follow the ball, try a skill and take home a four-game practice sheet.',category:'Programmes',keywords:'STAR Flyers dribbling passing finishing first touch practice flight plan PDF'},
+  {href:prestige.path+'#session',title:'Prestige sample session',description:'See how a 90-minute individual session builds from a first touch to a decision under pressure.',category:'Programmes',keywords:'midfielder elite training example'},
+  {href:prestige.path+'#progress',title:'Prestige monthly progress report',description:'See an example of a player’s development goal, match feedback and next challenge.',category:'Programmes',keywords:'sample review individual development plan'},
   {href:prestige.path+'#positions',title:'Prestige position guide',description:'Choose your position and explore a match decision with feedback from a coach.',category:'Programmes',keywords:'striker winger midfielder centre-back full-back positional football'},
   {href:'/#parent-support',title:'For parents: support and common questions',description:'Coaching feedback, confidence, balancing football with school and preparing for a first session.',category:'Help & accounts',keywords:'mum dad family FAQ questions school nervous beginner venue kit'},
   {href:'/#home-members-pack',title:'The STAR members’ pack',description:'Training top, bag, bottle and practical extras. Flyers and Prestige on joining; One to One Coaching after five sessions.',category:'Help & accounts',keywords:'kit shirt socks bands stickers notebook gifts uniform'},

@@ -58,7 +58,7 @@ export const programmeDetails: Record<string, {intro: string; fit: string; inclu
     duration: "60 minutes", format: "16-week programme", schedule: "One individual session each week, arranged with STAR.", note: "Goals and challenges are agreed with the player and develop at a pace that suits her."
   },
   prestige: {
-    intro: "Sustained individual development with time to observe, plan, coach and review the details that matter to the player.",
+    intro: "Elite individual coaching built around her position, match decisions and goals, with regular reviews alongside her club football.",
     fit: "Girls aged 11–18 seeking a longer programme, from greater confidence in their club game to preparation for a new challenge.",
     includes: ["24 weekly 90-minute sessions, mainly one to one", "Initial assessment and Individual Development Plan", "Monthly reports, regular reviews and parent involvement", "Targeted independent development work", "Video feedback and pathway preparation where useful", "STAR members’ pack on joining"],
     duration: "90 minutes", format: "24-week programme", schedule: "One session each week, arranged with STAR.", note: "The player’s goals guide the programme. Trials, academy selection and placements are never guaranteed."
@@ -89,7 +89,7 @@ export function findProgrammeMatches(age: number, goal: FinderGoal) {
     development: "Group practice with opportunities to try skills and decisions alongside other players.",
     "one-to-one": goal === "match" ? "Individual sessions can focus on a specific situation from the player’s club game." : "Personal attention and sessions shaped around the player’s own goals, with flexible arrangements.",
     flyers: "A structured individual programme designed for younger players, with regular progress reviews.",
-    prestige: "A longer individual programme for consistent work on development goals, with reports and reviews.",
+    prestige: "A 24-week elite programme for individual coaching, match decisions and regular progress reviews.",
     "season-support": "Club visits and match observations connect feedback directly to the player’s team football."
   };
   return order.flatMap(slug => {

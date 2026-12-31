@@ -14,6 +14,11 @@ test('search finds programmes, common questions and account destinations',()=>{
  assert.equal(searchSite('STAR Prestige').results[0].href,'/prestige');
  assert.equal(searchSite('Prestige').results[0].href,'/prestige');
  assert.equal(searchSite('Prestige fees').results[0].href,'/prestige#fees');
+ assert.equal(searchSite('Prestige sample session').results[0].href,'/prestige#session');
+ assert.equal(searchSite('Prestige monthly report').results[0].href,'/prestige#progress');
+ for(const town of ['Taunton','Bridgwater','Wellington']){
+   assert.ok(searchSite('elite football coaching '+town).results.some(r=>r.href==='/prestige'));
+ }
  assert.equal(searchSite('Prestige position guide').results[0].href,'/prestige#positions');
  assert.ok(!siteDirectory.some(p=>p.href.endsWith('#prestige')));
  assert.equal(searchSite('Flyers').results[0].href,'/programmes/flyers');
