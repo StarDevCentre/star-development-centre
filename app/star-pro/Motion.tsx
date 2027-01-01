@@ -1,6 +1,7 @@
 'use client';
 
 import {useEffect,useRef,useState,type ReactNode} from 'react';
+import {usePathname} from 'next/navigation';
 import s from './star-pro.module.css';
 
 // The motor and the visual beats use the same on/off durations in milliseconds.
@@ -44,6 +45,7 @@ function light(el:HTMLElement,x:number,y:number){
 }
 
 export function Motion({children}:{children:ReactNode}){
+  const path=usePathname();
   const lastError=useRef(0);
   const root=useRef<HTMLDivElement>(null);
   useEffect(()=>{
@@ -56,7 +58,7 @@ export function Motion({children}:{children:ReactNode}){
     if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
       root.current?.querySelectorAll('article,h2,form').forEach(el=>observer.observe(el));
     return ()=>observer.disconnect();
-  },[]);
+  },[path]);
   return <div ref={root} className={s.page} onPointerMove={event=>{
     if(event.pointerType!=='mouse'||!(event.target instanceof Element))return;
     const control=event.target.closest<HTMLElement>('a,button');
@@ -66,7 +68,7 @@ export function Motion({children}:{children:ReactNode}){
     const control=event.target.closest<HTMLElement>('a,button');
     if(!control)return;
     light(control,event.clientX,event.clientY);
-    if(!control.matches('button, a[href="#register"], a[href="#pricing"], a[href="#enquire"], a[href="/school-club-portal"]')||
+    if(!control.matches('button, a[href="/star-pro/register"], a[href="/star-pro/pricing"], a[href="/star-pro/contact"], a[href="/school-club-portal"]')||
       matchMedia('(prefers-reduced-motion: reduce)').matches)return;
     const wave=document.createElement('span');
     wave.className=s.wave;
@@ -93,7 +95,7 @@ export function Motion({children}:{children:ReactNode}){
     const option=event.target.closest<HTMLButtonElement>('button[data-option]');
     if(option)pulse(option,'option');
     const link=event.target.closest('a');
-    if(link)pulse(link,['#register','#enquire'].includes(link.getAttribute('href')||'')?'enquire':'link');
+    if(link)pulse(link,['/star-pro/register','/star-pro/contact'].includes(link.getAttribute('href')||'')?'enquire':'link');
   }}>{children}</div>
 }
 

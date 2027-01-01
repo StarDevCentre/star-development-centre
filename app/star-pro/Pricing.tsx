@@ -1,13 +1,31 @@
 'use client';
 
 import {createContext, useContext, useEffect, useState, type ReactNode} from 'react';
+import Link from 'next/link';
 import s from './star-pro.module.css';
 
 type Plan = {summary:string; recurring:boolean; away:boolean};
 export const PlanContext=createContext<{plan:Plan|null; setPlan:(value:Plan|null)=>void}>({plan:null,setPlan:()=>{}});
+function useClubState(){
+ const [step,go]=useState(0);
+ const [fields,save]=useState<Record<string,string>>({});
+ const [colour,tint]=useState('#ff702b');
+ const [badge,show]=useState('');
+ const [shape,pick]=useState('4-2-3-1');
+  const [kind,choose]=useState(0);
+  const [duration,select]=useState(0);
+  const [count,setCount]=useState('1');
+  const [away,setAway]=useState(false);
+  const [postcode,setPostcode]=useState('');
+
+ return {step,go,fields,save,colour,tint,badge,show,shape,pick,kind,choose,duration,select,count,setCount,away,setAway,postcode,setPostcode};
+}
+const Draft=createContext<ReturnType<typeof useClubState>|null>(null);
+export function useDraft(){return useContext(Draft)!}
 export function PlanProvider({children}:{children:ReactNode}){
   const [plan,setPlan]=useState<Plan|null>(null);
-  return <PlanContext.Provider value={{plan,setPlan}}>{children}</PlanContext.Provider>;
+  const draft=useClubState();
+  return <Draft.Provider value={draft}><PlanContext.Provider value={{plan,setPlan}}>{children}</PlanContext.Provider></Draft.Provider>;
 }
 
 const packages=[
@@ -18,11 +36,7 @@ const durations=[60,90,120];
 const money=(pence:number)=>'£'+(pence/100).toFixed(pence%100?2:0);
 
 export function Pricing(){
-  const [kind,choose]=useState(0);
-  const [duration,select]=useState(0);
-  const [count,setCount]=useState('1');
-  const [away,setAway]=useState(false);
-  const [postcode,setPostcode]=useState('');
+  const {kind,choose,duration,select,count,setCount,away,setAway,postcode,setPostcode}=useDraft();
   const [retry,refresh]=useState(0);
   const [lookup,update]=useState<{code:string;miles?:number;error?:string}|null>(null);
   const code=postcode.toUpperCase().replace(/\s/g,'');
@@ -58,8 +72,8 @@ export function Pricing(){
   const summary=pkg.name+' • '+sessions+' × '+durations[duration]+' min at '+money(rate)+' each • '+
     (away?formatted+' · approx. '+miles+' miles one way, '+money(travel)+' travel per visit':'At STAR')+' • Estimated total '+money(total);
   return <section id="pricing" className={s.section} aria-labelledby="prices">
-    <p className={s.eyebrow}>02 / PACKAGES &amp; PRICING</p>
-    <h2 id="prices">What will it cost?</h2>
+    <p className={s.eyebrow}>STAR PRO / PACKAGES &amp; PRICING</p>
+    <h1 id="prices">What will it cost?</h1>
     <p>For women’s and girls’ teams aged 7+. Choose a price to calculate your team’s cost per session and across multiple visits.</p>
     <div className={s.pricing}>
       <div className={s.rates}>
@@ -101,8 +115,8 @@ export function Pricing(){
             <div className={s.total}>Estimated total <strong key={total}>{money(total)}</strong></div>
           </>:!countOK?'Enter a positive whole number of sessions.':!milesOK?(result?.error||(complete?'Checking road mileage…':'Enter the full venue postcode to see your total.')):'Check the number of sessions and miles.'}
         </div>
-        {valid&&<a href="#register" className={s.primary} onClick={()=>setPlan({summary,away,recurring:sessions>1})}>Register with this package ↗</a>}
-        {valid&&<a href="#enquire" className={s.secondary} onClick={()=>setPlan({summary,away,recurring:sessions>1})}>Enquire about this package ↗</a>}
+        {valid&&<Link href="/star-pro/register" className={s.primary} onClick={()=>setPlan({summary,away,recurring:sessions>1})}>Register with this package ↗</Link>}
+        {valid&&<Link href="/star-pro/contact" className={s.secondary} onClick={()=>setPlan({summary,away,recurring:sessions>1})}>Enquire about this package ↗</Link>}
         <p className={s.formNote}>We invoice each session separately. Pay by bank transfer within 7 days.</p>
       </article>
     </div>

@@ -1,6 +1,7 @@
 'use client';
 import {useContext,useRef,useState,type CSSProperties,type FormEvent} from 'react';
-import {PlanContext} from './Pricing';
+import Link from 'next/link';
+import {PlanContext,useDraft} from './Pricing';
 import {groups,optional,shapes,validField} from './clubFields';
 import {pulse} from './Motion';
 import s from './star-pro.module.css';
@@ -10,11 +11,7 @@ const stages=['Club identity','Club contacts','Your team','Review application'];
 
 export function Registration({preview}:{preview:boolean}){
  const {plan}=useContext(PlanContext);
- const [step,go]=useState(0);
- const [fields,save]=useState<Record<string,string>>({});
- const [colour,tint]=useState('#ff702b');
- const [badge,show]=useState('');
- const [shape,pick]=useState(shapes[3]);
+ const {step,go,fields,save,colour,tint,badge,show,shape,pick}=useDraft();
  const [error,warn]=useState('');
  const [busy,wait]=useState(false);
  const [reading,read]=useState(false);
@@ -63,14 +60,14 @@ export function Registration({preview}:{preview:boolean}){
  const name=fields['Club name']||'Your club';
  const lines=shape.includes('/')?[]:[1,...shape.split('-').map(Number)];
  return <section className={s.section} id="register" style={{'--club':colour} as CSSProperties}>
-   <p className={s.eyebrow}>04 / CLUB REGISTRATION</p>
-   <h2 tabIndex={-1} ref={head} className={s.regTitle}>{step===4?'Welcome, '+name:stages[step]}</h2>
+   <p className={s.eyebrow}>STAR PRO / CLUB REGISTRATION</p>
+   <h1 tabIndex={-1} ref={head} className={s.regTitle}>{step===4?'Welcome, '+name:stages[step]}</h1>
    <div className={s.reg}>
     <aside>
       <div className={s.crest} key={badge}>{badge?<img src={badge} alt="Club badge"/>:<strong>{name.slice(0,3).toUpperCase()}</strong>}</div>
       <h3>{name}</h3><p>{fields['Team name']||'STAR PRO'} · {fields['Age group']||'Women & girls'}</p>
       {step>=3&&lines.length>0&&<div className={s.pitch} key={shape} aria-label={'Formation '+shape}>{lines.map((n,i)=><div key={i}>{Array.from({length:n},(_,j)=><i key={j} style={{animationDelay:(i*60+j*35)+'ms'}}/>)}</div>)}</div>}
-      {step<4&&<p>{plan?.summary||'You can apply without choosing a package.'} <a href="#pricing">View pricing</a></p>}
+      {step<4&&<p>{plan?.summary||'You can apply without choosing a package.'} <Link href="/star-pro/pricing">View pricing</Link></p>}
     </aside>
     {step===4?<article className={s.form}><h3>{preview?'Preview complete':'Application submitted'}</h3><p>{preview?'Nothing was sent or saved. On the live site, STAR will review your application before inviting you to the partner portal.':'STAR will review your club details and contact you about portal access. Coaching dates still need to be agreed.'}</p>{preview&&<button className={s.secondary} data-option="" onClick={()=>move(0)}>Return to application</button>}</article>:
     <form className={s.form} onSubmit={next} data-registration="">
@@ -93,7 +90,7 @@ export function Registration({preview}:{preview:boolean}){
        <dl>{group.map(n=><div key={n}><dt>{n}</dt><dd>{fields[n]||'—'}</dd></div>)}</dl></div>)}
        <b>Formation · {shape}</b>
        <label className={s.confirm}><input type="checkbox" required/>I’m authorised to apply for this club and share these details with STAR for review and follow-up.</label>
-       <a href="/privacy">Privacy notice</a>
+       <a href="/privacy" target="_blank" rel="noopener">Privacy notice</a>
       </>}
      </div>
      {error&&<p role="alert">{error}</p>}
