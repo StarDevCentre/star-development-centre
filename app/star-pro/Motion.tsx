@@ -9,7 +9,7 @@ const rhythms={
   error:[65,55,65], draft:[40,35,65,40,115]
 };
 const running=new WeakMap<HTMLElement,Animation>();
-function pulse(el:HTMLElement,kind:keyof typeof rhythms){
+export function pulse(el:HTMLElement,kind:keyof typeof rhythms){
   const rhythm=rhythms[kind];
   navigator.vibrate?.(rhythm);
   if(!el.animate)return;
@@ -66,7 +66,7 @@ export function Motion({children}:{children:ReactNode}){
     const control=event.target.closest<HTMLElement>('a,button');
     if(!control)return;
     light(control,event.clientX,event.clientY);
-    if(!control.matches('button, a[href="#pricing"], a[href="#enquire"], a[href="/school-club-portal"]')||
+    if(!control.matches('button, a[href="#register"], a[href="#pricing"], a[href="#enquire"], a[href="/school-club-portal"]')||
       matchMedia('(prefers-reduced-motion: reduce)').matches)return;
     const wave=document.createElement('span');
     wave.className=s.wave;
@@ -84,7 +84,7 @@ export function Motion({children}:{children:ReactNode}){
       lastError.current=now;
     }
   }} onSubmitCapture={event=>{
-    if(event.target instanceof HTMLFormElement){
+    if(event.target instanceof HTMLFormElement&&!event.target.hasAttribute('data-registration')){
       const button=event.target.querySelector<HTMLButtonElement>('button[type="submit"]');
       if(button)pulse(button,'draft');
     }
@@ -93,7 +93,7 @@ export function Motion({children}:{children:ReactNode}){
     const option=event.target.closest<HTMLButtonElement>('button[data-option]');
     if(option)pulse(option,'option');
     const link=event.target.closest('a');
-    if(link)pulse(link,link.getAttribute('href')==='#enquire'?'enquire':'link');
+    if(link)pulse(link,['#register','#enquire'].includes(link.getAttribute('href')||'')?'enquire':'link');
   }}>{children}</div>
 }
 

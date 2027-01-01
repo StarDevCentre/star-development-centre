@@ -1,3 +1,4 @@
+import {Registration} from './Registration';
 import {Pricing, PlanProvider} from './Pricing';
 import {Motion,Board} from './Motion';
 import type { Metadata } from 'next';
@@ -22,6 +23,7 @@ export default function StarProPage() {
             <p className={styles.lead}>Specialist football coaching for women’s and girls’ teams in Somerset. Bring a STAR coach into your next training session.</p>
             <div className={styles.actions}>
               <a className={styles.primary} href="#pricing">Packages &amp; pricing ↓</a>
+              <a className={styles.secondary} href="#register">Register your club ↗</a>
               <Link className={styles.secondary} href="/school-club-portal">Partner sign in</Link>
             </div>
           </div>
@@ -48,9 +50,10 @@ export default function StarProPage() {
           <p className={styles.promise}>Your players remain with your club. Our coaches work alongside yours.</p>
         </div>
       </section>
+      <Registration preview={process.env.VERCEL_ENV!=='production'}/>
       <section className={styles.section} id="enquire" aria-labelledby="enquiry-heading">
         <div className={styles.enquiry}>
-          <div><p className={styles.eyebrow}>04 / GET IN TOUCH</p><h2 id="enquiry-heading">Tell us about your team.</h2><p>Share your coaching requirements so we can discuss session content, availability and a quote. A request is not a confirmed booking.</p><p>Already working with STAR? <Link href="/school-club-portal">Sign in to your existing partner account.</Link></p></div>
+          <div><p className={styles.eyebrow}>05 / GET IN TOUCH</p><h2 id="enquiry-heading">Tell us about your team.</h2><p>Share your coaching requirements so we can discuss session content, availability and a quote. A request is not a confirmed booking.</p><p>Already working with STAR? <Link href="/school-club-portal">Sign in to your existing partner account.</Link></p></div>
           <CoachingEnquiry/>
         </div>
       </section>

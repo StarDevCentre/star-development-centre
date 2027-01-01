@@ -88,3 +88,27 @@
 @keyframes priceIn{from{transform:translateY(6px);color:white}}
 @media(max-width:900px){.pricing{grid-template-columns:1fr}}
 @media(max-width:440px){.pricing h3{font-size:25px}.options button{font-size:12px}}
+
+.regTitle{scroll-margin-top:90px;overflow-wrap:anywhere}
+.reg{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:18px;align-items:start;margin-top:32px;overflow-wrap:anywhere}
+.reg aside{position:sticky;top:80px;text-align:center;padding:28px;background:radial-gradient(ellipse at 50% 0,color-mix(in srgb,var(--club) 32%,transparent),transparent 70%),repeating-linear-gradient(115deg,#ffffff08 0 1px,transparent 2px 40px),#16191c;border-top:3px solid var(--club)}
+.reg a{color:white;text-decoration:underline}
+.crest{display:grid;place-items:center;margin:0 auto 24px;border:3px solid var(--club);background:#101214;width:112px;aspect-ratio:1;border-radius:50%;box-shadow:0 0 36px color-mix(in srgb,var(--club) 35%,transparent);animation:revealBadge .65s ease-out;font:italic 900 30px Arial}
+.crest img{width:85px;height:85px;object-fit:contain}
+@keyframes revealBadge{from{opacity:0;transform:perspective(400px) rotateY(-80deg) scale(.55)}70%{transform:scale(1.08)}}
+.reg .form{border-top-color:var(--club)}
+.track{background:#383b41;height:6px}
+.track i{display:block;height:100%;background:linear-gradient(100deg,var(--club),var(--hot));transition:width .45s}
+.slide,.inputs{display:grid;gap:16px;min-width:0}
+.slide{animation:arrive .45s ease-out}
+.inputs{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.reg .confirm{display:flex;align-items:center;gap:12px}
+.reg .confirm input{width:22px;flex:none;accent-color:var(--hot)}
+.reg dl>div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding:8px 0}
+.reg dt{color:#bec4cb}
+.reg dd{text-align:right;margin:0}
+.pitch{position:relative;display:flex;flex-direction:column-reverse;justify-content:space-around;max-width:275px;margin:auto;height:245px;border:1px solid #fff6;background:linear-gradient(transparent 49.6%,#fff5 50%,transparent 50.5%),repeating-linear-gradient(#ffffff08 0 24px,transparent 24px 48px)}
+.pitch:before{content:'';position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);width:58px;height:58px;border:1px solid #fff6;border-radius:50%}
+.pitch div{display:flex;justify-content:space-around}
+.pitch i{width:17px;height:17px;border-radius:50%;background:var(--club);border:2px solid white;box-shadow:0 2px 8px black;animation:revealBadge .35s backwards}
+@media(max-width:800px){.reg{grid-template-columns:minmax(0,1fr)}.reg aside{position:static;padding:16px}.crest{width:74px;margin-bottom:14px}.crest img{width:55px;height:55px}.pitch{height:180px}.reg aside p{font-size:14px}}

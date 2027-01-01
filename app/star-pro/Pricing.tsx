@@ -101,7 +101,8 @@ export function Pricing(){
             <div className={s.total}>Estimated total <strong key={total}>{money(total)}</strong></div>
           </>:!countOK?'Enter a positive whole number of sessions.':!milesOK?(result?.error||(complete?'Checking road mileage…':'Enter the full venue postcode to see your total.')):'Check the number of sessions and miles.'}
         </div>
-        {valid&&<a href="#enquire" className={s.primary} onClick={()=>setPlan({summary,away,recurring:sessions>1})}>Enquire about this package ↗</a>}
+        {valid&&<a href="#register" className={s.primary} onClick={()=>setPlan({summary,away,recurring:sessions>1})}>Register with this package ↗</a>}
+        {valid&&<a href="#enquire" className={s.secondary} onClick={()=>setPlan({summary,away,recurring:sessions>1})}>Enquire about this package ↗</a>}
         <p className={s.formNote}>We invoice each session separately. Pay by bank transfer within 7 days.</p>
       </article>
     </div>
