@@ -104,7 +104,7 @@ export function Registration({preview}:{preview:boolean}){
       <h3>{name}</h3><p>{fields['Team name']||'STAR PRO'} · {fields['Age group']||'Women & girls'}</p>
       {step<4&&<p>{plan?.summary||'You can apply without choosing a package.'} <Link href="/star-pro/pricing">View pricing</Link></p>}
     </aside>
-    {step===4?<article className={s.form}><h3>{preview?'Preview complete':'Application submitted'}</h3><p>{preview?'Nothing was sent or saved. On the live site, STAR will review your application before inviting you to the partner portal.':'STAR will review your club details and contact you about portal access. Coaching dates still need to be agreed.'}</p>{preview&&<button className={s.secondary} data-option="" onClick={()=>move(0)}>Return to application</button>}</article>:
+    {step===4?<article className={s.form}><h3>{preview?'Preview complete':'Application submitted'}</h3><p>{preview?'Nothing was sent or saved. On the live site, STAR will review your application before inviting you to the partner portal.':'STAR will review your club details and contact you about portal access. Coaching dates still need to be agreed.'}</p>{preview&&<Link href="/star-pro/dashboard/preview" className={s.primary}>Preview your club dashboard ↗</Link>}{preview&&<button className={s.secondary} data-option="" onClick={()=>move(0)}>Return to application</button>}</article>:
     <form className={s.form} onSubmit={next} data-registration="">
      <div>Step {step+1} of 4 · {stages[step]}</div>
      <div className={s.track}><i style={{width:(step+1)*25+'%'}}/></div>

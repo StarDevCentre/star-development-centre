@@ -2,9 +2,9 @@
 import {useCallback,useEffect,useRef,useState,type FormEvent} from 'react';
 import {inboxCall,inboxChanged,type OrganisationInboxList,type OrganisationMessage} from '../lib/organisationInbox';
 const date=(value:string)=>new Date(value).toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short',timeZone:'Europe/London'});
-export function OrganisationInbox({organisationId='',active=true,staff=false}:{organisationId?:string;active?:boolean;staff?:boolean}){
+export function OrganisationInbox({organisationId='',active=true,staff=false,initialSubject=''}:{initialSubject?:string;organisationId?:string;active?:boolean;staff?:boolean}){
  const[data,setData]=useState<OrganisationInboxList|null>(null),[thread,setThread]=useState(''),[messages,setMessages]=useState<OrganisationMessage[]>([]),[error,setError]=useState(''),[notice,setNotice]=useState(''),[busy,setBusy]=useState(false),[loading,setLoading]=useState(false),[older,setOlder]=useState(false),[hasMore,setHasMore]=useState(false);
- const[compose,setCompose]=useState(false),[org,setOrg]=useState(organisationId),[link,setLink]=useState(''),[subject,setSubject]=useState(''),[body,setBody]=useState(''),[filter,setFilter]=useState(''),[unreadOnly,setUnreadOnly]=useState(false);
+ const[compose,setCompose]=useState(!!initialSubject),[org,setOrg]=useState(organisationId),[link,setLink]=useState(''),[subject,setSubject]=useState(initialSubject),[body,setBody]=useState(''),[filter,setFilter]=useState(''),[unreadOnly,setUnreadOnly]=useState(false);
  const request=useRef(0),listRequest=useRef(0),clientId=useRef(''),selectedRef=useRef(''),activeRef=useRef(active);
  selectedRef.current=thread;activeRef.current=active;
  const args=organisationId?{organisation_id:organisationId}:{};
@@ -28,3 +28,4 @@ export function OrganisationInbox({organisationId='',active=true,staff=false}:{o
  <label>{compose?'Message':'Reply'}<textarea required maxLength={2000} rows={5} value={body} onChange={e=>setBody(e.target.value)} placeholder="Write your message…"/></label><button className="org-primary" type="submit" disabled={!body.trim()}>{busy?'Sending…':'Send message'}</button>{compose&&<button type="button" className="org-text" onClick={()=>setCompose(false)}>Cancel</button>}</fieldset></form>}</div></div>}
  </section>;
 }
+

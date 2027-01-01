@@ -15,7 +15,8 @@ export function pulse(el:HTMLElement,kind:keyof typeof rhythms){
   navigator.vibrate?.(rhythm);
   if(!el.animate)return;
   const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const tint=kind==='error'?'255,94,95':kind==='draft'?'105,244,198':'255,126,53';
+  const club=getComputedStyle(el).getPropertyValue('--club-rgb').trim();
+  const tint=kind==='error'?'255,94,95':kind==='draft'?'105,244,198':club||'255,126,53';
   const duration=rhythm.reduce((sum,n)=>sum+n,0)+235;
   const frames:Keyframe[]=[];
   const rest={boxShadow:'0 0 0 0 rgba('+tint+',0)',transform:'none'};
@@ -68,7 +69,7 @@ export function Motion({children}:{children:ReactNode}){
     const control=event.target.closest<HTMLElement>('a,button');
     if(!control)return;
     light(control,event.clientX,event.clientY);
-    if(!control.matches('button, a[href="/star-pro/register"], a[href="/star-pro/pricing"], a[href="/star-pro/contact"], a[href="/school-club-portal"]')||
+    if(!control.matches('button, a[href="/star-pro/register"], a[href="/star-pro/pricing"], a[href="/star-pro/contact"], a[href^="/star-pro/dashboard"]')||
       matchMedia('(prefers-reduced-motion: reduce)').matches)return;
     const wave=document.createElement('span');
     wave.className=s.wave;
@@ -92,7 +93,7 @@ export function Motion({children}:{children:ReactNode}){
     }
   }} onClickCapture={event=>{
     if(!(event.target instanceof Element))return;
-    const option=event.target.closest<HTMLButtonElement>('button[data-option]');
+    const option=event.target.closest<HTMLButtonElement>('button[data-option],[data-club] button:not([type=submit]),[data-club] summary');
     if(option)pulse(option,'option');
     const link=event.target.closest('a');
     if(link)pulse(link,['/star-pro/register','/star-pro/contact'].includes(link.getAttribute('href')||'')?'enquire':'link');
@@ -170,3 +171,4 @@ export function Board(){
     <p>{line}</p>
   </div>
 }
+

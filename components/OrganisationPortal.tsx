@@ -15,7 +15,8 @@ import {supabaseBrowser} from '../lib/supabaseBrowser';
 import {organisationCall,services,orgDate,type Organisation,type SharedPlayer,type Referral,type SessionRequest,type Observation,type OrganisationSummary} from '../lib/organisationPortal';
 import {organisationResources} from '../lib/organisationResources';
 import {Field,TextField,PortalForm,ReferralFields,ReferralList,RequestList,useOrganisationData} from './OrganisationPortalShared';
-export function OrganisationPortal(){
+type ClubView={renderClub?:(org:Organisation)=>React.ReactNode};
+export function OrganisationPortal({renderClub}:ClubView={}){
  const client=supabaseBrowser;
  const[user,setUser]=useState<User|null>(null),[ready,setReady]=useState(false),[mode,setMode]=useState('login'),[busy,setBusy]=useState(false),[error,setError]=useState(''),[notice,setNotice]=useState('');
  const[email,setEmail]=useState(''),[password,setPassword]=useState(''),[showPassword,setShowPassword]=useState(false),[resendSeconds,setResendSeconds]=useState(0);
@@ -55,8 +56,8 @@ export function OrganisationPortal(){
  function changeMode(next:string){setMode(next);setPassword('');setShowPassword(false);setError('');setNotice('')}
  if(!ready)return <p role="status">Checking your account…</p>;
  if(!client)return <p>Portal sign-in is currently unavailable. Please contact STAR.</p>;
- if(user&&mode!=='update')return <OrganisationAccess key={user.id} onSignOut={()=>void client.auth.signOut()} email={user.email||''}/>;
- return <section className="org-card org-auth"><p className="org-eyebrow">INVITATION ONLY</p><h2>{mode==='register'?'Activate your invited account':mode==='confirm'?'Confirm your email':mode==='reset'?'Reset your password':mode==='update'?'Choose your password':'School & club sign in'}</h2><p>{mode==='update'?'Your email link has verified your address. Choose a password to continue into your organisation.':'Use the email address invited by STAR. New invitees should open their personal invitation email. Each staff member has their own account.'}</p>
+ if(user&&mode!=='update')return <OrganisationAccess renderClub={renderClub} key={user.id} onSignOut={()=>void client.auth.signOut()} email={user.email||''}/>;
+ return <section className="org-card org-auth"><p className="org-eyebrow">INVITATION ONLY</p><h2>{mode==='register'?'Activate your invited account':mode==='confirm'?'Confirm your email':mode==='reset'?'Reset your password':mode==='update'?'Choose your password':renderClub?'Club sign in':'School & club sign in'}</h2><p>{mode==='update'?'Your email link has verified your address. Choose a password to continue into your organisation.':'Use the email address invited by STAR. New invitees should open their personal invitation email. Each staff member has their own account.'}</p>
  {mode==='confirm'?<><p>Open the confirmation link sent to <strong>{email}</strong>, then return here to sign in. Your organisation invitation is accepted after your email is verified.</p><button type="button" className="org-secondary" disabled={busy||resendSeconds>0} onClick={()=>void resendConfirmation()}>{busy?'Please wait…':resendSeconds>0?'Resend available in '+resendSeconds+'s':'Resend confirmation email'}</button></>:
  <form className="org-form" onSubmit={submit}><fieldset disabled={busy}>
  {mode!=='update'&&<label>Invited email address<input name="email" type="email" required maxLength={254} autoComplete="email" autoCapitalize="none" spellCheck={false} value={email} onChange={e=>setEmail(e.target.value)}/></label>}
@@ -65,10 +66,10 @@ export function OrganisationPortal(){
  <div className="org-buttons">{mode!=='update'&&['login','register','reset'].filter(x=>x!==mode).map(x=><button type="button" className="org-text" key={x} onClick={()=>changeMode(x)}>{x==='login'?'Already have an account? Sign in':x==='register'?'Activate an invitation':'Forgot password?'}</button>)}</div>{error&&<p role="alert" className="org-error">{error}</p>}{notice&&<p role="status">{notice}</p>}</section>;
 }
 
-function OrganisationAccess({onSignOut,email}:{onSignOut:()=>void;email:string}){
+function OrganisationAccess({onSignOut,email,renderClub}:ClubView & {onSignOut:()=>void;email:string}){
  const[state,setState]=useState<{organisations:Organisation[]}|null>(null),[error,setError]=useState(''),[selected,setSelected]=useState(''),[version,setVersion]=useState(0);
  useEffect(()=>{let alive=true;setState(null);organisationCall('accept').then(()=>organisationCall<{organisations:Organisation[]}>('workspace')).then(data=>{if(alive){setState(data);setSelected(v=>data.organisations.some(o=>o.id===v)?v:data.organisations[0]?.id||'')}}).catch(e=>{if(alive)setError(e.message)});return()=>{alive=false}},[version]);
- return <><div className="org-row org-account"><span>{email}</span><button className="org-text" onClick={onSignOut}>Sign out</button></div>{error&&<p role="alert" className="org-error">{error}</p>}{!state&&!error&&<p role="status">Verifying your invitation…</p>}{state&&!state.organisations.length&&<section className="org-card"><h2>A current STAR invitation is required</h2><p>Sign in with your invited email and confirm your email address. An unused invitation expires after 14 days. Contact STAR if it needs renewing.</p><button className="org-secondary" onClick={()=>{setError('');setVersion(v=>v+1)}}>Check invitation again</button></section>}{state&&state.organisations.length>0&&<><label className="org-picker">Your organisation<select value={selected} onChange={e=>setSelected(e.target.value)}>{state.organisations.map(o=><option key={o.id} value={o.id}>{o.name}</option>)}</select></label>{state.organisations.filter(o=>o.id===selected).map(org=><OrganisationWorkspace key={org.id} org={org}/>)}</>}</>;
+ return <><div className="org-row org-account"><span>{email}</span><button className="org-text" onClick={onSignOut}>Sign out</button></div>{error&&<p role="alert" className="org-error">{error}</p>}{!state&&!error&&<p role="status">Verifying your invitation…</p>}{state&&!state.organisations.length&&<section className="org-card"><h2>A current STAR invitation is required</h2><p>Sign in with your invited email and confirm your email address. An unused invitation expires after 14 days. Contact STAR if it needs renewing.</p><button className="org-secondary" onClick={()=>{setError('');setVersion(v=>v+1)}}>Check invitation again</button></section>}{state&&state.organisations.length>0&&<><label className="org-picker">Your organisation<select value={selected} onChange={e=>setSelected(e.target.value)}>{state.organisations.map(o=><option key={o.id} value={o.id}>{o.name}</option>)}</select></label>{state.organisations.filter(o=>o.id===selected).map(org=>renderClub?(org.kind==='club'?<div key={org.id}>{renderClub(org)}</div>:<a key={org.id} href="/school-club-portal">Open the school portal ↗</a>):<OrganisationWorkspace key={org.id} org={org}/>)}</>}</>;
 }
 function OrganisationWorkspace({org}:{org:Organisation}){
  const{data,error,loading,refresh}=useOrganisationData<{players:SharedPlayer[];referrals:Referral[];requests:SessionRequest[];observations:Observation[];summary:OrganisationSummary}>('organisation',{organisation_id:org.id});
@@ -101,4 +102,5 @@ function OrganisationRequestForm({org,onSaved}:{org:Organisation;onSaved:()=>voi
   </div>}
  </PortalForm>;
 }
+
 
