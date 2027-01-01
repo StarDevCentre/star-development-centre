@@ -93,8 +93,8 @@
 .reg{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:18px;align-items:start;margin-top:32px;overflow-wrap:anywhere}
 .reg aside{position:sticky;top:80px;text-align:center;padding:28px;background:radial-gradient(ellipse at 50% 0,color-mix(in srgb,var(--club) 32%,transparent),transparent 70%),repeating-linear-gradient(115deg,#ffffff08 0 1px,transparent 2px 40px),#16191c;border-top:3px solid var(--club)}
 .reg a{color:white;text-decoration:underline}
-.crest{display:grid;place-items:center;margin:0 auto 24px;border:3px solid var(--club);background:#101214;width:112px;aspect-ratio:1;border-radius:50%;box-shadow:0 0 36px color-mix(in srgb,var(--club) 35%,transparent);animation:revealBadge .65s ease-out;font:italic 900 30px Arial}
-.crest img{width:85px;height:85px;object-fit:contain}
+.crest{position:relative;overflow:hidden;box-sizing:border-box;display:grid;place-items:center;margin:0 auto 24px;border:3px solid var(--club);background:#101214;width:112px;aspect-ratio:1;border-radius:50%;box-shadow:0 0 36px color-mix(in srgb,var(--club) 35%,transparent);animation:revealBadge .65s ease-out;font:italic 900 30px Arial}
+.crest img{position:absolute;inset:0;display:block;width:100%;height:100%;border-radius:50%;object-fit:cover}
 @keyframes revealBadge{from{opacity:0;transform:perspective(400px) rotateY(-80deg) scale(.55)}70%{transform:scale(1.08)}}
 .reg .form{border-top-color:var(--club)}
 .track{background:#383b41;height:6px}
@@ -111,7 +111,7 @@
 .pitch:before{content:'';position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);width:58px;height:58px;border:1px solid #fff6;border-radius:50%}
 .pitch div{display:flex;justify-content:space-around}
 .pitch i{width:17px;height:17px;border-radius:50%;background:var(--club);border:2px solid white;box-shadow:0 2px 8px black;animation:revealBadge .35s backwards}
-@media(max-width:800px){.reg{grid-template-columns:minmax(0,1fr)}.reg aside{position:static;padding:16px}.crest{width:74px;margin-bottom:14px}.crest img{width:55px;height:55px}.pitch{height:180px}.reg aside p{font-size:14px}}
+@media(max-width:800px){.reg{grid-template-columns:minmax(0,1fr)}.reg aside{position:static;padding:16px}.crest{width:74px;margin-bottom:14px}.pitch{height:180px}.reg aside p{font-size:14px}}
 
 .content{min-height:65vh}
 .content section.section>h1,.enquiry h1{font-size:clamp(42px,5vw,80px);margin-bottom:22px}

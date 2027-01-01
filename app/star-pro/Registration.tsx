@@ -11,7 +11,7 @@ const stages=['Club identity','Club contacts','Your team','Review application'];
 
 export function Registration({preview}:{preview:boolean}){
  const {plan}=useContext(PlanContext);
- const {step,go,fields,save,colour,tint,badge,show,shape,pick}=useDraft();
+ const {step,go,fields,save,colour,tint,badge,show,versions,setVersions,shape,pick}=useDraft();
  const [error,warn]=useState('');
  const [busy,wait]=useState(false);
  const [reading,read]=useState(false);
@@ -23,15 +23,29 @@ export function Registration({preview}:{preview:boolean}){
  }
  async function upload(file?:File){
    if(!file)return;
-   read(true);warn('');show('');
+   read(true);warn('');show('');setVersions([]);
    try{
      if(file.size>3000000||!['image/png','image/jpeg','image/webp'].includes(file.type))throw Error();
      const img=await createImageBitmap(file);
      const canvas=document.createElement('canvas');canvas.width=canvas.height=300;
-     const scale=300/Math.max(img.width,img.height);
-     const w=img.width*scale,h=img.height*scale;
-     canvas.getContext('2d')!.drawImage(img,(300-w)/2,(300-h)/2,w,h);
-     img.close();show(canvas.toDataURL('image/png'));
+     try{
+       const ctx=canvas.getContext('2d')!;
+       function render(fit:boolean){
+         ctx.clearRect(0,0,300,300);
+         ctx.save();
+         ctx.beginPath();
+         ctx.arc(150,150,150,0,2*Math.PI);
+         ctx.clip();
+         if(fit){ctx.fillStyle='#fff';ctx.fillRect(0,0,300,300)}
+         const scale=fit?288/Math.hypot(img.width,img.height):300/Math.min(img.width,img.height);
+         const w=img.width*scale,h=img.height*scale;
+         ctx.drawImage(img,(300-w)/2,(300-h)/2,w,h);
+         ctx.restore();
+         return canvas.toDataURL('image/png');
+       }
+       const crops=[render(false),render(true)];
+       setVersions(crops);show(crops[0]);
+     }finally{img.close()}
    }catch{warn('Choose a valid PNG, JPG or WebP up to 3 MB.')}
    finally{read(false)}
  }
@@ -81,7 +95,10 @@ export function Registration({preview}:{preview:boolean}){
       </label>)}</div>
       {step===0&&<>
        <label>Club badge (optional, up to 3 MB)<input type="file" accept="image/png,image/jpeg,image/webp" disabled={reading} onChange={e=>{upload(e.target.files?.[0]);e.target.value=''}}/></label>
-       {badge&&<button type="button" data-option="" className={s.secondary} onClick={()=>show('')}>Remove badge</button>}
+       {badge&&<div className={s.actions}>
+         {['Fill circle','Fit whole logo'].map((label,i)=><button key={label} type="button" data-option="" className={badge===versions[i]?s.primary:s.secondary} aria-pressed={badge===versions[i]} onClick={()=>show(versions[i])}>{label}</button>)}
+         <button type="button" data-option="" className={s.secondary} onClick={()=>{show('');setVersions([])}}>Remove badge</button>
+       </div>}
        <label>Club colour · {colour}<input type="color" value={colour} onChange={e=>tint(e.target.value)}/></label>
       </>}
       {step===2&&<>{step===2&&lines.length>0&&<div className={s.pitch} key={shape} aria-label={'Formation '+shape}>{lines.map((n,i)=><div key={i}>{Array.from({length:n},(_,j)=><i key={j} style={{animationDelay:(i*60+j*35)+'ms'}}/>)}</div>)}</div>}<strong>Preferred formation · {shape}</strong><div className={s.actions}>{shapes.map(v=><button type="button" data-option="" key={v} className={shape===v?s.primary:s.secondary} aria-pressed={shape===v} onClick={()=>pick(v)}>{v}</button>)}</div></>}
