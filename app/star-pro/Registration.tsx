@@ -11,7 +11,7 @@ const stages=['Club identity','Club contacts','Your team','Review application'];
 
 export function Registration({preview}:{preview:boolean}){
  const {plan}=useContext(PlanContext);
- const {step,go,fields,save,colour,tint,badge,show,versions,setVersions,shape,pick}=useDraft();
+ const {step,go,fields,save,colour,tint,badge,show,shape,pick}=useDraft();
  const [error,warn]=useState('');
  const [busy,wait]=useState(false);
  const [reading,read]=useState(false);
@@ -23,28 +23,48 @@ export function Registration({preview}:{preview:boolean}){
  }
  async function upload(file?:File){
    if(!file)return;
-   read(true);warn('');show('');setVersions([]);
+   read(true);warn('');show('');
    try{
      if(file.size>3000000||!['image/png','image/jpeg','image/webp'].includes(file.type))throw Error();
      const img=await createImageBitmap(file);
      const canvas=document.createElement('canvas');canvas.width=canvas.height=300;
      try{
        const ctx=canvas.getContext('2d')!;
-       function render(fit:boolean){
-         ctx.clearRect(0,0,300,300);
-         ctx.save();
-         ctx.beginPath();
-         ctx.arc(150,150,150,0,2*Math.PI);
-         ctx.clip();
-         if(fit){ctx.fillStyle='#fff';ctx.fillRect(0,0,300,300)}
-         const scale=fit?288/Math.hypot(img.width,img.height):300/Math.min(img.width,img.height);
-         const w=img.width*scale,h=img.height*scale;
-         ctx.drawImage(img,(300-w)/2,(300-h)/2,w,h);
-         ctx.restore();
-         return canvas.toDataURL('image/png');
+       // Measure artwork against transparent or solid padding before fitting the circle.
+       const probe=document.createElement('canvas');
+       const ratio=512/Math.max(img.width,img.height);
+       const w=probe.width=Math.max(1,Math.round(img.width*ratio));
+       const h=probe.height=Math.max(1,Math.round(img.height*ratio));
+       const sample=probe.getContext('2d')!;
+       sample.drawImage(img,0,0,w,h);
+       const pixels=sample.getImageData(0,0,w,h).data;
+       const [r,g,b,a]=pixels;
+       let left=w,right=-1,top=h,bottom=-1,light=0,count=0;
+       function foreground(i:number){
+         return pixels[i+3]>12&&(a<245||Math.max(Math.abs(pixels[i]-r),Math.abs(pixels[i+1]-g),Math.abs(pixels[i+2]-b))>18);
        }
-       const crops=[render(false),render(true)];
-       setVersions(crops);show(crops[0]);
+       for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+         const i=(y*w+x)*4;
+         if(!foreground(i))continue;
+         left=Math.min(left,x);right=Math.max(right,x);
+         top=Math.min(top,y);bottom=Math.max(bottom,y);
+         light+=pixels[i]*.299+pixels[i+1]*.587+pixels[i+2]*.114;
+         count++;
+       }
+       const cx=count?(left+right+1)/2:w/2,cy=count?(top+bottom+1)/2:h/2;
+       let radius=0;
+       for(let y=top;y<=bottom;y++)for(let x=left;x<=right;x++){
+         if(foreground((y*w+x)*4))radius=Math.max(radius,Math.hypot(Math.abs(x+.5-cx)+.5,Math.abs(y+.5-cy)+.5));
+       }
+       const scale=142*ratio/(radius||Math.hypot(w,h)/2);
+       ctx.beginPath();
+       ctx.arc(150,150,150,0,2*Math.PI);
+       ctx.clip();
+       ctx.fillStyle=a>=245?'rgb('+r+','+g+','+b+')':light/Math.max(1,count)>165?'#101214':'#fff';
+       ctx.fillRect(0,0,300,300);
+       ctx.imageSmoothingQuality='high';
+       ctx.drawImage(img,150-cx/ratio*scale,150-cy/ratio*scale,img.width*scale,img.height*scale);
+       show(canvas.toDataURL('image/png'));
      }finally{img.close()}
    }catch{warn('Choose a valid PNG, JPG or WebP up to 3 MB.')}
    finally{read(false)}
@@ -96,8 +116,7 @@ export function Registration({preview}:{preview:boolean}){
       {step===0&&<>
        <label>Club badge (optional, up to 3 MB)<input type="file" accept="image/png,image/jpeg,image/webp" disabled={reading} onChange={e=>{upload(e.target.files?.[0]);e.target.value=''}}/></label>
        {badge&&<div className={s.actions}>
-         {['Fill circle','Fit whole logo'].map((label,i)=><button key={label} type="button" data-option="" className={badge===versions[i]?s.primary:s.secondary} aria-pressed={badge===versions[i]} onClick={()=>show(versions[i])}>{label}</button>)}
-         <button type="button" data-option="" className={s.secondary} onClick={()=>{show('');setVersions([])}}>Remove badge</button>
+         <button type="button" data-option="" className={s.secondary} onClick={()=>show('')}>Remove badge</button>
        </div>}
        <label>Club colour · {colour}<input type="color" value={colour} onChange={e=>tint(e.target.value)}/></label>
       </>}
