@@ -4,7 +4,7 @@ export const groups=[
  ['Team name','Age group','Competitive level','League or competition','Head coach','Additional staff','Squad size','Training venue','Training postcode','Training days and times','Development priorities']
 ];
 export const optional=['Additional staff','League or competition'];
-export const shapes=['2-2','2-3-1','3-3-2','4-2-3-1','4-3-3','4-4-2','Other / flexible'];
+export const playingFormats=['3v3','5v5','9v9','11v11','Other'];
 export function validField(name:string,value:string){
  if(!value.trim())return optional.includes(name);
  if(value.length>240||/[\x00-\x1f]/.test(value))return false;

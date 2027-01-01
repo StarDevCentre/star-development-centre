@@ -107,11 +107,7 @@
 .reg dl>div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding:8px 0}
 .reg dt{color:#bec4cb}
 .reg dd{text-align:right;margin:0}
-.pitch{position:relative;display:flex;flex-direction:column-reverse;justify-content:space-around;max-width:275px;margin:auto;height:245px;border:1px solid #fff6;background:linear-gradient(transparent 49.6%,#fff5 50%,transparent 50.5%),repeating-linear-gradient(#ffffff08 0 24px,transparent 24px 48px)}
-.pitch:before{content:'';position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);width:58px;height:58px;border:1px solid #fff6;border-radius:50%}
-.pitch div{display:flex;justify-content:space-around}
-.pitch i{width:17px;height:17px;border-radius:50%;background:var(--club);border:2px solid white;box-shadow:0 2px 8px black;animation:revealBadge .35s backwards}
-@media(max-width:800px){.reg{grid-template-columns:minmax(0,1fr)}.reg aside{position:static;padding:16px}.crest{width:74px;margin-bottom:14px}.pitch{height:180px}.reg aside p{font-size:14px}}
+@media(max-width:800px){.reg{grid-template-columns:minmax(0,1fr)}.reg aside{position:static;padding:16px}.crest{width:74px;margin-bottom:14px}.reg aside p{font-size:14px}}
 
 .content{min-height:65vh}
 .content section.section>h1,.enquiry h1{font-size:clamp(42px,5vw,80px);margin-bottom:22px}

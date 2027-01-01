@@ -12,14 +12,14 @@ function useClubState(){
  const [colour,tint]=useState('#ff702b');
  const [badge,show]=useState('');
 
- const [shape,pick]=useState('4-2-3-1');
+ const [playingFormat,pick]=useState('');
   const [kind,choose]=useState(0);
   const [duration,select]=useState(0);
   const [count,setCount]=useState('1');
   const [away,setAway]=useState(false);
   const [postcode,setPostcode]=useState('');
 
- return {step,go,fields,save,colour,tint,badge,show,shape,pick,kind,choose,duration,select,count,setCount,away,setAway,postcode,setPostcode};
+ return {step,go,fields,save,colour,tint,badge,show,playingFormat,pick,kind,choose,duration,select,count,setCount,away,setAway,postcode,setPostcode};
 }
 const Draft=createContext<ReturnType<typeof useClubState>|null>(null);
 export function useDraft(){return useContext(Draft)!}
