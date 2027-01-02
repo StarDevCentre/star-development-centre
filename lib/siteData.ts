@@ -1,3 +1,5 @@
+export const oneToOneFee = 35;
+
 export const prestige = {
   path: "/prestige",
   payments: [
@@ -29,7 +31,7 @@ export const programmes=[
 {slug:"development",title:"Development Groups",age:"AGES 11–16",summary:"Small-group coaching to sharpen technique, decisions and game understanding.",detail:developmentSchedule+" · Ages 11–13 and 14–16 · Pay as you go",index:"02"},
 {slug:"flyers",title:"STAR Flyers",age:"AGES 7–10",summary:"Structured one-to-one development with individual goals and progress reviews.",detail:"16 weekly sessions · 60 minutes each",index:"03"},
 {slug:"prestige",title:"STAR Prestige",age:"AGES 11–18",summary:"Elite football coaching alongside her club, with a personal development plan, monthly reports and trial preparation where appropriate.",detail:"24 weekly sessions · 90 minutes each",index:"04"},
-{slug:"one-to-one",title:"One to One Coaching",age:"AGES 11–18",summary:"Personal coaching focused on the individual player and her football goals.",detail:"Sessions arranged individually",index:"05"},
+{slug:"one-to-one",title:"One to One Coaching",age:"AGES 11–18",summary:"Personal coaching focused on the individual player and her football goals.",detail:"£"+oneToOneFee+" per 60-minute session · Appointments arranged individually",index:"05"},
 ];
 export const method=["Observe & assess","Understand","Plan","Coach","Challenge","Apply","Review & adapt"];
 

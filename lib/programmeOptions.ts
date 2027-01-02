@@ -1,4 +1,4 @@
-import {developmentSchedule, programmes, programmeForAge} from "./siteData";
+import {oneToOneFee, developmentSchedule, programmes, programmeForAge} from "./siteData";
 
 export const playerAges = Array.from({length: 14}, (_, i) => i + 5);
 export const sparksFee = 5;
@@ -49,7 +49,7 @@ export const programmeDetails: Record<string, {intro: string; fit: string; inclu
     intro: "Time and attention for one player. We agree a focus together, build the session around her game and give her something clear to try in her next practice or match.",
     fit: "Girls aged 11–18 who want personal coaching, whether that means growing in confidence, improving a skill or working towards a football ambition.",
     includes: ["60 minutes of individual coaching", "A session focus agreed with the player", "Practice linked to her position and match situations", "Practical feedback and clear next steps", "STAR members’ pack after five sessions"],
-    duration: "60 minutes", format: "Individual sessions", schedule: "Dates and times arranged individually with STAR.", note: "Sessions can be arranged around her needs and availability, without committing to a full programme."
+    duration: "60 minutes", format: "Individual sessions", schedule: "Dates and times arranged individually with STAR.", note: "£"+oneToOneFee+" per 60-minute session in every location. Sessions can be arranged around her needs and availability, without committing to a full programme."
   },
   flyers: {
     intro: "Consistent individual coaching for younger players, with a plan that develops as their confidence, skills and interests grow.",

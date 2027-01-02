@@ -3,6 +3,7 @@ import Link from "next/link";
 import {StructuredData} from "../../../components/StructuredData";
 import {siteOrigin,pageMetadata} from "../../../lib/siteMetadata";
 import {programmeEnquiryHref} from "../../../lib/programmeOptions";
+import {oneToOneFee} from "../../../lib/siteData";
 import "./lab.css";
 
 const path="/programmes/one-to-one";
@@ -21,7 +22,7 @@ const data={
       serviceType:"Individual girls’ football coaching",description:base.description,
       provider:{"@id":siteOrigin+"/#organisation"},image:siteOrigin+"/images/star-player-individual.webp",
       areaServed:["Taunton","Bridgwater","Wellington"].map(name=>({"@type":"City",name})),
-      audience:{"@type":"PeopleAudience",suggestedMinAge:11,suggestedMaxAge:18}}
+      audience:{"@type":"PeopleAudience",suggestedMinAge:11,suggestedMaxAge:18},offers:{"@type":"Offer",name:"One 60-minute session",price:oneToOneFee,priceCurrency:"GBP",url:url+"#fees"}}
   ]
 };
 export default function Page(){
@@ -51,9 +52,9 @@ export default function Page(){
     </section>
     <section className="pl-book" id="fees"><div className="pl-width pl-info">
       <div><p className="pl-tag">For parents and carers</p><h2>Plan her <em>session.</em></h2>
-      <p>Book one hour at a time. There’s no full programme commitment. New to STAR? Start with a free 30-minute assessment and introduction.</p>
+      <p><strong>£{oneToOneFee} per 60-minute session</strong> in Taunton, Wellington and Bridgwater. Book one hour at a time. There’s no full programme commitment. New to STAR? Start with a free 30-minute assessment and introduction.</p>
       <div className="pl-actions"><Link className="pl-primary" href={enquiry}>Ask about availability ↗</Link><Link href="/register">Free assessment ↗</Link></div></div>
-      <div><details open><summary>Where and when can she train?</summary><p>We arrange sessions individually in <Link href="/football-coaching-taunton">Taunton</Link>, <Link href="/football-coaching-bridgwater">Bridgwater</Link> and <Link href="/where-we-coach">Wellington</Link>. Tell us your preferred town and days. We’ll confirm the venue, time and fee before booking.</p></details>
+      <div><details open><summary>Where and when can she train?</summary><p>We arrange sessions individually in <Link href="/football-coaching-taunton">Taunton</Link>, <Link href="/football-coaching-bridgwater">Bridgwater</Link> and <Link href="/where-we-coach">Wellington</Link>. Tell us your preferred town and days. We’ll confirm the venue and time before booking. The price is £{oneToOneFee} per session in every location.</p></details>
       <details><summary>Does she need to play for a club?</summary><p>No. She can start with a skill she wants to learn. Tell us about her experience and <Link href="/inclusion">what helps her feel comfortable</Link>.</p></details>
       <details><summary>What’s included after five sessions?</summary><p>She receives the <Link href="/#home-members-pack">STAR members’ pack</Link>, including a training top, bag and water bottle.</p></details>
       <details><summary>How is this different from Prestige?</summary><p>One-to-one sessions are flexible and last 60 minutes. <Link href="/prestige">STAR Prestige</Link> includes 24 weekly 90-minute sessions, a development plan and monthly reports. For ages 7–10, see <Link href="/programmes/flyers">STAR Flyers</Link>.</p></details>
