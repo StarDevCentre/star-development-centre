@@ -2,7 +2,7 @@ import type {Metadata} from "next";
 import Image from "next/image";
 import Link from "next/link";
 import {pageMetadata,siteOrigin} from "../../lib/siteMetadata";
-import {flyers,prestige} from "../../lib/siteData";
+import {oneToOneFee,flyers,prestige} from "../../lib/siteData";
 import {StructuredData} from "../../components/StructuredData";
 import {WellingtonAction} from "./WellingtonAction";
 import "./wellington.css";
@@ -12,7 +12,7 @@ const url=siteOrigin+path;
 const assessment="/register";
 export const metadata:Metadata=pageMetadata(path);
 const options=[
- {name:"One-to-One Coaching",age:"Ages 11–18",price:"60-minute sessions",time:"Flexible appointments in Wellington",copy:"Dedicated time with a coach to improve first touch, passing, finishing, positional play or decisions under pressure. Sessions are built around her individual football goals, with no full programme commitment.",href:"/programmes/one-to-one"},
+ {name:"One-to-One Coaching",age:"Ages 11–18",price:"£"+oneToOneFee+" per session",time:"60 minutes · Flexible appointments in Wellington",copy:"Dedicated time with a coach to improve first touch, passing, finishing, positional play or decisions under pressure. Sessions are built around her individual football goals, with no full programme commitment.",href:"/programmes/one-to-one"},
  {name:"STAR Prestige",age:"Ages 11–18",price:"£"+prestige.payments[0].amount+" upfront",time:"24 weekly 90-minute sessions",copy:"Our elite individual development programme. A personal development plan, monthly reports and regular reviews connect her coaching to the demands of club football and her longer-term ambitions.",href:prestige.path},
  {name:"STAR Flyers",age:"Ages 7–10",price:"£"+flyers.upfront+" upfront",time:"16 weekly 60-minute sessions",copy:"Structured individual coaching for younger players. Develop technique, confidence and understanding at an appropriate pace, with individual goals and progress reviews.",href:flyers.path}
 ];
@@ -41,7 +41,7 @@ export default function WellingtonPage(){
   <section className="home-section home-width wn-two"><div><p className="home-eyebrow">SPECIALIST GIRLS’ FOOTBALL</p><h2>Her game. Her ambitions.</h2><p>Individual football coaching gives a player time to practise a skill, ask questions and try decisions that matter in real matches. We build sessions around her strengths and development needs, and support her existing grassroots club football.</p><p>Head Coach Dean Parkinson holds the UEFA C Diploma. Our coaching is designed specifically for girls, with safeguarding and inclusion central to the experience.</p><div className="wn-links"><Link className="home-link" href="/coaches">Meet the coaching team →</Link><Link className="home-link" href="/safeguarding">Safeguarding and club assurance →</Link><Link className="home-link" href="/inclusion">Inclusive coaching →</Link></div></div><div className="wn-feature-photo"><Image src="/images/star-player-grass.webp" width={1200} height={800} alt="STAR player holding a football on the pitch" sizes="(max-width: 760px) 100vw, 45vw" loading="lazy"/></div></section>
   <section className="home-section wn-faq"><div className="home-width"><h2>Questions about football coaching in Wellington.</h2><div className="wn-faq-grid">
    <details><summary>What ages can train with STAR in Wellington?</summary><p>STAR Flyers supports girls aged 7–10. Flexible one-to-one coaching and STAR Prestige are for girls aged 11–18.</p></details>
-   <details><summary>How much does individual football coaching cost?</summary><p>Flyers is £{flyers.upfront} upfront or £{flyers.instalments} total in instalments. Prestige is £{prestige.payments[0].amount} upfront with instalment options. Ask us for the current flexible one-to-one fee and availability before booking.</p></details>
+   <details><summary>How much does individual football coaching cost?</summary><p>Flyers is £{flyers.upfront} upfront or £{flyers.instalments} total in instalments. Prestige is £{prestige.payments[0].amount} upfront with instalment options. Flexible one-to-one coaching costs £{oneToOneFee} per 60-minute session.</p></details>
    <details><summary>Does she need to play for a football club?</summary><p>No. We discuss her experience, ambitions and skill level during her assessment to help choose the most suitable programme.</p></details>
    <details><summary>Does STAR run group football sessions in Wellington?</summary><p>No. Wellington offers individual coaching through one-to-one, Prestige and Flyers. For group sessions, explore <Link href="/football-coaching-taunton">football coaching in Taunton</Link> or our <Link href="/programmes/sparks">STAR Sparks programme</Link> at the listed group venues.</p></details>
    <details><summary>Can STAR adapt coaching for girls with additional needs?</summary><p>Yes. Tell us how she learns, communicates and what helps her feel comfortable. Find out about our <Link href="/inclusion">inclusive coaching approach</Link>.</p></details>
