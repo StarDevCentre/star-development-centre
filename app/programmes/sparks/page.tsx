@@ -60,7 +60,7 @@ export default function Sparks() {
             Small boots.<br/><em>Big energy.</em>
             <svg viewBox="0 0 440 34" aria-hidden="true"><path d="M2 28 30 18 9 21Q136 -1 419 3L389 7 438 9 392 13 408 15Q208 12 38 33L75 24Z" fill="currentColor"/></svg>
           </h1>
-          <p>Girls-only football in Bridgwater and Taunton. Her first kick or her hundredth, she’s welcome here.</p>
+          <p>Girls-only football in <Link href="/football-coaching-bridgwater">Bridgwater</Link> and Taunton. Her first kick or her hundredth, she’s welcome here.</p>
           <div className="sp-actions">
             <a className="sp-btn" href="#groups">Find a session <span aria-hidden="true">↓</span></a>
             <a className="sp-play-link" href="#shootout"><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="none" stroke="currentColor" strokeWidth="2.5"/><path fill="currentColor" d="M12 9v12l9-6z"/></svg>Play Spark Striker</a>
