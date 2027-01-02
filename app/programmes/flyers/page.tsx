@@ -118,7 +118,7 @@ export default function FlyersPage(){
       </div>
       <div>
         <details open><summary>Is Flyers right for her?</summary><p>Flyers suits girls aged 7–10 who’d enjoy working one-to-one on their own goals. If she’d like to play with other girls each week, <Link href="/programmes/sparks">STAR Sparks</Link> offers group sessions for ages 5–10.</p></details>
-        <details><summary>Where and when will she train?</summary><p>We agree the weekly time and venue with your family. Let us know if you prefer Taunton, Bridgwater or Wellington. We’ll confirm where to meet and what to bring before her first session.</p></details>
+        <details><summary>Where and when will she train?</summary><p>We agree the weekly time and venue with your family. Let us know if you prefer Taunton, Bridgwater or <Link href="/football-coaching-wellington">Wellington</Link>. We’ll confirm where to meet and what to bring before her first session.</p></details>
         <details><summary>Does she need to play for a club?</summary><p>No. Her starting point can be a skill she wants to try in the playground or something she’s finding tricky in a match. Tell us what she enjoys and <Link href="/inclusion">what helps her learn</Link>.</p></details>
         <details><summary>What’s in the members’ pack?</summary><p>She gets a STAR training top, drawstring bag, water bottle, grip socks, resistance bands, hair bands, stickers, a notebook and pens. <Link href="/#home-members-pack">See the pack.</Link></p></details>
         <details><summary>Is there help with the cost?</summary><p>Families can <Link href="/scholarships">ask about coaching support</Link>. STAR reviews each application individually.</p></details>
